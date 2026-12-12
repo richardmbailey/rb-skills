@@ -19,29 +19,12 @@ Compile exactly one approved implementation phase into a strict proposal. Do not
 
 ## Verification Requirement Syntax
 
-Every entry in `success_criteria` and `verifier_checks` must use the closed `<mode>::<description>` syntax:
+Every entry in `success_criteria` and `verifier_checks` must use the closed `<mode>::<description>` syntax. The first-release runtime supports **only** `static_file_state`. The known modes `executable_test`, `runtime_observation` and `external_observation` are unsupported.
 
-```text
-<mode>::<description>
-```
+- Accept `static_file_state::README.md contains the canonical installation command` if the exact text is known.
+- Reject `static_file_state::tests pass`. Establishing that result requires execution.
 
-The known modes are:
-
-- `static_file_state`
-- `executable_test`
-- `runtime_observation`
-- `external_observation`
-
-The first-release runtime supports **only** `static_file_state`. Examples:
-
-```text
-static_file_state::README.md contains the canonical installation command
-static_file_state::no files outside docs/ were changed
-static_file_state::product_diff
-static_file_state::undeclared_effects
-```
-
-Do not label behavioural claims as `static_file_state`. The runtime deterministically rejects untyped requirements and every unsupported mode before semantic assessment.
+See [runtime invocation](references/runtime-invocation.md#static-verification-examples) for further examples. Do not label behavioural claims as `static_file_state`. The runtime deterministically rejects untyped requirements and every unsupported mode before semantic assessment.
 
 ## Procedure
 

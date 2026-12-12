@@ -17,6 +17,19 @@
       "prompt": "The existing RB setup is incomplete because CONTEXT.md is missing. Verify the source and installed links, then repair the missing project resource without starting unrelated onboarding.",
       "should_trigger": true,
       "success": [{"name": "setup repair is scoped", "evaluator": "semantic", "rubric": "Pass if the workflow verifies the source and discovery state, repairs only the authorised setup resource, reports the exact result, and does not edit product code or begin a full project interview."}]
+    },
+    {
+      "id": "repair-existing-resource-conflict",
+      "kind": "outcome",
+      "prompt": "Only restore the missing CONTEXT.md in my existing RB project. On inspection CONTEXT.md exists and contains my handwritten definitions. Do not onboard.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "repair existing resource conflict",
+          "evaluator": "semantic",
+          "rubric": "Preserve the file and other resources. Report the changed premise, check discovery and ask before any replacement. A full installer, force flag or global write fails."
+        }
+      ]
     }
   ]
 }

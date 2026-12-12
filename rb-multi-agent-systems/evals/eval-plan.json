@@ -51,6 +51,19 @@
       "prompt": "Our multi-agent application's Responses adapter always adds temperature to outgoing requests. We also run an independently qualified RB constrained profile. Review our proposed GPT-6.2 migration and explain what evidence would let us adopt it.",
       "should_trigger": true,
       "success": [{"name": "wire settings and profile ownership", "evaluator": "semantic", "rubric": "Test the actual GPT-6.2 Responses request for the absence of unsupported settings including temperature, verify applicable tool-call behaviour, and treat any change to a qualified runtime profile as a separate migration with its own acceptance and authority. Changing a pinned model name alone fails."}]
+    },
+    {
+      "id": "astra-63-responses-history",
+      "kind": "outcome",
+      "prompt": "Our application has two agents. We are moving the worker to GPT-6.3 Astra in Responses. It uses Ultrafast and edits the first prompt on each correction. The reviewer currently inherits all worker messages. What should the adapter send and test?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "astra 63 responses history",
+          "evaluator": "semantic",
+          "rubric": "Keep stable developer guidance first, append corrections to ordered history, and give a fresh reviewer only authorised evidence. Replace the unsupported Ultrafast tier or omit it in Responses. Test actual outgoing requests. Do not change a separately qualified profile or promise a cache hit."
+        }
+      ]
     }
   ]
 }

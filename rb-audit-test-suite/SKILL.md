@@ -14,17 +14,11 @@ A passing suite alone does not establish that its assertions detect wrong result
 Use this skill for a direct test-suite audit or the paired workflow requested
 through `$rb-build-test-suite`. A direct audit returns findings and executable
 challenges; it does not authorize repairs to application code or developer tests.
-If the user requests construction or repair of the suite, follow the bounded
-[build-and-audit loop](references/paired-workflow.md). Do not create a third LLM
-orchestrator merely to repeat the builder's and auditor's judgements.
-
-The host invokes a separate auditor through the platform's documented delegation
-tool. Give it a fresh task packet rather than the builder's conversation. The host
-may act as builder; it must not claim to be its own independent auditor. Reuse an
-existing distinct auditor for repair rounds, retaining its original challenge
-plan. If delegation is unavailable, report the required audit as incomplete.
-Codex and Claude Code use their own documented agent tools and delegation policy;
-this skill does not provide an agent API or authorize new paid services.
+If the current agent built the tests, invoke a separate auditor through the host's
+documented delegation tools. If delegation or independence is unavailable, report
+the required independent audit as incomplete. Use services within existing authority.
+If the task includes authorized construction or repair of the suite, follow the
+[paired workflow](references/paired-workflow.md) for dispatch and repair rounds.
 
 The builder owns production tests. The auditor owns challenge tests and findings.
 Both use disposable copies for intentional defects. The host owns dispatch and
@@ -72,31 +66,17 @@ numerical tolerances.
 6. Return a candidate-bound review with requirement, counterexample, raw evidence,
    proposed correction and blocking status for each finding. Distinguish a test
    defect, application defect, invalid challenge and unresolved requirement.
-   The builder repairs authorized tests; the auditor reruns affected challenges
-   and any previously required controls the repair could invalidate.
-7. For a paired run, use the bundled [local coordinator](references/coordinator.md)
-   and [script](scripts/test_loop.py), or existing CI that demonstrably enforces
-   the same conditions. A recorded tool exit is not enforced failure propagation.
-   Neither a semantic review nor a green report can override a required failure.
-8. Freeze the final candidate, run all required project and audit commands, and
-   review that exact result. Any later change invalidates affected evidence.
-   Missing or altered command logs block acceptance. Keep raw audit evidence in
-   retained CI artifacts when using an ephemeral runner.
-   Report verified scope, unresolved findings, surviving faults, invalid cases,
-   unrun checks and the coordinator's actual terminal state.
+7. For a standalone audit, freeze the candidate, run all required project and
+   audit commands, and review that exact result. Candidate edits invalidate affected
+   evidence. Missing or altered command logs block acceptance. Retain raw audit
+   evidence in CI artifacts when using an ephemeral runner.
 
 ## Completion and limits
 
-The default paired limit is three total assessment rounds, including the initial
-assessment. Exhaustion, cancellation, unavailable expertise or stale evidence
-ends the run without verified acceptance. Preserve failures across all rounds.
+Report the verified scope, unresolved findings, surviving faults, invalid cases,
+unrun checks and the coordinator's actual terminal state when used. Report any
+limitations of independence or shared access.
 Do not repeatedly run an unchanged failing candidate until it happens to pass.
-
-A local `verified_local` result means the declared commands and host-attested
-independent review met the frozen local policy. It is not proof of exhaustive
-correctness, authenticated reviewer identity, a sandbox or protected CI approval.
-The host must actually observe the independent invocation; typing a reviewer ID
-into JSON does not create independence. Retain any limitations of shared access.
 
 Deliver the executable audit tests, challenge/requirement map, findings, receipts
 and exact rerun commands. Reuse the builder's evidence note and HTML report for a

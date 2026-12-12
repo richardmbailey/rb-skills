@@ -18,7 +18,7 @@ Only an authorised human or governance process can set `approved`.
 
 ### 2. Summary
 
-State the user problem, affected users, intended outcome, proposed product boundary, and reason for doing the work. Keep this section concise enough to support a go/no-go discussion.
+State the user problem, affected users, intended outcome and proposed product boundary. Give the reason for doing the work now when the sources establish it. Give decision-makers enough information to decide whether to proceed.
 
 ### 3. Problem and evidence
 
@@ -132,6 +132,8 @@ Do not bury open decisions only in this table. Mark the affected requirement or 
 Maintain a visible line from evidence and user needs to outcomes, requirements, acceptance evidence, and success measures. A simple requirement-source table is sufficient unless the project already has a stronger system.
 
 ## Decision-readiness gate
+
+Resolve or expose conflicting requirements. Check that each material requirement has a stable ID, priority, rationale, source and observable acceptance evidence. Confirm any threshold, date, metric, obligation or approval is supported by its source.
 
 Call the PRD `decision-ready` only when:
 

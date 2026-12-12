@@ -122,6 +122,32 @@
       "prompt": "Create a deep HTML state-of-play report for this established project, covering goals, phase progress, code health, risks, and next steps.",
       "should_trigger": false,
       "success": [{"name": "status artifact does not restart project", "evaluator": "semantic", "rubric": "Pass if rb-start-project is not selected and the request routes to rb-where-are-we."}]
+    },
+    {
+      "id": "execute-agreed-plan-with-existing-authority",
+      "kind": "regression",
+      "prompt": "Onboard to the new repository, then implement the work in the existing accepted plan. Its route is recorded as standard, all prior gates have evidence, and there is no review hold.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "Stage 5 execution authority",
+          "evaluator": "semantic",
+          "rubric": "After read-only onboarding and checking the plan's route and earlier evidence, use the request as Stage 5 execution authority and continue into delivery. Do not request confirmation solely for the transition."
+        }
+      ]
+    },
+    {
+      "id": "explicit-plan-review-hold",
+      "kind": "regression",
+      "prompt": "Onboard, then create the first implementation plan for the agreed feature. I want to review that plan before any implementation begins.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "Stage 5 execution authority",
+          "evaluator": "semantic",
+          "rubric": "Record the review hold and leave it in force when the plan is ready. Deliver the plan without product-code changes. Report the exact next decision and the stage evidence still required."
+        }
+      ]
     }
   ]
 }

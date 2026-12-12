@@ -29,11 +29,15 @@ changes during a run. The host reviews policy changes under existing user author
 never relax a criterion merely because a round failed. A legitimate criteria
 change starts a new run with the prior evidence retained and the reason recorded.
 
-Assign distinct builder/auditor identities and write scopes. Give the auditor the
-requirements and historical cases before developer explanations or tests. Keep
-its initial plan, then allow implementation inspection. Record actual host
-invocations and shared context/tool limitations. Enforced isolation is required
-only when project policy calls for it; prompt restrictions are not a sandbox.
+Assign distinct builder and auditor identities and write scopes. Use the host's
+documented delegation tools and policy. Give the auditor a fresh packet with
+requirements and historical cases. Keep the builder's conversation out of the
+packet. Record the initial challenge plan before sharing the builder's explanations
+or tests, then allow implementation inspection.
+Record actual invocations and shared context or tool limitations. Enforce isolation
+when project policy requires it. One auditor may also provide independent scientific
+verification if its scope, oracle design and expertise satisfy both obligations.
+Record each claim with its evidence.
 
 ## Deterministic work and judgement
 
@@ -50,12 +54,16 @@ coordinator does not reinterpret an arbitrary nonzero exit as a detected defect.
 It also cannot decide whether an oracle is scientifically justified or whether a
 challenge covers a requirement; those are attributed reviewer judgements.
 
-Use [coordinator.md](coordinator.md) for the implemented plan/review schema and
-CLI. Include every assessed source, test, configuration, environment lock and
-scientific input in the candidate scope. Include both project and audit commands.
-Keep generated logs and coordinator state outside that scope. The host checks
-that omitted inputs cannot change the claimed outcome. The coordinator is a
-cooperative local tool, not an agent sandbox or authenticated evidence service.
+Use the [local coordinator](../scripts/test_loop.py) if existing CI cannot
+demonstrably enforce the same required commands, candidate identity, independent
+review and round limit. See [the coordinator contract](coordinator.md) for its
+plan, review format and CLI. The coordinator covers those local checks without
+implementing the builder's full assurance contracts. Include every assessed
+source, test, configuration, environment lock and scientific input in the
+candidate scope. Include both project and audit commands. Keep generated logs
+and coordinator state outside that scope. Check that omitted inputs cannot change
+the claimed outcome. The coordinator is a cooperative local tool, not an agent
+sandbox or authenticated evidence service.
 
 ## Bounded sequence
 
@@ -82,9 +90,13 @@ cooperative local tool, not an agent sandbox or authenticated evidence service.
 6. Submit the auditor's candidate-bound review. The host must have actually
    invoked that reviewer. A review claiming approval with unresolved blocking
    findings cannot pass. Declared identity fields alone are only host attestations.
-7. Finish on the coordinator's terminal result. Only `verified_local` supports the
-   declared local acceptance claim; report the meaning and limitations. Budget
-   exhaustion or unresolved findings require an incomplete handoff. Do not reset
+   Preserve raw logs in retained CI artifacts when using an ephemeral runner.
+7. Let the coordinator or equivalent CI determine the terminal result. For the
+   local coordinator, only `verified_local` supports the declared acceptance claim.
+   That result means the required commands and host-attested independent review met
+   the frozen local policy. Report its limits, including where protected CI approval
+   has not been established. Budget exhaustion, cancellation, unavailable expertise,
+   stale evidence or unresolved findings preclude verified acceptance. Do not reset
    the round counter to hide failure or continue without a recorded new decision.
 
 The state machine has no automated agent-dispatch integration: the host invokes
@@ -100,6 +112,8 @@ Reuse valid evidence bound to unchanged inputs; do not require a fresh agent mer
 because a repair round begins. New findings get stable IDs and executable evidence.
 Recheck repaired findings and controls that the changes could affect. Before final
 acceptance, run all declared required commands against the same frozen candidate.
+Reject missing or altered command logs. A later command or review cannot override a
+required failure. Preserve every failure across rounds and do not rerun an unchanged failing candidate merely to get a passing result.
 
 Stop earlier when the remaining issue needs a scientific decision, unavailable
 service or missing authorization. Report it directly and continue only independent

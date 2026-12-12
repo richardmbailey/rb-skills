@@ -57,6 +57,7 @@ jobs:
           python -m compileall -q \
             evals/skill-routing \
             evals/gpt-6.2-workflows \
+            rb-build-test-suite/scripts \
             rb-create-skill-evals/scripts \
             rb-context-tokens/scripts \
             rb-install-skills/scripts \
@@ -96,11 +97,13 @@ jobs:
         run: |
           set -o pipefail
           {
+            python rb-build-test-suite/scripts/update_catalogue_index.py --check || exit 1
+            python rb-create-skill-evals/scripts/validate_eval_manifest.py rb-create-skill-evals/scripts/example-eval-plan.json || exit 1
             found=0
             for manifest in rb-*/evals/eval-plan.json platforms/claude/skills/*/evals/eval-plan.json; do
               if [[ -f "$manifest" ]]; then
                 found=1
-                python rb-create-skill-evals/scripts/validate_eval_manifest.py "$manifest"
+                python rb-create-skill-evals/scripts/validate_eval_manifest.py "$manifest" || exit 1
               fi
             done
             if [[ "$found" -eq 0 ]]; then

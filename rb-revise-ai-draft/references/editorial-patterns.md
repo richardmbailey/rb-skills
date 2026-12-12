@@ -86,6 +86,10 @@ The deliverable includes greetings, praise, offers to continue, knowledge-cutoff
 
 Em dashes, bold lead-ins, title case, emojis, vertical lists, or frequent headings may become mannered through repetition. Follow the medium and house style; do not treat typography as authorship evidence.
 
+### Sentence rhythm
+
+Read the passage aloud. Change repeated sentence shapes, lists of three or punctuation only where they distract. A brief factual statement can stand on its own. Preserve the necessary distinction in a factual comparison even when you remove its rhetorical framing.
+
 ## Voice check
 
 After revising, ask:

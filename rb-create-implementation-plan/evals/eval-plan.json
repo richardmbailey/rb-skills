@@ -14,9 +14,9 @@
     {
       "id": "plan-human-template-status-system",
       "kind": "outcome",
-      "prompt": "Create the implementation plan using our supplied project template. Its phase sections currently use ordinary bullet lists.",
+      "prompt": "Create the implementation plan using our supplied project template. Its phase sections use ordinary bullet lists and the template omits test strategy. The planned change adds a new database write and must preserve existing records.",
       "should_trigger": true,
-      "success": [{"name": "human template gains status system", "evaluator": "semantic", "rubric": "Pass only if the supplied structure is preserved where compatible, the three-state legend is added, and every actionable phase task is converted to exactly one [ ], [x], or [v] marker."}]
+      "success": [{"name": "human template gains status system", "evaluator": "semantic", "rubric": "Pass only if the supplied structure is preserved where compatible, the three-state legend is added, and every actionable phase task has exactly one state marker, with new tasks marked [ ]. It also adds appropriate existing-data, integration and failure-path checks and a CI-equivalent gate despite the template omissions."}]
     },
     {
       "id": "plan-single-phase-status-system",

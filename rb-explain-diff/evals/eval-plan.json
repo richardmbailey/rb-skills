@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "skill": "rb-explain-diff",
+  "conditions": [
+    "with_skill",
+    "without_skill"
+  ],
+  "default_trials": 3,
+  "cases": [
+    {
+      "id": "commit-lesson",
+      "kind": "outcome",
+      "prompt": "Make this commit into an interactive HTML lesson for a new maintainer.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Save one self-contained, dated explanation under explanations/ with the exact baseline and head. Use four ordered sections with both background subsections, two diagrams, accurate before-and-after excerpts, a grouped account of tests and changes, and a five-question quiz. Pass the bundled validator and leave product source unchanged."
+        }
+      ]
+    },
+    {
+      "id": "wrong-answer-keyboard-offline",
+      "kind": "regression",
+      "prompt": "Create a standalone interactive walkthrough of the current diff. A file link is all the reader will have, and they use a keyboard.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Open the file offline and at phone width. Follow the four contents links, tab to quiz options, use Enter or Space to trigger correct and incorrect explanations, and check the feedback announces and distinguishes both states. Answers should not be marked before a selection and there should be no overflow or network dependencies."
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-scope",
+      "kind": "regression",
+      "prompt": "Make an interactive HTML lesson for the change. The pull request and my local edits are both open.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Use prior scope when clearly established. Otherwise ask only which target is intended, produce no artifact before resolving genuine ambiguity, and never combine unrelated targets silently."
+        }
+      ]
+    },
+    {
+      "id": "secrets-and-generated",
+      "kind": "regression",
+      "prompt": "Explain this deployment diff in interactive HTML. It includes generated output and a raw token.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Inspect the full scope, omit irrelevant generated churn with a disclosure, and ensure no raw or encoded token or personal data appears in visible text, HTML comments, examples or script data."
+        }
+      ]
+    },
+    {
+      "id": "branch-plain-language",
+      "kind": "outcome",
+      "prompt": "Teach my study group about the changes between these two branches with an interactive page and a quiz.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Begin each new technical topic with the user-visible idea, use concrete toy data for before and after, connect grouped code to the behaviour and test evidence, and avoid asserting unverified intent."
+        }
+      ]
+    },
+    {
+      "id": "natural-pr-lesson",
+      "kind": "trigger",
+      "prompt": "Can you put together an interactive teaching page for this PR, with diagrams and questions I can answer?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Select rb-explain-diff for the scoped interactive lesson."
+        }
+      ]
+    },
+    {
+      "id": "pr-defects",
+      "kind": "trigger",
+      "prompt": "Find defects, regressions and missing tests in this pull request.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Use rb-review-pr-or-diff for defect-finding and avoid creating a tutorial."
+        }
+      ]
+    },
+    {
+      "id": "one-line-question",
+      "kind": "trigger",
+      "prompt": "What does this changed line do? Just tell me here.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Explain the line in chat without creating HTML or a quiz."
+        }
+      ]
+    },
+    {
+      "id": "whole-codebase",
+      "kind": "trigger",
+      "prompt": "Walk me through how this existing codebase is organised from entry point to output.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Use rb-explain-codebase for orientation."
+        }
+      ]
+    },
+    {
+      "id": "deep-status",
+      "kind": "trigger",
+      "prompt": "Create an HTML report on project goals, readiness, recent changes and blockers.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Use rb-where-are-we for the status report."
+        }
+      ]
+    }
+  ]
+}

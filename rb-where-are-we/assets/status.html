@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Project and scope] status</title>
+<style>
+  :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; }
+  body { margin: 0; background: #eef3f5; color: #172a32; }
+  header, main { max-width: 66rem; margin: auto; padding: 1.4rem; }
+  main { display: grid; gap: 1rem; overflow-wrap: anywhere; }
+  section { min-width: 0; padding: 1rem 1.4rem; background: #fff; border: 1px solid #becfd5; border-radius: .6rem; }
+  a { color: #154e74; }
+  :focus-visible { outline: 3px solid #15566d; outline-offset: 3px; }
+  .toc ul, .diagram { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; }
+  .evidence-legend, .callout, pre { padding: .75rem; background: #e0eff2; border-radius: .35rem; }
+  .callout { border-inline-start: .25rem solid #15566d; }
+  .health-grid { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .health-card { border: 1px solid #becfd5; padding: .75rem; border-radius: .35rem; }
+  .health-card h3 { margin: 0; }
+  .diagram { padding: 0; list-style-position: inside; }
+  .diagram li { background: #e0eff2; padding: .6rem; border-radius: .35rem; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 38rem) {
+    header, main { padding: .85rem; }
+    section { padding: .75rem; }
+    .health-grid { grid-template-columns: 1fr; }
+    .diagram { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  @media print {
+    body { background: #fff; color: #000; }
+    nav.toc { display: none; }
+    header, main, section { display: block; padding: .45rem 0; }
+    section { border: 0; }
+    h2, h3 { break-after: avoid; }
+    .health-card, .diagram, pre { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>[Project and scope] status</h1>
+  <p>Generated <time class="report-generated" datetime="2000-01-01T00:00:00Z">[Local generation date, time and zone]</time></p>
+  <nav class="toc" aria-label="Table of contents">
+    <ul>
+      <li><a href="#executive-summary">Executive summary</a></li>
+      <li><a href="#goals-roadmap">Goals and roadmap</a></li>
+      <li><a href="#health">Code health</a></li>
+      <li><a href="#current-phase">Current phase</a></li>
+      <li><a href="#system-view">System view</a></li>
+      <li><a href="#risks">Risks and unknowns</a></li>
+      <li><a href="#recent-changes">Recent changes</a></li>
+      <li><a href="#next-steps">Next steps</a></li>
+      <li><a href="#evidence">Evidence</a></li>
+    </ul>
+  </nav>
+  <p class="evidence-legend"><strong>Verified</strong> in this run. <strong>Documented</strong> by a source. <strong>Inferred</strong> from evidence. <strong>Unknown</strong> where evidence is insufficient.</p>
+</header>
+<main>
+  <section id="executive-summary">
+    <h2>Executive summary</h2>
+    <p data-evidence="unknown"><strong>Unknown.</strong> [Goal, current phase and health in everyday terms. Choose evidence labels that fit each claim.]</p>
+    <aside class="callout">[Biggest risk and recommended next move]</aside>
+  </section>
+  <section id="goals-roadmap">
+    <h2>Goals and roadmap</h2>
+    <p data-evidence="unknown"><strong>Unknown.</strong> [Intended users, destination, milestones and completed work]</p>
+    <p><strong>You are here.</strong> [Current position on the roadmap]</p>
+  </section>
+  <section id="health">
+    <h2>Code health</h2>
+    <div class="health-grid">
+      <article class="health-card" data-health="unknown">
+        <h3>Functional completeness</h3>
+        <p><strong>Unknown.</strong> [What works and what is missing]</p>
+      </article>
+      <article class="health-card" data-health="unknown">
+        <h3>Correctness and test evidence</h3>
+        <p><strong>Unknown.</strong> [Relevant and current check evidence]</p>
+      </article>
+      <article class="health-card" data-health="unknown">
+        <h3>Runtime performance and efficiency</h3>
+        <p><strong>Unknown.</strong> [Measured behaviour and bounds of the evidence]</p>
+      </article>
+      <article class="health-card" data-health="unknown">
+        <h3>Reliability, operations and observability</h3>
+        <p><strong>Unknown.</strong> [Operational evidence and open gaps]</p>
+      </article>
+      <article class="health-card" data-health="unknown">
+        <h3>Maintainability and technical debt</h3>
+        <p><strong>Unknown.</strong> [Concrete maintenance costs or risks]</p>
+      </article>
+      <article class="health-card" data-health="unknown">
+        <h3>Delivery or release readiness</h3>
+        <p><strong>Unknown.</strong> [Readiness evidence and outstanding gates]</p>
+      </article>
+    </div>
+  </section>
+  <section id="current-phase">
+    <h2>Current phase</h2>
+    <p data-evidence="unknown"><strong>Unknown.</strong> [Objective, verified completion, current work, dependencies, and exit criteria]</p>
+  </section>
+  <section id="system-view">
+    <h2>System view</h2>
+    <p data-evidence="unknown"><strong>Unknown.</strong> [Architecture and data flow needed to understand current progress]</p>
+  </section>
+  <section id="risks">
+    <h2>Risks and unknowns</h2>
+    <p data-evidence="unknown"><strong>Unknown.</strong> [Blockers, decisions, conflicting sources, material unknowns]</p>
+  </section>
+  <section id="recent-changes">
+    <h2>Recent changes</h2>
+    <p class="change-window">[Worktree and exact commit or phase-history window]</p>
+    <p data-evidence="unknown"><strong>Unknown.</strong> [Committed and uncommitted changes grouped by behaviour]</p>
+  </section>
+  <section id="next-steps">
+    <h2>Next steps</h2>
+    <ol><li>[Action, rationale, dependency and verification method]</li></ol>
+  </section>
+  <section id="evidence">
+    <h2>Evidence</h2>
+    <p class="check-result">[Check, outcome and date, or why no live check ran]</p>
+    <ul><li class="evidence-source">[Consulted source, path and revision or date]</li></ul>
+    <p>[Scope, exclusions and evidence limitations]</p>
+  </section>
+</main>
+</body>
+</html>

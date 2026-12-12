@@ -53,7 +53,7 @@ Use this structure for every phase:
 
 ## Testing Strategy
 
-Keep the applicable sections below and omit the rest. Link existing test plans rather than copying them.
+Keep the applicable sections below and omit the rest. Match each test level to the failure it should catch. Link existing test plans rather than copying them.
 
 ### Unit and Property Tests
 
@@ -70,6 +70,8 @@ Keep the applicable sections below and omit the rest. Link existing test plans r
 ### Scientific, Stochastic, Performance, and Security Checks
 
 ### Fixtures, Test Data, Mocks, and External-Service Simulation
+
+Use representative, secret-free fixtures and record the source of trusted test data.
 
 ### Coverage Expectations
 

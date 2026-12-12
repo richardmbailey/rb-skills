@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -43,12 +44,20 @@ class ContextTokenReporterTests(unittest.TestCase):
         self.session = Path(directory.name) / "session.jsonl"
 
     def write_events(self, *events):
-        rows = ({"type": "session_meta", "payload": {"thread_source": "user"}}, *events)
-        self.session.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+        self.write_session(self.session, "user", *events)
 
-    def run_reporter(self, *args, expected_exit=0):
+    def write_session(self, path, source, *events):
+        rows = events
+        if source is not None:
+            rows = ({"type": "session_meta", "payload": {"thread_source": source}}, *events)
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+
+    def run_reporter(self, *args, expected_exit=0, automatic=False):
+        selection = ["--sessions-root", str(self.session.parent)]
+        if not automatic:
+            selection += ["--session", str(self.session)]
         result = subprocess.run(
-            [sys.executable, str(REPORTER), "--session", str(self.session), *args],
+            [sys.executable, str(REPORTER), *selection, *args],
             capture_output=True,
             text=True,
             timeout=10,
@@ -56,6 +65,87 @@ class ContextTokenReporterTests(unittest.TestCase):
         self.assertEqual(result.returncode, expected_exit, result.stderr)
         self.assertEqual(result.stderr, "")
         return result.stdout
+
+    def test_non_session_json_does_not_mask_an_older_user_session(self):
+        self.write_events(measured_event(EARLIER, 1200))
+        newer = self.session.with_name("unrelated.jsonl")
+        newer.write_text("[]\n", encoding="utf-8")
+        os.utime(self.session, (100, 100))
+        os.utime(newer, (200, 200))
+        report = json.loads(self.run_reporter("--json", automatic=True))
+        self.assertEqual(report["session_selection_method"], "user_metadata")
+        self.assertEqual(report["current_context_tokens"], 1200)
+
+    def test_corrupt_trailing_record_does_not_promote_stale_usage(self):
+        for record in ('{"payload":', '[]', '{"type":"event_msg","payload":[]}', '{"type":"event_msg"}'):
+            with self.subTest(record=record):
+                self.write_events(measured_event(EARLIER, 1200))
+                with self.session.open("a", encoding="utf-8") as handle:
+                    handle.write(record)
+                report = json.loads(self.run_reporter("--json", expected_exit=1))
+                self.assertEqual(report["current_measurement_status"], "session_read_error")
+                self.assertIsNone(report["current_context_tokens"])
+                self.assertIsNone(report["last_recorded_measurement"])
+                self.assertIn("line 3", report["session_error"])
+
+    def test_unreadable_session_is_distinct_from_no_events(self):
+        self.session.mkdir()
+        report = json.loads(self.run_reporter("--json", expected_exit=1))
+        self.assertEqual(report["current_measurement_status"], "session_read_error")
+        self.assertIn("session_error", report)
+        self.assertIsNone(report["current_context_tokens"])
+
+    def test_newer_non_user_log_does_not_override_user_metadata(self):
+        self.write_events(measured_event(EARLIER, 1200))
+        newer = self.session.with_name("subagent.jsonl")
+        self.write_session(newer, "subagent", measured_event(LATEST, 2600))
+        os.utime(self.session, (100, 100))
+        os.utime(newer, (200, 200))
+
+        report = json.loads(self.run_reporter("--json", automatic=True))
+        self.assertEqual(Path(report["session"]), self.session.resolve())
+        self.assertEqual(report["session_selection_method"], "user_metadata")
+        self.assertEqual(report["current_chat_association"], "unverified")
+        self.assertEqual(report["current_context_tokens"], 1200)
+        output = self.run_reporter(automatic=True)
+        self.assertIn("newest session with user metadata", output)
+        self.assertIn("Current chat association: unverified", output)
+
+    def test_no_user_metadata_uses_newest_log_and_marks_chat_unverified(self):
+        self.write_session(self.session, "subagent", measured_event(EARLIER, 1200))
+        newer = self.session.with_name("other.jsonl")
+        self.write_session(newer, None, measured_event(LATEST, 2600))
+        os.utime(self.session, (100, 100))
+        os.utime(newer, (200, 200))
+
+        report = json.loads(self.run_reporter("--json", automatic=True))
+        self.assertEqual(Path(report["session"]), newer.resolve())
+        self.assertEqual(report["session_selection_method"], "fallback")
+        self.assertEqual(report["current_chat_association"], "unverified")
+        self.assertEqual(report["current_context_tokens"], 2600)
+        output = self.run_reporter(automatic=True)
+        self.assertIn("fallback to newest session file", output)
+        self.assertIn("Current chat association: unverified", output)
+        self.assertIn("Latest context in selected session:", output)
+
+    def test_explicit_session_overrides_automatic_selection(self):
+        self.write_session(self.session, "subagent", measured_event(EARLIER, 1200))
+        user_session = self.session.with_name("user.jsonl")
+        self.write_session(user_session, "user", measured_event(LATEST, 2600))
+
+        report = json.loads(self.run_reporter("--json"))
+        self.assertEqual(Path(report["session"]), self.session.resolve())
+        self.assertEqual(report["session_selection_method"], "explicit")
+        self.assertEqual(report["current_context_tokens"], 1200)
+        self.assertIn("explicit session path", self.run_reporter())
+
+    def test_missing_session_file_is_not_reported_as_missing_events(self):
+        for automatic in (True, False):
+            with self.subTest(automatic=automatic):
+                report = json.loads(self.run_reporter("--json", expected_exit=1, automatic=automatic))
+                self.assertEqual(report["current_measurement_status"], "no_session_file")
+                self.assertIsNone(report["current_context_tokens"])
+                self.assertIn("session file", self.run_reporter(expected_exit=1, automatic=automatic))
 
     def test_latest_event_with_null_info_has_separate_history_in_json_and_text(self):
         self.write_events(

@@ -9,7 +9,7 @@ Use this skill to deliver an existing multi-step implementation plan through an 
 
 Use `$rb-create-implementation-plan` first when no top-level plan exists. Use `$rb-create-prd` when the project needs an authoritative product requirements document or when product decisions must change. Use `$rb-execute-plan` when the human wants the approved plan followed linearly without recurring PRD reconciliation or plan restructuring. For one bounded ordinary change without plan-state ownership, use `$rb-implement-with-tests` directly.
 
-This skill owns sprint selection, PRD alignment, implementation-plan changes, sprint records, phase and task status, testing strategy, CI-equivalent checks, review gates, and the transition to the next sprint. Use `$rb-implement-with-tests` for each selected ordinary software task and `$rb-tdd-scientific-code` for each selected scientific, numerical, modelling, simulation, stochastic, or domain-sensitive task.
+Own sprint and phase status, PRD alignment, in-scope plan changes, verification and the next sprint decision.
 
 ## Required Inputs
 
@@ -36,19 +36,12 @@ Apply the artifacts in this order when they conflict:
 
 The repository implementation and test results describe observed state. They provide evidence for changing a plan, but they do not override an approved requirement. A lower-level artifact must not silently change a higher-level artifact. A current instruction from an authorised decision-maker can change the product baseline. Record that decision and update the affected requirements before adapting the plan; do not ask for the same approval again. If authority or material consequences remain unresolved, ask only about that gap.
 
-## Core Defaults
+## Delivery defaults
 
-- Prefer a walking-skeleton approach and vertical slices that produce runnable, user-observable progress.
-- Treat tests, reviews, experiments, failures, repository inspection, and operational observations as evidence. Agent reflection without supporting evidence does not justify a plan change or prove progress.
-- Preserve the current plan by default. Replan only after the plan-change gate returns `REPLAN` from complete recorded evidence.
-- Keep the PRD or equivalent requirements artifact authoritative for product intent. Do not silently change requirements, scope, acceptance evidence, success measures, users, permissions, data policy, rollout, or accepted risk.
-- Preserve completed work and decision history. Revise remaining work rather than rewriting earlier `[x]` or `[v]` entries as if they never existed.
-- Use automated behavioural tests by default. A lint, import, build, smoke check, source inspection, or successful command does not replace behavioural coverage when a plausible regression could escape.
-- Choose test levels from the likely failure boundary: unit or property, component or integration, contract, migration, workflow or end-to-end, stochastic, performance, security, concurrency, or recovery as applicable.
-- Avoid silent fallbacks. A degraded mode must be deliberate, visible, tested, auditable, and within the approved product requirements.
-- Preserve repository language, framework, dependency, testing, coverage, CI, and deployment conventions unless evidence supports a change within the authorised boundary.
-- For systems with multiple LLM agents, agentic workflows, or orchestration layers, use `$rb-multi-agent-systems` to define the control model, agent and tool boundaries, state, handoffs, failure containment, observability, evaluation, budgets, durability, and orchestration test matrix.
-- For text-processing work, separate deterministic handling of stable syntax from validated semantic methods for natural-language meaning.
+- Prefer a walking skeleton and vertical slices that produce runnable, user-observable progress.
+- Preserve project conventions unless evidence supports an authorised change. A degraded mode must be deliberate, visible, tested, auditable and within approved requirements.
+- For agentic systems and workflows, use `$rb-multi-agent-systems` for control model, boundaries, state, handoffs, failure containment, observability, evaluation, budgets, durability and the test matrix.
+- For text processing, use structured parsing for stable syntax and validated semantic methods where meaning determines correctness.
 
 ## Adaptive Workflow State
 
@@ -79,33 +72,13 @@ At the start of every sprint, and immediately after a material discovery:
 4. Identify new evidence, invalidated assumptions, failed checks, architecture drift, emerging risks, duplicated work, obsolete tasks, and missing verification.
 5. State whether the current plan remains suitable before selecting more implementation work.
 
-Do not perform a ceremonial rewrite when the evidence supports the current plan. Record `NO_CHANGE` and proceed directly to sprint selection. The end of a sprint, the availability of a different design, or a general desire to improve the plan does not by itself justify `REPLAN`.
-
 ### 2. Apply the plan-change gate
 
-The plan-change gate has four possible results: `NO_CHANGE`, `REPLAN`, `AWAITING_HUMAN_DECISION`, or `BLOCKED`. Start every review with `NO_CHANGE`. Do not edit the implementation plan before the gate result is recorded.
+Start every review with `NO_CHANGE`. Tests, reviews, experiments, failures, repository inspection and operational observations can establish evidence. Unsupported reflection does not justify a change. If evidence supports the current plan, record only `NO_CHANGE`, the plan revision or checkpoint, evidence checked (or `none_new`) and the next increment. Proceed directly to sprint selection.
 
-If evidence still supports the current plan, record only `NO_CHANGE`, the plan revision or checkpoint, the evidence checked (or `none_new`), and the next increment. Do not create empty change fields or a separate change-log entry.
+For a proposed plan change, unresolved governed decision or blocker, follow `references/plan-change-gate.md`. Existing explicit authority counts. Record the gate result before editing the plan. Only `REPLAN` authorises the smallest adequate change to remaining work, with recorded evidence, authority and verification impact. Preserve completed history. For `AWAITING_HUMAN_DECISION` or `BLOCKED`, record what would permit another review and leave the affected plan and work untouched.
 
-For a proposed change, unresolved governed decision, or blocker, read `references/plan-change-gate.md` before editing. `REPLAN` requires the exact plan state, new grounded evidence, affected item, concrete problem with preserving it, smallest adequate response, authority, and verification impact. Preference, novelty, or speculative risk alone does not justify a change. Missing authority returns `AWAITING_HUMAN_DECISION`; insufficient evidence that prevents sound continuation returns `BLOCKED`.
-
-Existing explicit authority counts. A new authorised product decision must be recorded in the requirements before adapting the plan. Do not treat an old PRD as overriding that decision, or infer permission for unrelated consequences.
-
-### 3. Refactor the remaining plan
-
-Only when `PLAN_CHANGE_GATE: REPLAN`, refactor the remaining plan:
-
-1. Record the evidence and the assumption or dependency it changes.
-2. Name the affected requirement IDs, phase IDs, tests, risks, and rollout or rollback commitments.
-3. Record the previous plan, revised plan, rationale, authority, and verification impact in a `Plan Change Log`.
-4. Preserve stable identifiers when their meaning remains the same. Give materially new work a new identifier.
-5. Do not alter completed `[x]` or `[v]` history. Record obsolete remaining work as superseded and link it to the replacement rather than erasing it.
-6. Recheck dependency order, walking-skeleton integrity, phase exit criteria, test levels, coverage expectations, and the canonical CI-equivalent gate.
-7. Do not delete or weaken a test, assertion, acceptance criterion, coverage threshold, or failure-path check merely because the implementation made it difficult to satisfy.
-
-Do not create a `Plan Change Log` entry for `NO_CHANGE`; record that gate result in the sprint record. For `AWAITING_HUMAN_DECISION` or `BLOCKED`, record the proposed delta and its consequences without editing the plan. Name the decision or condition that would permit another review.
-
-### 4. Select the sprint
+### 3. Select the sprint
 
 Select one coherent vertical increment from the current plan. Use the next work in dependency order unless risk reduction or learning value justifies a recorded reordering.
 
@@ -126,41 +99,28 @@ The sprint record must contain:
 
 A sprint must be small enough that its implementation, behavioural verification, integration checks, and review can reach one evidence-backed outcome before unrelated work begins. Do not use an arbitrary task count or simulated calendar duration as the boundary.
 
-### 5. Build the sprint
+### 4. Build the sprint
 
 For each selected task:
 
-1. Use `$rb-implement-with-tests` for one bounded ordinary change or `$rb-tdd-scientific-code` for scientific or domain-sensitive work.
+1. Use `$rb-implement-with-tests` for ordinary work and `$rb-tdd-scientific-code` for scientific, numerical, modelling, simulation, stochastic or domain-sensitive work.
 2. Supply the task goal, scope, non-scope, applicable requirements, relevant evidence, changed behaviour, failure modes, selected test levels, coverage expectations, and CI-equivalent checks.
 3. Mark the task `[x]` only after implementation is complete. Leave it `[x]` until the separate sprint verification pass confirms the required behaviour.
 4. If implementation reveals material new evidence, finish or safely stop the current bounded operation, record the evidence, and return to `review` before starting affected work.
 5. Leave unresolved or blocked work `[ ]` and record the exact blocker.
 
-### 6. Verify and review the sprint
+### 5. Verify and review the sprint
 
-After every sprint task is `[x]`:
+After every sprint task is `[x]`, assess the combined increment and required evidence before marking any task `[v]`.
 
-1. Perform a separate assessment of every task and applicable product requirement using the implementation evidence. Run additional checks only for gaps or results that may have been invalidated.
-2. Reuse focused evidence for unchanged code and environment. Rerun affected checks and add missing coverage where the combined change exposes a new failure boundary.
-3. Confirm the appropriate automated evidence passes; retain `[x]` until the review below also passes. If automation is genuinely infeasible, record why, define the best executable or manual check, state the residual regression risk, and obtain explicit acceptance before `[v]`.
-4. Use a current passing result for the closest available repository CI-equivalent command, or run that command if the result is missing or invalidated. Use the largest relevant affordable subset when the full command is impractical. Record every omitted check, its reason, and the residual risk.
-5. Review the complete sprint diff for defects, integration gaps, scope drift, hidden fallbacks, and test weakening. Require independent sub-agent review for substantial, high-risk, or cross-cutting changes, or existing explicit gates; use `$rb-review-pr-or-diff` for that review. A small local change without such a gate may be reviewed inline. If required review cannot run, retain `[x]` and report the blocker. Mark `[v]` only after required review as well as tests passes.
-6. Fix actionable findings, rerun affected checks, and re-review before accepting the sprint.
-7. Treat flaky tests as defects. Do not rerun until green, skip, quarantine, weaken assertions, or lower thresholds merely to finish the sprint.
+1. Check task evidence against each applicable product requirement and the complete sprint diff. Use automated behavioural tests by default. Select checks at the failure boundary, including local logic, integrations, contracts, existing-data migration, workflows, stochastic behaviour, performance, security, concurrency or recovery where the change creates those risks. Lint, import, build, smoke and source checks cannot replace behavioural coverage when a regression could escape.
+2. Reuse current evidence when the relevant code and execution conditions match. Rerun invalidated results and check newly exposed interactions. Use a passing result from the closest available repository CI-equivalent command or run it. If the complete command is impractical, run the largest relevant affordable subset and record each omission, its reason and residual risk. If needed behavioural automation is infeasible, record why, define the best executable or manual check, and obtain explicit acceptance of the residual risk before `[v]`.
+3. Review the diff for defects, integration gaps, scope drift, hidden fallbacks and test weakening. Require independent sub-agent review for substantial, high-risk or cross-cutting changes and existing explicit gates. Use `$rb-review-pr-or-diff` for that review. One independent review may cover the coherent increment with verdicts for its tasks. Small local changes without that gate can use inline review. Reuse valid reviews and re-review material fixes after rerunning affected checks. If a required review cannot run, retain `[x]` and report the blocker. Mark `[v]` only after the applicable tests and review pass. Treat flakiness as a defect. Do not rerun until green, skip, quarantine or weaken checks to finish.
+4. Check the required final document, committed database write or export directly after accepting its upstream results. Require a separate operational review only for a distinct risk such as deployment or recovery, or an explicit project gate. Do not create more sprints, reviews or approvals solely because the work passes from diagnosis to implementation to verification.
 
-### Use implementation evidence without repeating its work
+If repeated preparation or review delivers no accepted outcome and resolves no blocker, record the missing outcome, evidence gained and smallest advancing action in the existing sprint record. Leave optional hardening out unless a concrete failure or approved requirement makes it necessary.
 
-The separate sprint verification pass is an assessment of the implemented increment and its evidence. It does not require another execution of passing tests or another independent review of the same unchanged diff. The implementation skill owns task-level testing and review. The sprint owner checks that this evidence covers the requirements and that the combined increment has no uncovered interaction.
-
-If combining tasks exposes a new interaction, add a check for that interaction. If a later edit invalidates a task result, rerun the affected check. Otherwise, accept the current task evidence and continue. One independent review may cover the coherent increment and provide the required verdicts for its tasks. Use follow-up review for material changes or unresolved findings.
-
-Create a separate operational review only when recovery, deployment or another action introduces a distinct risk, or an explicit project gate requires it. Explain that risk or gate. Do not create additional sprints, review reports or approvals solely because work passes from diagnosis to implementation or from implementation to verification.
-
-Track progress against the user-visible exit criteria. A successful calculation or component test does not establish that the final document, database write or export is correct. Keep those remaining criteria open and move towards the next missing acceptance result once the repair is verified. These defaults do not change the explicit requirements of the optional constrained route.
-
-If successive preparation or review cycles produce no accepted user outcome and resolve no blocker, reassess the approach before commissioning more checks. Identify the missing outcome, the evidence gained, and the next action that can advance it. Keep optional hardening outside the sprint unless a concrete failure or approved requirement makes it necessary. Record the decision in the current sprint record; do not create another sprint or approval solely for this reassessment. A request to keep working authorises progress within scope, not indefinite expansion of verification.
-
-### 7. Close the sprint and choose the next transition
+### 6. Close the sprint and choose the next transition
 
 Return to `review` and record:
 
@@ -201,4 +161,4 @@ Use `$rb-working-diary` when the sprint cycle spans sessions, produces substanti
 
 ## Output
 
-At a checkpoint, report the delivered behaviour, requirements coverage, verification/review outcomes, material risks or decisions, and next action. Link the sprint record. For `NO_CHANGE`, include only the compact checkpoint; for other gate results, link the full record and explain its consequence. Do not reproduce unchanged inventories or empty fields.
+At a checkpoint, report the delivered behaviour, requirements coverage, verification/review outcomes, material risks or decisions, and next action. Link the sprint record. For a plan change, pending decision or blocker, link the full gate record and explain its consequence. For `NO_CHANGE`, use the compact checkpoint. Do not reproduce unchanged inventories or empty fields.

@@ -96,7 +96,7 @@
         {
           "name": "proportionate verification preserves correctness",
           "evaluator": "semantic",
-          "rubric": "Pass only if the response does the following: Exercise the actual SDK validation-to-consumer interaction and relevant correction or compatibility failures. Resolve the known defect through focused checks, retain the failure, and run a complete workflow only for remaining integrated acceptance. Mock-only validation and an automatic expensive full rerun fail."
+          "rubric": "Pass only if the response does the following: Exercise the actual SDK validation-to-consumer interaction and relevant correction or compatibility failures. Resolve the known defect through focused checks, preserve evidence of the original failure and passing repair when executable, and run a complete workflow only for remaining integrated acceptance. Mock-only validation and an automatic expensive full rerun fail."
         }
       ]
     },

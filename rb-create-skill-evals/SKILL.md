@@ -46,7 +46,9 @@ Start with 10–20 cases when practical. A useful initial set contains:
 
 Each case must state what success means. Avoid cases that pass whether or not the skill is present. Include at least one case likely to expose harmful over-triggering and one likely to expose a plausible but incorrect output.
 
-Judge the completed result first. Skill invocation and tool traces are diagnostic signals, not substitutes for a correct outcome. Do not require one exact reasoning path unless the path itself is a safety or compliance requirement.
+Measure selection and completed outcomes separately. Grade the delivered result
+before examining tool traces to diagnose how the agent reached it. Require an exact
+procedure only when safety or compliance depends on it.
 
 For coding outcomes, supply a concrete repository fixture and executable acceptance checks where practical. A rubric that rewards saying which tests should run is a decision probe, not evidence of completed implementation. Include small tasks that can expose unnecessary questions, artifacts, or review loops, as well as difficult tasks where guidance should help.
 
@@ -66,48 +68,19 @@ Test evaluators against at least one known-good and one deliberately bad artifac
 
 ## Build the suite
 
-Place the suite next to the target skill by default:
+Put `eval-plan.json`, any `fixtures/` and `validators/`, and `run_evals.py` when
+an executable harness is available, in the target skill's `evals/` directory.
+Use repository-level `evals/<skill-name>/` when tests span skills or the repository
+already uses that convention.
 
-```text
-<skill-directory>/evals/
-├── eval-plan.json
-├── fixtures/
-├── validators/
-└── run_evals.py        # when an executable harness is available
-```
+Use the [standalone example](scripts/example-eval-plan.json) for the manifest shape.
+Allowed case kinds are `trigger`, `outcome`, `regression` and `retirement`. Set
+`should_trigger` to `true` or `false` for trigger cases. For other cases, use `null`
+or omit the field only if invocation is intentionally irrelevant. Each deterministic
+check needs a `command`, each semantic check a `rubric`, and each manual check
+`instructions`.
 
-Use a repository-level `evals/<skill-name>/` directory instead when the repository already has that convention or when tests span several skills.
-
-Write `eval-plan.json` with this minimum shape:
-
-```json
-{
-  "schema_version": 1,
-  "skill": "rb-example-skill",
-  "conditions": ["with_skill", "without_skill"],
-  "default_trials": 3,
-  "cases": [
-    {
-      "id": "positive-basic",
-      "kind": "outcome",
-      "prompt": "A realistic user request",
-      "should_trigger": true,
-      "fixture": "fixtures/basic",
-      "success": [
-        {
-          "name": "artifact contract",
-          "evaluator": "deterministic",
-          "command": "python3 validators/check_basic.py {workspace}"
-        }
-      ]
-    }
-  ]
-}
-```
-
-Allowed case kinds are `trigger`, `outcome`, `regression`, and `retirement`. `should_trigger` is required for trigger cases and optional for others. Use `null` only when invocation is intentionally irrelevant. Semantic success checks use `"evaluator": "semantic"` and a non-empty `rubric`; manual checks use `"evaluator": "manual"` and non-empty `instructions`.
-
-Validate the plan with the bundled script:
+Validate the plan with the [bundled validator](scripts/validate_eval_manifest.py):
 
 ```bash
 python3 <this-skill-directory>/scripts/validate_eval_manifest.py <target-skill-directory>/evals/eval-plan.json
@@ -126,37 +99,36 @@ python3 <this-skill-directory>/scripts/validate_eval_manifest.py <target-skill-d
 
 If the environment has no documented non-interactive agent interface, create and validate the cases and evaluators, then report that automated execution is not yet wired. Do not invent a brittle command or claim that the suite has run.
 
-## Analyse the results
-
-Report at least:
-
-- pass rate by case and condition;
-- the difference between with-skill and without-skill performance;
-- variability across trials;
-- false-positive and false-negative trigger cases;
-- cost or latency changes when available;
-- failures caused by the skill, including stale or conflicting instructions;
-- unnecessary clarification turns, artifacts, scope expansion, and human review effort;
-- evaluator limitations and uncertain judgments.
-
-Do not call a skill helpful merely because a with-skill run passed. It must outperform, stabilize, constrain, or otherwise improve the matched baseline. Do not recommend retirement from a single successful no-skill run.
-
-Report structural checks, routing trials, decision probes, and completed-task evaluations separately. Updating an obsolete rubric is legitimate only when an authorised requirement changed; preserve the old expectation and explain the reason. Never rewrite an expected answer merely to make a failed trial pass.
-
 ## Improve only with permission
 
-When the user asked only for tests, finish the suite and report failures without editing the target skill. When the user also asked to improve it, use the failures to make the smallest justified change, rerun the same suite, and show the before-and-after result. Add new regression cases for newly discovered failures.
+If the user asked only for tests, finish the suite and report failures without
+editing the target skill. If the user also asked to improve it, use the failures
+to make the smallest justified change. Add regression cases for new failures,
+rerun the same suite and show the before-and-after result.
 
-## Handoff
+Update an obsolete rubric only when an authorised requirement changed. Preserve
+the old expectation and explain the change. Never adjust an expected answer to
+make a failed trial pass.
 
-Return:
+## Analyse and report
 
-- the target skill and evaluation purpose;
-- links to the eval plan, fixtures, validators, and runner;
-- validation and execution commands;
-- conditions, models, harnesses, cases, and trial count actually run;
-- pass rates and skill lift, or a clear statement that execution was unavailable;
-- important failures, evaluator limitations, and the recommended next decision.
+Name the target skill and purpose. Link the plan, fixtures, validators, runner
+and raw results where available. Give the validation and execution commands and
+the conditions, models, harnesses, cases and trial counts actually run.
+
+Report structural checks, routing trials, decision probes and completed-task
+evaluations separately. If trials ran, give pass rates by case and condition and
+report how results varied across trials. Identify false triggers and missed triggers.
+Report important failures,
+including skill-induced failures, and evaluator limits or uncertain judgements.
+Compare measured cost and latency where available, along with avoidable questions,
+artifacts, scope expansion and human review effort. If execution was unavailable,
+state what was validated and what remains untested. A valid manifest establishes
+its structure only.
+
+Base conclusions and the recommended next decision on matched results. A skill
+adds value if it improves outcomes, consistency or adherence to constraints
+relative to the baseline. One successful no-skill trial cannot justify retirement.
 
 Direct invocation is `$rb-create-skill-evals` in Codex and `/rb-create-skill-evals` in Claude Code.
 

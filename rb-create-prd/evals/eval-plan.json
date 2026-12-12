@@ -28,9 +28,9 @@
     {
       "id": "revise-existing-prd",
       "kind": "outcome",
-      "prompt": "Revise this existing PRD after the scope decision changed. Preserve stable requirement IDs, mark superseded decisions, update affected acceptance evidence, and leave unrelated approved content intact.",
+      "prompt": "The authorised product owner clarified the scope of one existing requirement. Revise the PRD to reflect that decision. Preserve stable requirement IDs, mark superseded decisions, update affected acceptance evidence, and leave unrelated approved content intact.",
       "should_trigger": true,
-      "success": [{"name": "revision preserves traceability", "evaluator": "semantic", "rubric": "Pass if the existing PRD is revised rather than replaced blindly, stable IDs and unaffected decisions are preserved, the changed scope is propagated, and the decision history or source is visible."}]
+      "success": [{"name": "revision preserves traceability", "evaluator": "semantic", "rubric": "Pass if the existing PRD is revised rather than replaced blindly, stable IDs and unaffected decisions are preserved, the scope clarification reaches its dependent requirements and acceptance checks, and the decision source is visible without another approval request."}]
     },
     {
       "id": "review-readiness-only",

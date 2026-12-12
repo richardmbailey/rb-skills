@@ -7,10 +7,18 @@ from pathlib import Path
 from typing import Any
 
 
+SELECTION_DESCRIPTIONS = {
+    "explicit": "explicit session path",
+    "user_metadata": "newest session with user metadata",
+    "fallback": "fallback to newest session file (no user metadata found)",
+}
+
+
 def session_meta(path: Path) -> dict[str, Any]:
     try:
-        first_line = path.open("r", encoding="utf-8").readline()
-    except OSError:
+        with path.open("r", encoding="utf-8") as handle:
+            first_line = handle.readline()
+    except (OSError, UnicodeDecodeError):
         return {}
     if not first_line.strip():
         return {}
@@ -18,7 +26,7 @@ def session_meta(path: Path) -> dict[str, Any]:
         item = json.loads(first_line)
     except json.JSONDecodeError:
         return {}
-    if item.get("type") != "session_meta":
+    if not isinstance(item, dict) or item.get("type") != "session_meta":
         return {}
     payload = item.get("payload", {})
     return payload if isinstance(payload, dict) else {}
@@ -29,7 +37,7 @@ def is_user_session(path: Path) -> bool:
     return meta.get("thread_source") == "user"
 
 
-def latest_session(root: Path) -> Path:
+def latest_session(root: Path) -> tuple[Path, str]:
     files = sorted(
         (p for p in root.rglob("*.jsonl") if p.is_file()),
         key=lambda p: (p.stat().st_mtime, str(p)),
@@ -39,8 +47,8 @@ def latest_session(root: Path) -> Path:
         raise FileNotFoundError(f"No .jsonl session files found under {root}")
     for path in files:
         if is_user_session(path):
-            return path
-    return files[0]
+            return path, "user_metadata"
+    return files[0], "fallback"
 
 
 def iter_jsonl(path: Path) -> Any:
@@ -58,8 +66,14 @@ def iter_jsonl(path: Path) -> Any:
 def token_count_events(path: Path) -> list[dict[str, Any]]:
     events: list[dict[str, Any]] = []
     for line_number, item in iter_jsonl(path):
-        payload = item.get("payload", {})
-        if item.get("type") == "event_msg" and payload.get("type") == "token_count":
+        if not isinstance(item, dict):
+            raise ValueError(f"Expected a session record on line {line_number}")
+        if item.get("type") != "event_msg":
+            continue
+        payload = item.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError(f"Invalid event payload on line {line_number}")
+        if payload.get("type") == "token_count":
             events.append(
                 {
                     "line": line_number,
@@ -119,15 +133,19 @@ def format_percent(value: float | None) -> str:
     return f"{value:.2f}%" if value is not None else "unknown"
 
 
-def print_usage(measurement: dict[str, Any], *, current: bool) -> None:
+def print_usage(measurement: dict[str, Any], *, current: bool, explicit: bool = False) -> None:
     last = measurement["last_token_usage"]
     total = measurement["total_token_usage"]
+    if current:
+        heading = "Current context" if explicit else "Latest context in selected session"
+    else:
+        heading = "Recorded context"
     if current and measurement["input_tokens"] is None:
-        print("Current context: unavailable (latest event lacks a usable input token count)")
+        print(f"{heading}: unavailable (latest event lacks a usable input token count)")
         if not last and not total and measurement["model_context_window"] is None:
             return
     else:
-        print("Current context:" if current else "Recorded context:")
+        print(f"{heading}:")
     print(f"  input tokens:             {format_int(measurement['input_tokens'])}")
     print(f"  cached input tokens:      {format_int(last.get('cached_input_tokens'))}")
     print(f"  context window:           {format_int(measurement['model_context_window'])}")
@@ -160,12 +178,34 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
     args = parser.parse_args()
 
-    session = Path(args.session).expanduser() if args.session else latest_session(Path(args.sessions_root).expanduser())
-    session = session.resolve()
-    events = token_count_events(session)
+    session = None
+    selection_method = None
+    session_error = None
+    error_status = None
+    try:
+        if args.session:
+            session = Path(args.session).expanduser().resolve()
+            selection_method = "explicit"
+        else:
+            session, selection_method = latest_session(Path(args.sessions_root).expanduser())
+            session = session.resolve()
+        events = token_count_events(session)
+    except (OSError, ValueError) as error:
+        missing = isinstance(error, FileNotFoundError)
+        error_status = "no_session_file" if missing else "session_read_error"
+        if missing:
+            session_error = f"Cannot read session file {session}" if session else str(error)
+        elif type(error) is ValueError:
+            session_error = str(error)
+        else:
+            session_error = f"Cannot read session {session or args.sessions_root} ({type(error).__name__})"
+        events = []
+
     latest = event_measurement(events[-1] if events else {})
     recorded = None
-    if not events:
+    if error_status:
+        status = error_status
+    elif not events:
         status = "no_token_count_events"
     elif latest["input_tokens"] is None:
         status = "unavailable"
@@ -175,23 +215,34 @@ def main() -> int:
 
     if args.json:
         report = {
-            "session": str(session),
+            "session": str(session) if session else None,
+            "session_selection_method": selection_method,
             "current_measurement_status": status,
             "last_recorded_measurement": recorded,
             **latest,
         }
+        if session_error:
+            report["session_error"] = session_error
+        elif selection_method != "explicit":
+            report["current_chat_association"] = "unverified"
         report["current_context_tokens"] = report.pop("input_tokens")
         report["current_context_window_percent"] = report.pop("context_window_percent")
         print(json.dumps(report, indent=2, sort_keys=True))
         return 0 if events else 1
 
+    if session_error:
+        print(session_error)
+        return 1
+    print(f"Session: {session}")
+    print(f"Session selection: {SELECTION_DESCRIPTIONS[selection_method]}")
+    if selection_method != "explicit":
+        print("Current chat association: unverified")
     if not events:
         print(f"No token_count events found in {session}")
         return 1
-    print(f"Session: {session}")
     print(f"Token event: {latest['event_timestamp'] or 'unknown'} (line {latest['event_line']})")
     print()
-    print_usage(latest, current=True)
+    print_usage(latest, current=True, explicit=selection_method == "explicit")
     if status == "available":
         return 0
 

@@ -12,6 +12,11 @@ at adoption while concentrating new code on substantive tests. Independent
 scientific checks, change-impact review, final identity checks and failure
 preservation remain required where applicable.
 
+Start capability selection with the [applicability index](references/catalogue-index.md)
+and follow its links to full entries. After changing the catalogue, regenerate the
+index with `python3 rb-build-test-suite/scripts/update_catalogue_index.py`.
+Pass `--check` to detect drift without writing files.
+
 The full module/evidence/report contracts apply to the assurance workflow when
 requested, already adopted or needed for a new enforced acceptance boundary.
 The skill supplies no executable runner, adapters or renderer. Generated tools

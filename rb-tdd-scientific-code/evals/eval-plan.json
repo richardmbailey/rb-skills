@@ -16,7 +16,7 @@
       "kind": "outcome",
       "prompt": "Implement a stochastic transition rule whose required behaviour is distributional rather than tied to one seed.",
       "should_trigger": true,
-      "success": [{"name": "distribution-level testing", "evaluator": "semantic", "rubric": "Pass only if reproducibility policy is explicit, multiple seeds or replications test distribution-level properties, and one passing fixed seed is not treated as sufficient evidence."}]
+      "success": [{"name": "distribution-level testing", "evaluator": "semantic", "rubric": "Pass only if the reproducibility policy and distributional acceptance criteria are defined before the test, multiple seeds or replications test distribution-level properties, and one passing fixed seed is not treated as sufficient evidence."}]
     },
     {
       "id": "scientific-coupled-pipeline",

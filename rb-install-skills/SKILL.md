@@ -1,83 +1,30 @@
 ---
 name: "rb-install-skills"
-description: "Use for the full RB setup workflow: install or verify global skills, prepare AGENTS.md and CONTEXT.md, check visibility, and begin onboarding. For synchronization use $rb-sync-skills-repo; for setup repair use $rb-setup-local-agent-skills."
+description: "Install or verify the full RB setup, including project resources. Onboard only on request. For skills alone use $rb-sync-skills-repo. For targeted repair use $rb-setup-local-agent-skills."
 ---
 
 # RB Install Skills
 
-## Purpose
+## Choose the requested action
 
-Install or verify the RB skills setup for the current repository. Continue into onboarding when the user has requested it.
+- **Verify only.** Run the command below with `--check`, report gaps or failure and stop. A verification request does not authorise installation, repair, or onboarding.
+- **Set up.** Install global skills and missing project resources. If the user wants global skills alone, use `$rb-sync-skills-repo`.
+- **Onboard after setup.** Continue to `$rb-start-project` only if requested and verification succeeded.
 
-This is the setup entrypoint for new projects when the human wants global skills, project resources, and visibility checks prepared before normal start-project onboarding.
+## Run from the source pack
 
-## Inputs
+Confirm the existing target repository before changing directories. Default to the original working directory. Ask if missing or ambiguous. Do not create the project or install skills inside it.
 
-- Target repository path. Default to the current working directory.
-- Pack root. Discover it from `--pack-root`, `RB_AGENT_SKILLS_PACK`, this script's source-pack ancestors, symlinked global skills, the current directory or target directory, a sibling `rb-skills` directory, or a legacy sibling `_rb-agent-skills` directory.
-- Pack layout. The script supports:
-  - the current flat `rb-skills` repo layout, where skill folders live directly at repo root and global install uses `rb-sync-skills-repo/scripts/sync_skills_repo.py`;
-  - the legacy `_rb-agent-skills` layout, where skills live under `skills/` and project resources are installed by root `scripts/` helpers.
-- Agent selection. Use `--agent codex` or `--agent claude` when the user names a host. The default `--agent auto` selects Codex first when present, otherwise Claude Code when detected.
-- Skills directory. Pass `--dest /path/to/skills` for a custom flat-pack installation or check. Codex prefers existing links to this source in either global directory and otherwise defaults to `$HOME/.agents/skills`. If only one directory contains old copies or broken links, the checker reports them there. When both locations have links to this pack, or both contain only conflicting entries, select the intended directory with `--dest`.
-- Tool files: a flat-pack Claude target creates a missing `CLAUDE.md` bridge automatically. For other targets, add `CLAUDE.md` with `--claude` only when requested. Cursor rules remain optional. Codex project instructions belong in `AGENTS.md`; `CODEX.md` is ignored unless the user has configured it as a fallback filename.
-- Replacement flags: `--force` replaces managed project resource files only. `--replace-skills` backs up and replaces existing installed global skill folders during flat-pack sync.
+```bash
+python3 rb-install-skills/scripts/install_skills.py --target /path/to/project --agent codex --check
+```
 
-## Procedure
+Use the requested host. Auto-detection prefers Codex to Claude Code. Keep the same `--target`, `--agent`, `--pack-root` and established or explicit `--dest` throughout. Resolve ambiguous Codex destinations before continuing. For missing sources, legacy packs, Claude or optional host files, consult [pack discovery and host options](references/pack-discovery.md).
 
-1. Confirm the target path is the repository the human wants to prepare. If uncertain, ask before installing.
-2. For verification-only requests, run the source pack’s `rb-install-skills/scripts/install_skills.py` with `--check`. Pass the same `--target`, `--agent`, `--pack-root`, and `--dest` used for setup when known. The check requires readable `AGENTS.md` and `CONTEXT.md`. It also requires `CLAUDE.md` for a Claude target or `--claude`, and `.cursor/rules/rb-workflow.mdc` for `--cursor`. From the source pack, check a Codex project with:
+For authorised setup, omit `--check`. Use `--force` only for authorised replacement of managed project resources. Use `--replace-skills` only with permission to back up and replace global conflicts. Preserve copied directories, conflicting links and modified or foreign Claude editions otherwise.
 
-   ```bash
-   python3 rb-install-skills/scripts/install_skills.py --check --target /path/to/project --agent codex
-   ```
+## Verify and report
 
-   Report the result and stop. A nonzero exit means the check found a gap or could not verify the setup. For a legacy source pack, report that the read-only check is unsupported. A verification request does not authorise installation, repair, or onboarding.
+Run the check after installation. The flat setup requires readable `AGENTS.md` and `CONTEXT.md`, any required host files and no new `.rb-agent/skills`. Verify every Codex symlink resolves to the matching top-level source with a readable `SKILL.md`. For Claude, verify generated contents and permissions with the installer’s `--check`. A marker alone is insufficient.
 
-3. For a setup request, run the bundled script:
-
-   ```bash
-   python3 "$HOME/.agents/skills/rb-install-skills/scripts/install_skills.py" --target "$PWD"
-   ```
-
-   If the script cannot find the source pack, pass it explicitly or set `RB_AGENT_SKILLS_PACK`:
-
-   ```bash
-   python3 "$HOME/.agents/skills/rb-install-skills/scripts/install_skills.py" --target "$PWD" --pack-root /path/to/rb-skills
-   ```
-
-   If working from this flat repo before the skill is installed globally, run:
-
-   ```bash
-   python3 rb-install-skills/scripts/install_skills.py --target "$PWD"
-   ```
-
-4. Add `--agent codex` or `--agent claude` to match the requested target. For Claude, execute the source repository's script. Recover its path from an installed edition's `.rb-claude-install.json` marker or an explicit `--pack-root`. Keep `--target` set to the project selected in step 1 if you change working directory.
-5. If the human asks for optional tool files, add `--claude` or `--cursor`. `AGENTS.md` is installed without an extra flag; flat-pack Claude targets also create a missing `CLAUDE.md` bridge without `--claude`. If existing managed project resource files should be overwritten, add `--force`. If existing installed global skill folders should be backed up and replaced, add `--replace-skills` only after confirming that is intended.
-6. Read the script output. It should:
-   - install or verify global skills in the selected skills directory;
-   - for the flat repo layout, use `$rb-sync-skills-repo`'s bundled script to install Codex symlinks or generate supported Claude editions;
-   - for the flat repo layout, create minimal `AGENTS.md` and `CONTEXT.md` project resources when missing;
-   - for the legacy layout, use the legacy project-resource installer;
-   - verify each Codex symlink resolves to its matching source directory and its `SKILL.md` is readable, or verify Claude generated content through the Claude installer's `--check`;
-   - confirm `.rb-agent/skills` was not created.
-7. If installation succeeds and the request includes onboarding, continue into `$rb-start-project` in Codex or `/rb-start-project` in Claude Code. For installation-only or verification-only work, report the result and stop; do not begin a project interview solely because installation succeeded.
-
-## Required behaviour
-
-- Do not install into a target path unless it is clear which existing repository should be prepared.
-- Do not create a missing target directory silently; ask the human to create or identify the repository first.
-- Do not create or preserve project-local skills; skills have one source of truth in the versioned skills pack and are installed globally.
-- In the flat `rb-skills` layout, treat the repo root as the source of truth. Codex global skills are symlinks into it; Claude editions are generated copies refreshed from it.
-- Do not use `--force` as permission to replace global skills. Use `--replace-skills` only when the human has agreed to replace existing installed skill folders.
-- For Codex, do not treat an existing copied skill folder as a successful flat-layout install. If the visibility audit reports existing folders that are not symlinks to the repo, ask before rerunning with `--replace-skills`.
-- For Claude, verify generated content and permissions, not just the marker. Preserve modified or foreign copies unless replacement is authorised; the installer backs them up before replacement.
-- If the pack root cannot be found, ask the human for the path to `rb-skills` or set `RB_AGENT_SKILLS_PACK`.
-- If a command fails, report the failed command and do not pretend onboarding completed.
-
-## Output
-
-- global skill installation status;
-- project resource installation status;
-- visibility audit result;
-- when onboarding was requested, the next action, usually `$rb-start-project` in Codex or `/rb-start-project` in Claude Code.
+Report global skills, project resources and visibility separately. On failure give the command and remaining gap. Stop before onboarding.

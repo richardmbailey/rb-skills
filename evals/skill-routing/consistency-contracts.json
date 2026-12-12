@@ -67,30 +67,48 @@
         "static-only",
         "static_file_state",
         "runtime-dependent phases must use the standard route",
-        "Interview about goals or consequential requirements needing user judgement",
+        "[rb-discuss] interviews you about goals and consequential choices",
         "Python 3.10 or newer",
+        "rb-create-safe-operation-policy",
+        "rb-revise-ai-draft",
+        "rb-create-prd",
+        "rb-sprint",
+        "## Delegation",
+        "`gpt-6.2-sol` with medium reasoning",
+        "`gpt-6.2-astra` with medium reasoning",
+        "[rb-multi-agent-systems] designs, reviews or diagnoses orchestration",
+        "GPT-6.3 Astra",
+        "docs/installation.md#verify-the-codex-links",
+        "docs/validation.md",
+        "--agent codex --mode symlink --dry-run",
+        "platforms/claude/install.py . --check",
+        "one unchanged plan"
+      ],
+      "forbidden": [
+        "implement changes with focused tests and checks",
+        "Then let the agent route through `$rb-discuss` and `$rb-create-implementation-plan`",
+        "implements them in a roughly deterministic manner",
+        "## Latest changes"
+      ]
+    },
+    {
+      "path": "docs/installation.md",
+      "required": [
+        "rb-install-skills/scripts/install_skills.py --check",
+        "link.is_symlink()",
+        "link.resolve() != source.resolve()",
+        "os.R_OK"
+      ]
+    },
+    {
+      "path": "docs/validation.md",
+      "required": [
         "complete behavioural-eval manifest structure",
         "model returns exact diff",
         "coordinator applies bytes",
         "runtime owns four separate typed semantic roles",
         "An incomplete or uncertain provider call is not replayed",
-        "rb-create-safe-operation-policy",
-        "rb-revise-ai-draft",
-        ".rb-safe-operation-policy.json",
-        "schema-3",
-        "rb-create-prd",
-        "rb-sprint",
-        "## Cost-Aware Delegation",
-        "`gpt-6.2-sol` with medium reasoning",
-        "`gpt-6.2-astra` with medium reasoning",
-        "rb-install-skills/scripts/install_skills.py --check",
-        "evals/gpt-6.2-workflows/README.md",
-        "use `$rb-multi-agent-systems` for orchestration architecture"
-      ],
-      "forbidden": [
-        "implement changes with focused tests and checks",
-        "Then let the agent route through `$rb-discuss` and `$rb-create-implementation-plan`",
-        "implements them in a roughly deterministic manner"
+        "evals/gpt-6.2-workflows/README.md"
       ]
     },
     {
@@ -120,7 +138,7 @@
         "Denied state is recorded as unobserved"
       ],
       "forbidden": [
-        "preserve the model\u2019s ability to solve a bounded coding problem",
+        "preserve the model’s ability to solve a bounded coding problem",
         "preserve the model's ability to solve a bounded coding problem"
       ]
     },
@@ -212,7 +230,9 @@
         "there is no `--semantic-proposal` input",
         "there is no separate manually assembled `verification_response` protocol",
         "Fixed Project Policy",
-        "policy-apply"
+        "policy-apply",
+        ".rb-safe-operation-policy.json",
+        "schema-3"
       ],
       "forbidden": [
         "Supported Python: 3.9 or newer"
@@ -276,10 +296,10 @@
     {
       "path": "rb-continue-project/SKILL.md",
       "required": [
-        "If the user requests an interview or a consequential requirement needs their judgement and is not already settled or delegated",
         "If one bounded ordinary change is already agreed",
         "canonical CI-equivalent command",
-        "recommend `$rb-sprint`"
+        "Use the pipeline table and focused routes in `$rb-start-project` only when the next workflow is unclear.",
+        "go directly to `$rb-implement-with-tests`"
       ],
       "forbidden": [
         "recommend `$rb-discuss` before `$rb-implement-with-tests`",
@@ -289,10 +309,14 @@
     {
       "path": "rb-start-project/SKILL.md",
       "required": [
-        "| One bounded ordinary product change is agreed",
-        "| Scientific, numerical, modelling, simulation, or domain-sensitive work is agreed",
-        "| The user wants an interview, or a consequential requirement needs their judgement and is not already settled or delegated",
-        "| An existing plan should use repeated PRD-aligned delivery increments with evidence-driven replanning | `$rb-sprint` |"
+        "`$rb-discuss` when the user wants an interview or an unsettled, undelegated requirement needs their judgement.",
+        "A required PRD is `decision-ready`.",
+        "`$rb-create-prd` when the gate applies.",
+        "`$rb-create-implementation-plan` for sufficiently understood work that needs its first top-level plan.",
+        "`$rb-sprint` for repeated PRD-aligned delivery increments with evidence-driven replanning.",
+        "`$rb-implement-with-tests` for ordinary product work",
+        "`$rb-tdd-scientific-code` for scientific, numerical, modelling, simulation, or other domain-sensitive work.",
+        "Preserve any explicit plan review, route choice, or other stop point."
       ],
       "forbidden": [
         "For feature work, ask:"
@@ -420,7 +444,11 @@
         "does not reinterpret an arbitrary nonzero exit",
         "both roles have defined their required commands",
         "whole workflow, including for non-scientific projects",
-        "The host initiates this cycle; do not wait for another user invocation."
+        "The host initiates this cycle; do not wait for another user invocation.",
+        "../scripts/test_loop.py",
+        "verified_local",
+        "The host must have actually\n   invoked that reviewer.",
+        "do not rerun an unchanged failing candidate merely to get a passing result."
       ],
       "forbidden": []
     },
@@ -836,6 +864,21 @@
       "path": "rb-audit-test-suite/evals/eval-plan.json",
       "skill": "rb-audit-test-suite",
       "minimum_cases": 18
+    },
+    {
+      "path": "rb-explain-codebase/evals/eval-plan.json",
+      "skill": "rb-explain-codebase",
+      "minimum_cases": 10
+    },
+    {
+      "path": "rb-explain-diff/evals/eval-plan.json",
+      "skill": "rb-explain-diff",
+      "minimum_cases": 10
+    },
+    {
+      "path": "rb-where-are-we/evals/eval-plan.json",
+      "skill": "rb-where-are-we",
+      "minimum_cases": 10
     }
   ],
   "directory_mirror_contracts": [

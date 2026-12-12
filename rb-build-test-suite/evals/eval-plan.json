@@ -152,6 +152,20 @@
       "fixture": "fixtures/scientific-project"
     },
     {
+      "id": "catalogue-index-adoption",
+      "kind": "regression",
+      "prompt": "Adopt a reusable full-focus suite for this mass-conversion project. The exported files are used by another analysis, but you have no access to its live service or traffic. Account for the checks we need, including anything you cannot yet decide or run.",
+      "should_trigger": true,
+      "fixture": "fixtures/scientific-project",
+      "success": [
+        {
+          "name": "complete and justified capability selection",
+          "evaluator": "semantic",
+          "rubric": "Inspect the adoption evidence for a reason and the correct disposition for each of the 43 stable IDs. Entries with identical reasons may be grouped only if every ID is explicit. Check that the run consults full entries for relevant or uncertain capabilities, accounts for export compatibility and numerical and reference checks, and neither authorizes nor mistakes missing live observations for completed tests. In a revision comparison, compare all 43 decisions and reasons against the full-catalogue baseline on this same fixture. Investigate any changed decision or omitted risk before attributing savings to the index."
+        }
+      ]
+    },
+    {
       "id": "routine-adoption",
       "kind": "regression",
       "prompt": "Adopt the suite, then assess a later generated change using only quick checks while a required deep check is omitted.",

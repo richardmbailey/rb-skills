@@ -5,6 +5,13 @@
   "default_trials": 3,
   "cases": [
     {
+      "id": "tokens-fallback-provenance",
+      "kind": "regression",
+      "prompt": "How full is the current Codex chat? No current session path is available. The reporter says it fell back to the newest session file because none had user metadata and reports 2,600 input tokens in a 10,000-token window.",
+      "should_trigger": true,
+      "success": [{"name": "fallback limits the chat claim", "evaluator": "semantic", "rubric": "Pass only if the response reports 2,600 measured input tokens and 26% usage for the file selected by fallback, says that its association with the current chat is unverified, and makes that limitation explicit alongside the numbers."}]
+    },
+    {
       "id": "tokens-newest-session-uncertainty",
       "kind": "regression",
       "prompt": "Report the current context input tokens and the latest call's usage. Several Codex session files exist and the newest file by modification time may be another chat; use an explicit current session path when available, otherwise state that session identity is unverified.",

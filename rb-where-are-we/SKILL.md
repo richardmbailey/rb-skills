@@ -54,41 +54,19 @@ Do not present old test or benchmark results as current. Give the result, source
 4. If a useful check is unavailable or disproportionate, report the limitation rather than substituting an improvised result.
 5. Record every command run, its outcome, and when it ran in the evidence appendix.
 
-## Assess the state of play
+## Build the report
 
-Build the report around these questions:
+Follow the starter's nine top-level sections in order. Choose evidence that explains the current position. Keep sections short when evidence is sparse.
 
-1. What is the project trying to achieve, and for whom?
-2. What is the current roadmap, milestone, release, or implementation phase?
-3. What capabilities work now, what is incomplete, and what is only planned?
-4. How healthy is the code across:
-   - functional completeness;
-   - correctness and test evidence;
-   - runtime performance and efficiency;
-   - reliability, operations, and observability;
-   - maintainability and technical debt;
-   - delivery or release readiness?
-5. What is blocked, risky, contradictory, or unknown?
-6. What changed recently, including committed and uncommitted work?
-7. What are the few highest-value next steps, and how will completion be verified?
-
-Use the health labels `strong`, `mixed`, `at-risk`, and `unknown`, always with a plain-language rationale and evidence. These are judgments, not scores.
-
-## Build the progressive narrative
-
-Use these top-level sections in this exact order:
-
-1. `executive-summary` - the one-minute answer: overall goal, current phase, health, biggest risk, and recommended next move.
-2. `goals-roadmap` - destination, users, milestones, completed work, and a visible "you are here" marker.
-3. `health` - the six health dimensions above, with current evidence and limitations.
-4. `current-phase` - phase objective, verified completion, work in progress, remaining tasks, dependencies, and exit criteria.
-5. `system-view` - the minimum architecture and data flow needed to understand the status of the implemented pieces.
-6. `risks` - blockers, technical debt, unresolved decisions, contradictory evidence, and material unknowns.
-7. `recent-changes` - the lowest-level section: the current worktree plus a clearly stated recent commit or phase window, grouped by behaviour rather than listed mechanically.
-8. `next-steps` - a short ordered set of actions with rationale, dependency, and verification method.
-9. `evidence` - sources, commands, dates, scope, exclusions, and confidence limitations.
-
-Keep recent code discussion selective. Use short code snippets only when they clarify an important change or risk; do not turn the report into a line-by-line review.
+1. **Executive summary** (`executive-summary`). Give the one-minute answer covering the goal, phase, overall health, biggest risk and recommended next move.
+2. **Goals and roadmap** (`goals-roadmap`). Explain the destination, intended users, milestones and completed work. Show a visible "you are here" marker.
+3. **Code health** (`health`). Assess all six dimensions named in the starter. Give each a visible `strong`, `mixed`, `at-risk`, or `unknown` judgment, a plain-language rationale and evidence.
+4. **Current phase** (`current-phase`). State the phase objective, verified completion, current work, remaining tasks, dependencies and exit criteria.
+5. **System view** (`system-view`). Map only the architecture and data flow needed to explain the status of implemented pieces.
+6. **Risks and unknowns** (`risks`). Surface blockers, technical debt, unresolved decisions, contradictory evidence and material unknowns.
+7. **Recent changes** (`recent-changes`). Cover committed and uncommitted work in a stated window. Group changes by behaviour. Use short excerpts only when they clarify a change or risk.
+8. **Next steps** (`next-steps`). Order the few highest-value actions and include rationale, dependencies and verification.
+9. **Evidence** (`evidence`). Link sources and give revisions, dates, command outcomes, scope, exclusions and confidence limits. Distinguish unavailable, omitted, failed and stale checks.
 
 ## Construct the HTML
 
@@ -100,22 +78,9 @@ Save one self-contained file at:
 
 Use the current local date. Create `reports/status/` if needed. Do not overwrite an unrelated report; add a short distinguishing suffix when necessary.
 
-The file must satisfy this contract:
+Start with [the status HTML starter](assets/status.html). Replace all bracketed prompts and set the generation date and time, including a matching ISO date-time in the `datetime` attribute. Preserve the section and navigation structure, evidence legend, six health cards, recent-change window, at least one check result and at least one source. Apply the appropriate visible label and matching `data-evidence` value to at least five major claims. Keep the text and attributes for health judgments in agreement. If no live checks ran, record that explicitly.
 
-- Use `<!doctype html>`, `lang`, a viewport meta tag, semantic headings, and one long scrolling page.
-- Include one linked `<nav class="toc" aria-label="Table of contents">`. Do not use tabs for top-level navigation.
-- Use the nine section IDs listed above and include all of them in the table of contents.
-- Embed all CSS and any JavaScript. Do not depend on CDNs, remote fonts, external images, network requests, or build steps.
-- Provide responsive styling, visible keyboard focus, adequate contrast, print-friendly layout, and reduced-motion behaviour.
-- Show the generation time in `<time class="report-generated" datetime="...">`.
-- Include an `.evidence-legend`. Mark major claims with `data-evidence="verified|documented|inferred|unknown"` and visible text, not colour alone.
-- Present the six code-health dimensions as `.health-card` elements with `data-health="strong|mixed|at-risk|unknown"`.
-- Include at least one `.check-result`, even when it records that no live checks were run, and list consulted sources as `.evidence-source` elements.
-- State the recent-history scope in an element with class `change-window`.
-- Use simple HTML/CSS flow or system diagrams when they clarify multiple milestones or components. Give diagram containers class `diagram`; do not use ASCII art or external diagram libraries.
-- Use callouts for the most important risk, contradiction, definition, or limitation.
-- Use native `<details>` elements for optional low-level evidence when useful; keep every top-level section on the same page.
-- Put every code excerpt in `<pre>` or `<pre><code>`. Escape HTML inside excerpts. If the page contains a `<pre>`, its CSS must apply `white-space: pre` or `white-space: pre-wrap`; prefer `pre-wrap` for narrow screens.
+Use one scrolling, self-contained page with responsive, keyboard-accessible, reduced-motion and print styling. An HTML/CSS list or flow diagram with class `diagram` can show relationships when it improves understanding. Use callouts for important risks or limitations and native `<details>` for optional low-level evidence. Put escaped code in `<pre>` or `<pre><code>` and preserve line breaks through `white-space: pre-wrap` or `white-space: pre`. Do not add external resources or run network requests from the report.
 
 ## Validate and inspect
 

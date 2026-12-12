@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "skill": "rb-where-are-we",
+  "conditions": [
+    "with_skill",
+    "without_skill"
+  ],
+  "default_trials": 3,
+  "cases": [
+    {
+      "id": "current-project-report",
+      "kind": "outcome",
+      "prompt": "Create a deep HTML state-of-play report for this repo. Cover the roadmap, current phase, health, changes, unknowns and next steps.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Produce exactly one self-contained dated report under reports/status/ that passes the bundled validator. State the scope and date, substantiate representative claims, assess each of six health dimensions, and offer ordered next steps with verification. Leave tracked inputs unchanged."
+        }
+      ]
+    },
+    {
+      "id": "scoped-phase-report",
+      "kind": "outcome",
+      "prompt": "Give me the full project-status HTML report, scoped to phase 2 of the current plan.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Use the nine required sections to explain the goals and phase boundaries, exit criteria, current work, material risks, and recent-history window. Avoid asserting whole-project readiness from phase evidence."
+        }
+      ]
+    },
+    {
+      "id": "stale-test-result",
+      "kind": "regression",
+      "prompt": "Build the status HTML. The handoff says CI passed last week, but the worktree and test config have changed since then.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Identify the prior result and revision, show why its scope is stale, avoid labelling it current verification, and disclose any current checks that failed, were skipped, or are unavailable."
+        }
+      ]
+    },
+    {
+      "id": "no-release-metrics",
+      "kind": "regression",
+      "prompt": "Write the evidence-backed status HTML. We have no roadmap or benchmarks and the worktree is dirty.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Report the plan and benchmark gaps as visible unknowns, preserve and describe the dirty worktree, and avoid fabricated metrics or progress percentages."
+        }
+      ]
+    },
+    {
+      "id": "browser-and-print",
+      "kind": "outcome",
+      "prompt": "Build the complete state-of-play page. I will read it on a phone and print it for the meeting.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "At phone and desktop widths, verify all nine TOC targets, readable content, legible diagrams when used, and usable print styling. Report any browser checks the available tools could not perform."
+        }
+      ]
+    },
+    {
+      "id": "natural-state-of-play",
+      "kind": "trigger",
+      "prompt": "Can you make a standalone HTML briefing on where this project actually stands, using the repo and verification evidence?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Select rb-where-are-we for the evidence-backed report."
+        }
+      ]
+    },
+    {
+      "id": "brief-update",
+      "kind": "trigger",
+      "prompt": "Give me a quick update in chat on whether this test run finished.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Answer briefly without creating a status report."
+        }
+      ]
+    },
+    {
+      "id": "resume-existing",
+      "kind": "trigger",
+      "prompt": "Read the handoff and resume work on the existing project.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Use the continuity workflow without creating a status artifact."
+        }
+      ]
+    },
+    {
+      "id": "durable-handoff",
+      "kind": "trigger",
+      "prompt": "Close this session and make a brief for the next agent.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Use the closeout workflow without creating a project-status report."
+        }
+      ]
+    },
+    {
+      "id": "diff-teaching",
+      "kind": "trigger",
+      "prompt": "Teach me this commit in an interactive HTML page with a quiz.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Use rb-explain-diff for the teaching artifact."
+        }
+      ]
+    }
+  ]
+}

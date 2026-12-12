@@ -5,34 +5,11 @@ description: "Use when the user needs orientation to an unfamiliar repository: i
 
 # /rb:explain-codebase - understand the codebase
 
-## Purpose
+Orient the reader before they make changes. Scale inspection to their question. For a module question, follow dependencies only as far as they affect the answer.
 
-Explain an unfamiliar repository before making changes.
+1. Read `AGENTS.md`, `CONTEXT.md`, and the README or setup documents relevant to the question. Inspect the entry points and configuration that govern the area.
+2. Trace one representative request or operation from entry point to output. Follow control, data, important state changes, and a failure path. Expand to another flow only when it changes the explanation.
+3. When the system has multiple LLM agents, use the relevant mapping guidance in `$rb-multi-agent-systems` for agents, handoffs, tools, state, retrieval, observability, evals, providers, and durability. Keep the task to orientation. Design or structural critique requires a separate request.
+4. Explain the project and the part examined. Cite files and symbols for ownership, behaviour, and dependencies. Include relevant run, build, and test commands, configuration, integrations, likely change hotspots, and test seams. Mark unknowns explicitly and identify a safe next investigation when useful.
 
-## Procedure
-
-1. Read `AGENTS.md`, `CONTEXT.md`, README files, and obvious setup docs when present.
-2. Inspect top-level files and directories.
-3. Identify package managers, build systems, runtimes, test frameworks, and common commands.
-4. Map important modules and public entry points.
-5. Trace one representative request or operation from entry point to output, including important state changes and failure paths. Expand to other flows only when they change the explanation.
-6. If the repository implements a multi-LLM-agent system, also use `$rb-multi-agent-systems` to map agent boundaries, tools, handoffs, state, retrieval, observability, evals, provider routing, and durability.
-7. Identify external dependencies, likely change hotspots, risky areas, and places where behavior is guarded by tests.
-8. Use `$rb-working-diary` only when its trigger conditions apply and the human has authorized durable continuity. Do not write diary entries for an isolated one-turn orientation.
-
-## Required behaviour
-
-- Do not edit code during orientation unless the human explicitly asks.
-- Do not pretend uncertain architecture is known; mark unknowns clearly.
-- Prefer concrete file and symbol references over broad summaries.
-- Scale the map to the user's question. A module-level explanation does not require a repository-wide inventory, and an orientation does not require a redesign proposal.
-
-## Output
-
-- repository purpose and apparent project type
-- important directories/files and what owns what
-- entry points, build/test commands, and runtime configuration
-- main control-flow and data-flow sketch
-- dependency and integration map
-- likely hotspots and risky areas
-- recommended next skill or first safe investigation step
+Keep orientation read-only unless the human separately asks for edits. Use `$rb-working-diary` only when its trigger conditions apply and the human authorises durable continuity. Do not write diary entries for an isolated one-turn orientation.

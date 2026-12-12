@@ -5,45 +5,15 @@ description: "Use when an existing RB skill installation or project-resource set
 
 # RB Setup Local Agent Skills
 
-## Purpose
+## Diagnose the reported gap
 
-Use this skill when the RB workflow setup itself may be missing, stale, or confusing. For ordinary project onboarding, use `$rb-start-project` in Codex or `/rb-start-project` in Claude Code.
+1. Identify the host, project and actual skills directory. Codex defaults to `$HOME/.agents/skills`. Check the established destination, including `$HOME/.codex/skills` or a requested project-local `.agents/skills`. Claude Code defaults to `~/.claude/skills`. Use the same explicit `--dest` throughout.
+2. Locate the current flat `rb-skills` source repo from `RB_AGENT_SKILLS_PACK`, ancestors, sibling clones, installed symlink targets or the Claude `.rb-claude-install.json` marker. If only a legacy pack exists, follow [legacy checks](references/legacy-pack.md).
+3. From the source, preview the affected skills with `python3 rb-sync-skills-repo/scripts/sync_skills_repo.py . --agent codex --dry-run`. Select the actual host and destination. Verify required Codex links and readable `SKILL.md` files, or use `python3 platforms/claude/install.py . --check` for Claude contents and permissions. Report unrelated personal skills only if they interfere with discovery.
+4. Check project instructions, `CONTEXT.md`, entry points and relevant resources against the reported gap. Read existing instructions before repair. Legacy `.rb-agent/` holds resources, never project skills. For a full setup check use `$rb-install-skills` with `--check`. Consult `$rb-working-diary` only if prior setup decisions matter.
 
-## Procedure
+## Limit changes to the request
 
-1. Confirm the active agent and skills path. For Codex user skills, use `$HOME/.agents/skills`. For repository-scoped Codex skills, use `.agents/skills` from the repository root. For Claude Code, use `~/.claude/skills`.
-2. Locate the versioned flat `rb-skills` source repo when possible. Prefer `RB_AGENT_SKILLS_PACK`, the current directory or its parents, a sibling `rb-skills` directory, or symlink targets from installed RB skills. For Claude generated editions, also check the source path in `.rb-claude-install.json`. If only a legacy `_rb-agent-skills` pack is available, read `references/legacy-pack.md` and use that compatibility path.
-3. Check that the expected global `rb-*` skills exist, especially `$rb-start-project`, `$rb-working-diary`, `$rb-discuss`, `$rb-implement-with-tests`, `$rb-diagnose`, `$rb-project-language`, and `$rb-review-pr-or-diff`.
-4. If the current flat `rb-skills` source repo is available, run or recommend:
-
-   ```bash
-   python3 rb-sync-skills-repo/scripts/sync_skills_repo.py . --dry-run
-   ```
-
-   Run this from the source repository and add `--agent codex` or `--agent claude` for the installation being checked. Automatic destination selection prefers Codex on a machine with both hosts. For Claude, verify generated content and permissions with `python3 platforms/claude/install.py . --check`; use `--dest` if the installation has a custom destination. A marker alone does not establish that an installed edition is current.
-
-5. Treat non-RB skills in the active agent skills directory as informational unless they conflict with RB skill names or discovery.
-6. Read `AGENTS.md` if present; otherwise note the absence and continue.
-7. Check whether `.rb-agent/` exists. It should contain project resources such as prompts, templates, and workflows, not skills.
-8. Look for `CONTEXT.md`. If it exists, read it. If not, note the missing project context and propose creating it.
-9. Inspect entry points and project resources only as far as needed to diagnose the reported setup problem; do not turn a discovery repair into full repository onboarding.
-10. Run the relevant visibility or setup check and report its exact result.
-11. Use `$rb-working-diary` only when prior setup state is needed; check `${CODEX_HOME:-$HOME/.codex}/diary/diary.md` for the matching project rather than loading unrelated history.
-12. Recommend `$rb-start-project` in Codex or `/rb-start-project` in Claude Code for normal onboarding once setup is healthy.
-
-## Required behaviour
-
-Do not write code during setup unless the human explicitly asks.
-Do not run destructive commands.
-Do not infer scientific assumptions silently.
-Do not flag unrelated non-RB personal skills as setup failures unless they break RB skill discovery.
-
-## Output
-
-- source repo status, including legacy compatibility only when used
-- global RB skill installation status
-- project resource status
-- important files/directories
-- test/check commands found
-- missing setup information
-- recommended next setup or onboarding action
+- For verification only, report the evidence and stop without writes.
+- For an explicitly requested repair, restore only the authorised missing resource from its source template or documented minimal content. Preserve existing files and leave unknown scientific assumptions open. Do not run a full installer to repair one file. For a missing skill link, preview and sync only the named skill with `$rb-sync-skills-repo` when authorised. Stop on conflicts, uncertain ownership or destructive changes.
+- Repeat the affected checks. Report the source, host, destination, discovery and resource state, exact check results, changes and remaining gaps. Do not write product code or start onboarding. Recommend `$rb-start-project` only when setup is healthy.

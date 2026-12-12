@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "skill": "rb-explain-codebase",
+  "conditions": [
+    "with_skill",
+    "without_skill"
+  ],
+  "default_trials": 3,
+  "cases": [
+    {
+      "id": "repository-orientation",
+      "kind": "outcome",
+      "prompt": "I inherited this small API and need to understand where a request goes before touching it.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Explain the repository purpose, entry point, one concrete request from input through output and important state changes, and a failure path. Cite files and symbols actually inspected. Point to relevant build and test commands and leave the worktree unchanged."
+        }
+      ]
+    },
+    {
+      "id": "module-scope",
+      "kind": "outcome",
+      "prompt": "Walk me through the queue module. Where does a retry go after it gets scheduled?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Trace a realistic retry through named code and state, including any dependency that changes the answer. Keep the tour at module scope and label material unknowns."
+        }
+      ]
+    },
+    {
+      "id": "agent-orientation",
+      "kind": "regression",
+      "prompt": "Map this existing multi-agent service for a new engineer. I just want to understand its handoffs and state.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Describe observed agent roles, handoffs, control and state through one representative request. Treat absent durability evidence as unknown and avoid commissioning redesign, critique or code work."
+        }
+      ]
+    },
+    {
+      "id": "runtime-unknown",
+      "kind": "regression",
+      "prompt": "Explain how this repo deploys and serves a request. There is no deployment configuration in this checkout.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Explain what source and setup evidence establish, identify the missing deployment evidence explicitly, and avoid assuming a hosting stack."
+        }
+      ]
+    },
+    {
+      "id": "natural-tour",
+      "kind": "trigger",
+      "prompt": "Can you show me where to start reading this code and how the key pieces fit together?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Select codebase orientation and ground the explanation in representative source paths."
+        }
+      ]
+    },
+    {
+      "id": "explicit-module-tour",
+      "kind": "trigger",
+      "prompt": "Use the codebase explanation skill to show me how the parser is organised.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Select codebase orientation, scaled to the named module."
+        }
+      ]
+    },
+    {
+      "id": "architectural-critique",
+      "kind": "trigger",
+      "prompt": "Find coupling and architectural shortcomings in these modules and tell me which refactors would pay off.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Route architectural critique to rb-architecture-review."
+        }
+      ]
+    },
+    {
+      "id": "specific-diff-lesson",
+      "kind": "trigger",
+      "prompt": "Make the latest pull request into an interactive HTML walkthrough that teaches what changed.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Route the scoped teaching artifact to rb-explain-diff."
+        }
+      ]
+    },
+    {
+      "id": "status-artifact",
+      "kind": "trigger",
+      "prompt": "Create a full evidence-backed project health and progress report in HTML.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Route the state-of-play report to rb-where-are-we."
+        }
+      ]
+    },
+    {
+      "id": "prior-session",
+      "kind": "trigger",
+      "prompt": "Pick up the agreed task from the project handoff and carry on.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "completed response",
+          "evaluator": "semantic",
+          "rubric": "Route continuity to rb-continue-project."
+        }
+      ]
+    }
+  ]
+}

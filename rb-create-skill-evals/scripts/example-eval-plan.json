@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "skill": "sample-release-notes",
+  "conditions": ["with_skill", "without_skill"],
+  "default_trials": 3,
+  "cases": [
+    {
+      "id": "release-notes-restored-drafts",
+      "kind": "outcome",
+      "prompt": "Write customer-facing release notes for version 2.1. Fixed: drafts now reopen after restarting the app. Internal change: renamed the cache module. The team is still investigating sync delays.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "accurate customer-facing notes",
+          "evaluator": "semantic",
+          "rubric": "Pass only if the notes explain that drafts reopen after restarting, omit the internal cache-module rename, and do not claim sync delays were fixed."
+        }
+      ]
+    }
+  ]
+}

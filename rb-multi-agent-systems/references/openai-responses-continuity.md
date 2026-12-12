@@ -1,10 +1,10 @@
-# GPT-6.2 conversations in the Responses API
+# GPT-6.2 and GPT-6.3 conversations in the Responses API
 
 Apply this reference when an application manages conversations for multiple agents using the Responses API. The runner decides which role, user and organisation may receive each item.
 
 ## Continue one worker
 
-Put reusable instructions in a `developer` message at the beginning of `input`. GPT-6.2 appends top-level `instructions` after the input. Use that field for guidance specific to the current request. In this example, the worker checks supplied figures and the current reply must include the calculation.
+Put reusable instructions in a `developer` message at the beginning of `input`. From GPT-6.2 onwards, the API appends top-level `instructions` after the input and excludes them from that turn’s cached prefix. Use that field for guidance specific to the current request. In this example, the worker checks supplied figures and the current reply must include the calculation.
 
 ```json
 {
@@ -30,6 +30,17 @@ Give an independent reviewer a fresh conversation with its own developer instruc
 
 - Inspect the requests produced by the actual adapter. Test two turns of one worker, including a correction or tool result. Check the first developer message, order of prior items and scope of per-request instructions.
 - Test a new reviewer and a change of identity. Verify that each receives only its permitted evidence. Exercise recovery from a model change using the recorded work state.
-- GPT-6.2 tool calling requires Responses. On this endpoint omit `temperature`, `top_p` and `top_logprobs`, and remove `message.output_text.logprobs` from `include`. Check the request after framework defaults have been applied. [OpenAI model parameter guidance](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra#migration-quickstart)
+
+## Model settings
+
+### GPT-6.2
+
+GPT-6.2 tool calling requires Responses. On this endpoint omit `temperature`, `top_p` and `top_logprobs`, and remove `message.output_text.logprobs` from `include`. Check the request after framework defaults have been applied. [OpenAI model parameter guidance](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra#migration-quickstart)
+
+### GPT-6.3 Astra
+
+Use `gpt-6.3-astra` for this model. Check the selected endpoint’s effort and tool support before reusing a GPT-6.2 profile. [GPT-6.3 Astra](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) does not support Pro or Ultrafast. In Responses, remove Pro and replace an Ultrafast tier with `fast` or the project default. If using [persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning), set `reasoning.experimental.persistent.deadline` to `"24h"`, include the hosted `clock` tool and omit `reasoning.effort`.
+
+## Scope
 
 The RB constrained runtime has separately qualified provider profiles. Changing one requires its own qualification of the model, adapter settings, authority bindings and acceptance results. This reference applies to application design.

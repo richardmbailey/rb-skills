@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Change title]</title>
+<style>
+  :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; }
+  body { margin: 0; background: #f3f6fa; color: #182633; }
+  header, main { max-width: 64rem; margin: auto; padding: 1.4rem; }
+  main { display: grid; gap: 1rem; overflow-wrap: anywhere; }
+  section { min-width: 0; padding: 1rem 1.4rem; background: #fff; border: 1px solid #cbd6e1; border-radius: .6rem; }
+  section section { padding: 0; border: 0; }
+  a { color: #174e89; }
+  :focus-visible { outline: 3px solid #185a9a; outline-offset: 3px; }
+  .toc ul, .diagram { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
+  .diagram { padding: 0; list-style-position: inside; }
+  .diagram li, .callout, pre { padding: .75rem; background: #e7edf5; border-radius: .35rem; }
+  .callout { border-inline-start: .25rem solid #185a9a; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .quiz-question + .quiz-question { border-block-start: 1px solid #cbd6e1; }
+  .quiz-option { display: block; margin: .5rem 0; text-align: start; font: inherit; color: inherit; background: #fff; border: 1px solid #566c82; border-radius: .35rem; padding: .55rem .8rem; cursor: pointer; }
+  .quiz-option[aria-pressed="true"] { font-weight: 700; }
+  .quiz-option[data-state="correct"] { background: #d9f3df; border-color: #27613a; }
+  .quiz-option[data-state="incorrect"] { background: #ffe6df; border-color: #8e3423; }
+  .quiz-feedback { min-height: 1.55em; font-weight: 600; }
+  @media (max-width: 36rem) {
+    header, main { padding: .85rem; }
+    section { padding: .75rem; }
+    .diagram { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>[Change title]</h1>
+  <p>[Repository, exact baseline and head, change identifier, inspection date, and material scope assumptions]</p>
+  <nav class="toc" aria-label="Table of contents">
+    <ul>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#intuition">Intuition</a></li>
+      <li><a href="#code">Code</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section id="background">
+    <h2>Background</h2>
+    <section id="background-beginner">
+      <h3>Beginner background</h3>
+      <p>[User problem and essential vocabulary]</p>
+    </section>
+    <section id="background-change">
+      <h3>Where the change fits</h3>
+      <p>[Relevant components and existing behaviour]</p>
+      <ol class="diagram" aria-label="System flow">
+        <li>[Input and its example value]</li>
+        <li>[Component and relevant state]</li>
+        <li>[Output and its example value]</li>
+      </ol>
+    </section>
+  </section>
+  <section id="intuition">
+    <h2>Intuition</h2>
+    <p>[The simplest useful model for the change]</p>
+    <ol class="diagram" aria-label="Before, transformation, and after">
+      <li>[Before with toy data]</li>
+      <li>[What changes]</li>
+      <li>[After with toy data]</li>
+    </ol>
+    <aside class="callout">[Important definition, invariant, edge case, or scope limit]</aside>
+  </section>
+  <section id="code">
+    <h2>Code</h2>
+    <h3>[First behaviour or responsibility]</h3>
+    <p>[Explain what the code does and connect an actual file, symbol, and test]</p>
+    <h4>Before</h4>
+    <pre><code>[Escaped before excerpt]</code></pre>
+    <h4>After</h4>
+    <pre><code>[Escaped after excerpt]</code></pre>
+  </section>
+  <section id="quiz">
+    <h2>Quiz</h2>
+    <article class="quiz-question">
+      <h3>1. [Question about behaviour]</h3>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="[Why this choice is wrong]" aria-pressed="false">[Plausible option]</button>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="[Why this choice is right]" aria-pressed="false">[Correct option]</button>
+      <p class="quiz-feedback" aria-live="polite" aria-atomic="true"></p>
+    </article>
+    <article class="quiz-question">
+      <h3>2. [Question about an invariant]</h3>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="[Why this choice is right]" aria-pressed="false">[Correct option]</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="[Why this choice is wrong]" aria-pressed="false">[Plausible option]</button>
+      <p class="quiz-feedback" aria-live="polite" aria-atomic="true"></p>
+    </article>
+    <article class="quiz-question">
+      <h3>3. [Question about data or control flow]</h3>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="[Why this choice is wrong]" aria-pressed="false">[Plausible option]</button>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="[Why this choice is right]" aria-pressed="false">[Correct option]</button>
+      <p class="quiz-feedback" aria-live="polite" aria-atomic="true"></p>
+    </article>
+    <article class="quiz-question">
+      <h3>4. [Question about an edge case]</h3>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="[Why this choice is right]" aria-pressed="false">[Correct option]</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="[Why this choice is wrong]" aria-pressed="false">[Plausible option]</button>
+      <p class="quiz-feedback" aria-live="polite" aria-atomic="true"></p>
+    </article>
+    <article class="quiz-question">
+      <h3>5. [Question about a trade-off or test]</h3>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="[Why this choice is wrong]" aria-pressed="false">[Plausible option]</button>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="[Why this choice is right]" aria-pressed="false">[Correct option]</button>
+      <p class="quiz-feedback" aria-live="polite" aria-atomic="true"></p>
+    </article>
+  </section>
+</main>
+<script>
+  for (const question of document.querySelectorAll(".quiz-question")) {
+    const options = question.querySelectorAll(".quiz-option");
+    const feedback = question.querySelector(".quiz-feedback");
+    for (const option of options) {
+      option.addEventListener("click", () => {
+        for (const choice of options) {
+          choice.setAttribute("aria-pressed", String(choice === option));
+          delete choice.dataset.state;
+        }
+        const correct = option.dataset.correct === "true";
+        option.dataset.state = correct ? "correct" : "incorrect";
+        const verdict = correct ? "Correct." : "Incorrect.";
+        feedback.textContent = verdict + " " + option.dataset.feedback;
+      });
+    }
+  }
+</script>
+</body>
+</html>

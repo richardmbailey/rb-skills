@@ -1,4 +1,4 @@
 interface:
   display_name: "RB Architecture Review"
   short_description: "Review code structure and refactoring risks"
-  default_prompt: "Use $rb-architecture-review to inspect architecture risks and suggest a prioritized refactoring plan."
+  default_prompt: "Use $rb-architecture-review to inspect architecture risks and propose a prioritised refactoring plan only if the evidence supports actionable changes."

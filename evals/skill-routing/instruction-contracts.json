@@ -6,7 +6,10 @@
       "required": [
         "--check",
         "requires readable `AGENTS.md` and `CONTEXT.md`",
-        "A verification request does not authorise installation, repair, or onboarding."
+        "A verification request does not authorise installation, repair, or onboarding.",
+        "only if requested and verification succeeded.",
+        "references/pack-discovery.md",
+        "Keep the same `--target`, `--agent`, `--pack-root`"
       ],
       "max_lines": 500
     },
@@ -15,7 +18,9 @@
       "required": [
         "current context usage is unavailable",
         "Include its own timestamp when available.",
-        "report that no event was found"
+        "report that no event was found",
+        "Both outputs expose the selection method.",
+        "association with the current chat unverified."
       ],
       "max_lines": 500
     },
@@ -31,13 +36,19 @@
         "Do not rely on conversation memory as the only pipeline record.",
         "Continue into workflows already authorised by the current request or recorded autonomy decision.",
         "## Workflow Routing",
-        "| The user wants an interview, or a consequential requirement needs their judgement and is not already settled or delegated | `$rb-discuss` |",
-        "| The product or feature needs a durable requirements document before implementation planning | `$rb-create-prd` |",
         "`$rb-sprint`",
         "After implementation, require a review+fix cycle",
         "canonical CI-equivalent local command",
         "coverage thresholds",
-        "Do not route an agreed task through `$rb-discuss` merely because it is substantial."
+        "Do not route an agreed task through `$rb-discuss` merely because it is substantial.",
+        "`$rb-discuss` when the user wants an interview or an unsettled, undelegated requirement needs their judgement.",
+        "A required PRD is `decision-ready`.",
+        "`$rb-create-prd` when the gate applies.",
+        "`$rb-create-implementation-plan` for sufficiently understood work that needs its first top-level plan.",
+        "`$rb-sprint` for repeated PRD-aligned delivery increments with evidence-driven replanning.",
+        "`$rb-implement-with-tests` for ordinary product work",
+        "`$rb-tdd-scientific-code` for scientific, numerical, modelling, simulation, or other domain-sensitive work.",
+        "Preserve any explicit plan review, route choice, or other stop point."
       ],
       "forbidden": [
         "## Guided Implementation Sequence",
@@ -56,18 +67,16 @@
         "canonical CI-equivalent command",
         "Recover `Pipeline State`",
         "PRD applicability, status, and path",
-        "recommend `$rb-create-prd`",
-        "recommend `$rb-create-implementation-plan`",
-        "recommend `$rb-sprint`",
         "Before entering the selected workflow, update `Pipeline State`",
         "If one bounded ordinary change is already agreed",
-        "recommend `$rb-implement-with-tests` directly",
         "Do not insert `$rb-discuss` merely because a change is substantial.",
         "If the next workflow is already authorised, continue after the brief.",
         "Keep affected implementation on hold across a general request to resume.",
         "cite the run or log, outcome and tested revision",
         "Resuming a session, unfinished work, and technical uncertainty are not interview triggers.",
-        "A pending user choice blocks only work that depends on it."
+        "A pending user choice blocks only work that depends on it.",
+        "Use the pipeline table and focused routes in `$rb-start-project` only when the next workflow is unclear.",
+        "go directly to `$rb-implement-with-tests`"
       ],
       "forbidden": [
         "recommend `$rb-discuss` before `$rb-implement-with-tests`",
@@ -101,9 +110,9 @@
         "Require an independent sub-agent review for substantial, high-risk, or cross-cutting changes",
         "inline review is sufficient",
         "only when a dependency or executable verification requirement makes the next task impossible",
-        "## Keep verification proportionate",
         "The constrained route retains its own verification and checkpoint requirements",
-        "reassess the dependency before another cycle"
+        "reassess the dependency before another cycle",
+        "Reuse passing results while code, dependencies, configuration, fixtures and execution conditions relevant to them match."
       ],
       "forbidden": [
         "PydanticAI",
@@ -122,8 +131,6 @@
         "Apply the artifacts in this order when they conflict",
         "review -- NO_CHANGE",
         "Start every review with `NO_CHANGE`",
-        "Plan Change Log",
-        "Do not perform a ceremonial rewrite",
         "`[ ]` planned",
         "`[x]` implemented",
         "`[v]` verified",
@@ -138,9 +145,10 @@
         "Existing explicit authority counts",
         "keep the affected sprint work in `awaiting_human_decision`",
         "`undecided` also uses `standard`",
-        "### Use implementation evidence without repeating its work",
         "One independent review may cover the coherent increment",
-        "A request to keep working authorises progress within scope, not indefinite expansion of verification."
+        "If evidence supports the current plan, record only `NO_CHANGE`",
+        "Reuse current evidence when the relevant code and execution conditions match.",
+        "If repeated preparation or review delivers no accepted outcome and resolves no blocker, record the missing outcome, evidence gained and smallest advancing action in the existing sprint record."
       ],
       "forbidden": [
         "PydanticAI",
@@ -157,8 +165,6 @@
       "path": "rb-implement-with-tests/SKILL.md",
       "required": [
         "Implement one agreed ordinary change",
-        "Use `$rb-execute-plan` when the user asks",
-        "Use `$rb-sprint` when plan-state ownership includes recurring PRD reconciliation",
         "Do not create, resequence, or mark a multi-phase plan complete",
         "final review+fix loop",
         "Select the test level",
@@ -168,7 +174,9 @@
         "Do not introduce a universal percentage target",
         "## Select checks and know when to proceed",
         "Each additional live attempt must address a remaining uncertainty",
-        "Treat the test categories above as choices based on the changed behaviour, not a checklist to exhaust."
+        "Use `$rb-execute-plan` for linear plan ownership",
+        "`$rb-sprint` for recurring PRD reconciliation and adaptation",
+        "Select the test level for the likely failure boundary."
       ],
       "forbidden": [],
       "max_occurrences": {
@@ -182,11 +190,11 @@
         "Select the required test levels",
         "closest available repository CI-equivalent command",
         "Do not repeatedly rerun a stochastic or intermittent failure until it passes",
-        "statistical tests for stochastic components",
         "## Test Integrity Rules",
         "## Reuse scientific evidence without overstating completion",
-        "Accepted calculations do not establish",
-        "Software verification establishes that the implementation behaves as intended; it does not by itself make an experiment worth running."
+        "Statistical tests for stochastic components.",
+        "Check required final reports, committed database records and export values, provenance and receipts directly.",
+        "If neither possible outcome advances the research question, proceed to the next unresolved question."
       ],
       "forbidden": [],
       "max_occurrences": {
@@ -200,12 +208,12 @@
         "A bug fix must normally include an automated regression test",
         "do not rerun until green",
         "why existing tests did not catch the defect",
-        "Do not delete, skip, quarantine, weaken, or repeatedly rerun a failing test",
-        "Do not create or edit that test during diagnosis-only work",
         "Do not edit implementation or tests during diagnosis-only work",
         "Do not write diary entries for an isolated one-turn diagnosis",
         "## Use the failure already available",
-        "distinguish the phase that exceeded its allowance"
+        "distinguish the phase that exceeded its allowance",
+        "Do not delete, skip, quarantine or weaken a test to obtain a pass.",
+        "Do not edit implementation or tests during diagnosis-only work."
       ],
       "forbidden": [],
       "max_occurrences": {},
@@ -240,7 +248,9 @@
         "not to create further sub-agents",
         "The parent may mark the task complete only after",
         "Do not claim a saving merely because a smaller model was used",
-        "use `$rb-multi-agent-systems`"
+        "use `$rb-multi-agent-systems`",
+        "evaluate `gpt-6.3-astra` at medium against the Astra default",
+        "Keep the packet, tools and acceptance checks fixed."
       ],
       "forbidden": [
         "Use `fork_turns: \"all\"` for routine bounded delegation.",
@@ -380,23 +390,24 @@
         "This skill guides a conversation with the user.",
         "not already settled or delegated",
         "Do not simulate their answers",
-        "Recommend an option when the known goals and evidence support it",
         "Prefer the host's native question tool",
         "available and permitted for this question",
-        "ask in text, including any applicable options and evidence-supported recommendation",
         "preselected option",
         "is not agreement",
-        "Do not implement behaviour that depends on an unanswered user decision.",
-        "Do not block unrelated authorised work.",
         "evals/eval-plan.json",
-        "distinct clickable options with brief trade-offs",
         "Use a free-text answer box",
         "Put the necessary explanation before opening the question.",
         "keep the turn open",
-        "Do not send a final response",
         "An acknowledgement that the question was displayed is not a user answer.",
         "do not busy-poll or treat a wait timeout as an answer",
-        "honour that change without reopening the unanswered question automatically"
+        "Recommend an option only when known goals and evidence support it",
+        "ask in text with the applicable options and recommendation",
+        "Wait for the answer before doing dependent work.",
+        "Continue independent authorised work",
+        "distinct options with brief trade-offs",
+        "Make them clickable when supported and preserve a custom-answer option.",
+        "keep the turn open without repeating or replacing the question or sending a final response",
+        "Honour cancellation or redirection without reopening the unanswered question."
       ],
       "forbidden": [
         "Produce a short implementation plan",
@@ -410,11 +421,9 @@
       "path": "rb-create-implementation-plan/SKILL.md",
       "required": [
         "Produce the durable top-level plan",
-        "Every implementation plan created by this skill must use these exact task states",
         "`[ ]` planned",
         "`[x]` implemented",
         "`[v]` verified",
-        "every actionable implementation task in every phase has exactly one state marker",
         "If the user needs a durable product requirements document before implementation planning, use `$rb-create-prd` first.",
         "assets/IMPLEMENTATION_PLAN.md",
         "Route an approved plan to `$rb-execute-plan`",
@@ -422,11 +431,13 @@
         "Record `Execution Route: standard` unless the human explicitly selects",
         "state in the plan which work must wait",
         "or explicitly lifts the hold",
-        "never infer `constrained`",
         "Define the testing architecture at the top level",
         "constrained static-only route",
         "cannot execute tests, builds, linting, typing, or application commands",
-        "references/constrained-route.md"
+        "references/constrained-route.md",
+        "Include the legend below in every template.",
+        "Prefix every actionable implementation task in every phase with exactly one state marker",
+        "Never infer `constrained`"
       ],
       "forbidden": [
         "Restate the idea.",
@@ -498,7 +509,8 @@
         "ProviderGrant",
         "RunResourceGrant",
         "Require a current manifest-pinned `doctor` result",
-        "never receives `apply_patch`"
+        "never receives `apply_patch`",
+        "Reject `static_file_state::tests pass`"
       ],
       "forbidden": [
         "automatically select",
@@ -560,7 +572,11 @@
         "fresh request token",
         "finite aggregate",
         "Never repeat a provider call whose durable request has an incomplete or uncertain outcome",
-        "references/coordinator-protocol.md"
+        "references/coordinator-protocol.md",
+        "#installed-runtime",
+        "#readiness-and-run-preparation",
+        "#cli-surface",
+        "Report the step 3 result and stop."
       ],
       "forbidden": [
         "automatically installs",
@@ -622,7 +638,10 @@
       "path": "rb-setup-local-agent-skills/SKILL.md",
       "required": [
         "references/legacy-pack.md",
-        "current flat `rb-skills` source repo"
+        "current flat `rb-skills` source repo",
+        "For verification only, report the evidence and stop without writes.",
+        "restore only the authorised missing resource",
+        "Repeat the affected checks."
       ],
       "forbidden": [
         "python3 scripts/verify_pack.py",
@@ -664,7 +683,10 @@
         "Validate each requirement separately",
         "for manual-only invocation, state that the skill remains inactive",
         "Do not author the source skill directly in an installed agent directory.",
-        "the handoff does not claim automatic selection for a manual-only skill"
+        "the handoff does not claim automatic selection for a manual-only skill",
+        "Ask what decision each instruction changes.",
+        "before syncing.",
+        "Verify each Codex link"
       ],
       "forbidden": [
         "Richard-owned",
@@ -681,10 +703,12 @@
       "required": [
         "This is a task skill, not a global formatting layer.",
         "Light editing changes local wording, tone, clarity, or length without requiring a claim-by-claim audit.",
-        "the human supplies AI-generated, formulaic, or generic prose for substantive revision; use `$rb-revise-ai-draft`",
         "the human explicitly invokes `$rb-simplify-language`",
-        "the task creates or updates project vocabulary or `CONTEXT.md`; use `$rb-project-language`",
-        "another skill's description matches the requested artifact, analysis, or workflow more specifically"
+        "another skill's description matches the requested artifact, analysis, or workflow more specifically",
+        "the human supplies AI-generated, formulaic, or generic prose for substantive revision. Use `$rb-revise-ai-draft`",
+        "the task creates or updates project vocabulary or `CONTEXT.md`. Use `$rb-project-language`",
+        "A request to edit one sentence stays local even if it is labelled AI-generated.",
+        "explicitly invokes `$rb-simplify-language` for any supplied text"
       ],
       "forbidden": [
         "Apply automatically as a style layer",
@@ -700,9 +724,9 @@
       "required": [
         "build or update `CONTEXT.md`",
         "shared vocabulary and domain-context artifact",
-        "it does not design or review an orchestration architecture",
-        "Do not select `$rb-multi-agent-systems` merely because the project has multiple agents.",
-        "Use `$rb-multi-agent-systems` when the human also asks to design, review, or debug the orchestration architecture."
+        "Use `$rb-multi-agent-systems` when the human also asks to design, review, or debug the orchestration architecture.",
+        "Document established agent roles and handoffs as terms.",
+        "Mark unknown units or assumptions as unknown."
       ],
       "forbidden": [
         "If the project includes multiple LLM agents, also use `$rb-multi-agent-systems`"
@@ -753,7 +777,6 @@
     {
       "path": "rb-revise-ai-draft/SKILL.md",
       "required": [
-        "Use for substantive revision of supplied AI-generated, formulaic, or generic prose",
         "`$rb-language` covers ordinary drafting and light editing",
         "Do not add facts, examples, statistics, sources, quotations, experiences, feelings, beliefs, or opinions.",
         "Preserve claim strength.",
@@ -768,7 +791,8 @@
         "Check headings, list labels, captions, callouts, and closing lines",
         "Every material claim in the revision must trace to the source",
         "does not establish authorship or make detector results reliable",
-        "references/editorial-patterns.md"
+        "references/editorial-patterns.md",
+        "when the human supplies AI-generated, formulaic, or generic prose for substantive revision."
       ],
       "forbidden": [
         "Add soul",
@@ -810,7 +834,8 @@
         "Governed technical decision",
         "Product decision",
         "Invocation of `$rb-sprint` authorises execution refinements under `NO_CHANGE`",
-        "It authorises plan adaptations only after the gate returns `REPLAN`"
+        "It authorises plan adaptations only after the gate returns `REPLAN`",
+        "Record the previous and revised plan, rationale, evidence, changed assumption or dependency, authority and verification impact in the `Plan Change Log`."
       ],
       "forbidden": [],
       "max_occurrences": {},
@@ -851,14 +876,16 @@
         "references/scientific-validation.md",
         "references/independent-verification.md",
         "## Paired construction and audit",
-        "three total assessment rounds",
         "../rb-audit-test-suite/references/paired-workflow.md",
         "One invocation owns the complete build, independent audit and repair loop",
         "including non-scientific projects",
         "The user does not need to invoke the auditor or request each repair cycle.",
         "The host automatically invokes the separate auditor",
         "report incomplete acceptance",
-        "Omitting an additional domain check never waives the suite audit or impact review."
+        "Omitting an additional domain check never waives the suite audit or impact review.",
+        "references/catalogue-index.md",
+        "full entries for every relevant or uncertain capability",
+        "disposition for every ID"
       ],
       "forbidden": [
         "scripts/run_checks.py",
@@ -894,17 +921,45 @@
       "path": "rb-audit-test-suite/SKILL.md",
       "required": [
         "The builder owns production tests. The auditor owns challenge tests",
-        "scripts/test_loop.py",
         "Do not repeatedly run an unchanged failing candidate",
-        "verified_local",
-        "three total assessment rounds",
         "Do not replace an exact known failing input",
         "A crash, import error",
-        "actually observe the independent invocation",
-        "references/challenge-design.md"
+        "references/challenge-design.md",
+        "references/paired-workflow.md"
       ],
       "forbidden": [],
       "max_lines": 160
+    },
+    {
+      "path": "rb-sync-skills-repo/SKILL.md",
+      "required": [
+        "references/publishing.md",
+        "For verification only, report and stop.",
+        "Use `--replace` only with permission",
+        "--dry-run"
+      ],
+      "max_lines": 500
+    },
+    {
+      "path": "rb-multi-agent-systems/references/openai-responses-continuity.md",
+      "required": [
+        "GPT-6.3 Astra",
+        "fresh conversation",
+        "original order",
+        "reasoning.experimental.persistent.deadline",
+        "omit `reasoning.effort`",
+        "separately qualified provider profiles"
+      ],
+      "max_lines": 500
+    },
+    {
+      "path": "rb-create-safe-operation-policy/references/policy-authoring-contract.md",
+      "required": [
+        "atomic replacement",
+        "reread verification",
+        "durable intent/commit records"
+      ],
+      "max_lines": 500
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: "rb-simplify-language"
-description: "Manual invocation only. Use when the human explicitly requests $rb-simplify-language in Codex or /rb-simplify-language in Claude Code, or when the authorised rb-write-skill post-draft procedure explicitly invokes it. Primarily for agent-facing control text; direct human invocation may cover any supplied text. Do not select it automatically."
+description: "Manual invocation only. Apply $rb-simplify-language or /rb-simplify-language on explicit request, including the rb-write-skill post-draft review. Never select by topic."
 ---
 
 # RB Simplify Language
@@ -23,32 +23,13 @@ Do not select or apply this skill automatically because a task concerns prompts,
 
 ## Scope
 
-The intended use is agent-facing control text such as:
-
-- system and developer instructions;
-- agent skills and procedures;
-- tool descriptions and tool-selection boundaries;
-- workflow states, transitions, and gates;
-- agent-to-agent handoffs;
-- acceptance criteria, rubrics, and evaluation instructions;
-- permission, safety, retry, and failure-handling rules.
-
-Because this skill is manual-only, the human may also invoke it for any other supplied text. For text that is not agent-facing, apply the clarity and ambiguity checks that fit the request. Preserve the text's natural form. Do not convert ordinary prose into a control protocol unless the human asks for that format.
+The intended use is agent-facing control text such as tool boundaries, handoffs, workflows, permissions and evaluation criteria. On explicit request the human may also invoke it for any other supplied text. Preserve the text's natural form. Do not convert ordinary prose into a control protocol unless the human asks.
 
 If the request is specifically to make supplied prose sound more natural or less AI-generated, use `$rb-revise-ai-draft` as the primary workflow. Use `$rb-write-skill` as the primary workflow when creating or restructuring a complete reusable skill. Use `$rb-multi-agent-systems` as the primary workflow when the unresolved work concerns orchestration architecture. If the human also invokes `$rb-simplify-language`, apply it only to the text within that broader workflow.
 
 ## Required inputs
 
-Require the source text or enough requirements to draft it. For agent-facing control text, use these when available:
-
-- the actor or component governed by the text;
-- the intended behaviour and prohibited behaviour;
-- authoritative names for tools, states, fields, roles, and artifacts;
-- observable decision criteria and acceptance conditions;
-- precedence rules and relevant higher-level constraints;
-- required output format and compatibility constraints.
-
-If a missing criterion would materially change behaviour, do not invent it. Mark the ambiguity and ask for the decision when it blocks a safe or faithful revision.
+Use the source text or sufficient drafting requirements. Recover the actor, intended behaviour, canonical names, precedence, acceptance conditions, format and compatibility requirements from the supplied context. If a missing criterion would materially change behaviour, do not invent it. Flag it and ask if it blocks a faithful revision.
 
 ## Method
 
@@ -72,30 +53,13 @@ If a missing criterion would materially change behaviour, do not invent it. Mark
 6. Use modal terms consistently. Treat `MUST` and `MUST NOT` as hard requirements, `SHOULD` as a default that needs a stated reason to override, and `MAY` as permission. If the artifact already defines different meanings, preserve its definitions.
 7. Separate operative rules from supporting material with labels such as `Rule`, `Rationale`, and `Example` when a reader could otherwise confuse explanation with requirements.
 8. Prefer a typed handoff or result schema when components exchange stable fields. Keep prose for meanings that cannot be represented faithfully as syntax alone.
-9. Validate the result against the intent ledger and the checklist in `references/simplified-language-patterns.md`.
+9. Compare the revision against the intent ledger using the [final semantic checks](references/simplified-language-patterns.md#final-semantic-checks). Verify that rules remain distinct from rationale and examples. Check that a reader can identify the actor, condition, action, result, precedence and response to failure or denial.
 
 ## Ambiguity rules
 
-Words such as `appropriate`, `reasonable`, `relevant`, `normally`, `sufficient`, `recent`, `if useful`, `as needed`, `try to`, and `consider` are review signals, not banned words.
+Vague terms such as `appropriate` and `recent` are review signals, not banned words. Keep defined meanings. Substitute an observable criterion when the source provides one. Otherwise flag ambiguity that changes behaviour. A linter can suggest candidates, but keyword lists, regexes, fuzzy scores and invented thresholds cannot decide meaning.
 
-For each signal:
-
-1. Determine whether the surrounding text already supplies an observable meaning.
-2. Replace it with that criterion when doing so preserves intent.
-3. Retain it when it has a defined domain meaning.
-4. Flag an unresolved decision when no faithful criterion exists.
-
-Do not replace semantic judgement with elaborate regexes, keyword lists, fuzzy scores, or arbitrary numeric thresholds. A deterministic linter may locate review candidates, but a semantic review must decide whether the wording is ambiguous in context.
-
-## Robustness without overconstraint
-
-- Do not impose a fixed sentence-length limit.
-- Do not minimise word count at the expense of meaning.
-- Keep rationale, examples, and bounded repetition when they reduce a plausible misinterpretation.
-- Do not convert every instruction into uppercase normative language.
-- Do not force natural user dialogue, teaching prose, or final answers into a control protocol.
-- Do not turn a preference into a prohibition or a possibility into a requirement.
-- Do not invent thresholds, actors, failure behaviour, permissions, or precedence.
+Do not impose a fixed sentence-length limit. Keep useful examples, rationale and repetition. Preserve the difference between preferences, permissions and requirements. Do not force natural user dialogue or teaching prose into formal rules.
 
 ## Output
 
@@ -110,20 +74,5 @@ For an audit-only request, report findings in priority order. For each finding, 
 - the decision needed when it does not.
 
 For a file-editing request, preserve the existing structure where practical and change only the authorised control surface. Do not silently rewrite surrounding explanatory or user-facing prose.
-
-## Completion check
-
-Before completion, confirm that:
-
-- every action has an actor or an unambiguous imperative subject;
-- every behaviour-changing condition is stated before or with its action;
-- canonical terms are stable;
-- hard requirements, preferences, permissions, and prohibitions remain distinct;
-- observable criteria replace vague qualifiers where the source supports them;
-- missing criteria are visible rather than invented;
-- precedence, failure, denial, and terminal behaviour are explicit where relevant;
-- rules remain distinct from rationale and examples;
-- the revised text preserves the source's behavioural meaning;
-- user-facing prose remains natural unless the human requested otherwise.
 
 Direct invocation is `$rb-simplify-language` in Codex and `/rb-simplify-language` in Claude Code.

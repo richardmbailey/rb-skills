@@ -9,25 +9,7 @@ Use this skill to preserve operational memory across compaction and future sessi
 
 ## Canonical Location
 
-Use the Codex diary root:
-
-```text
-${CODEX_HOME:-$HOME/.codex}/diary/
-```
-
-The global index is:
-
-```text
-${CODEX_HOME:-$HOME/.codex}/diary/diary.md
-```
-
-Project notes live under:
-
-```text
-${CODEX_HOME:-$HOME/.codex}/diary/diary_<project-slug>/
-```
-
-Use lowercase ASCII slugs, replacing non-alphanumeric runs with hyphens.
+Resolve the root as `${CODEX_HOME:-$HOME/.codex}/diary/`. Paths below are relative to this root. The global index is `diary.md`. Each project's notes live under `diary_<project-slug>/`, using a lowercase ASCII slug with non-alphanumeric runs replaced by hyphens.
 
 ## When To Use
 
@@ -43,11 +25,9 @@ For isolated one-turn tasks, skip diary reads and writes unless the user explici
 
 ## Start Of Work
 
-1. Resolve the diary root from `CODEX_HOME`; if unset, use `~/.codex`.
-2. Read `diary.md` if it exists.
-3. Match the current project by absolute path first, then by project name.
-4. If a project diary exists, read only the files relevant to the current task. Start with `handoff.md` when present, then recent entries in `working-diary.md`.
-5. If no project diary exists and the task is likely to need continuity, create it and add an index entry.
+1. Read `diary.md` if it exists. Match the current project by absolute path first. Use the name only when you can confirm the entry refers to the same project.
+2. If a project diary exists, read only the files relevant to the current task. Start with `handoff.md` when present, then recent entries in `working-diary.md`.
+3. If no project diary exists and the task is likely to need continuity, create it and add an index entry.
 
 ## Project Diary Files
 
@@ -63,18 +43,7 @@ Create files only as needed:
 
 Write facts and useful synthesis, not a transcript. Keep one authoritative record for each decision or result. Link plans, sprint records, and local handoffs rather than repeating their contents.
 
-Good diary entries include:
-
-- current objective and status;
-- important files, symbols, commands, and results;
-- hypotheses tested and conclusions;
-- decisions and rejected alternatives when they matter;
-- known risks, blockers, and unresolved questions;
-- exact next steps for future-you;
-- changed behaviours and the selected test levels;
-- focused, negative/boundary, integration, contract, migration, end-to-end, scientific, or agent-eval evidence as relevant;
-- canonical CI-equivalent command and result, coverage status, fixtures/environment, and checks available only remotely;
-- checks not run, stale evidence, and residual regression or scientific risk.
+Use the entry shape below to select applicable facts.
 
 In continuity notes, distinguish agreed decisions, pending user choices and the work they block, investigations the agent can perform, and nonblocking risks. Keep recommendations separate from user agreements. If the user asks to wait for a route choice, record which work is on hold and what will release it. Preserve the authorised next action so a new session can continue without reopening settled choices.
 
@@ -100,7 +69,7 @@ Prefer one compact update at each natural checkpoint over constant logging.
 
 ## Record progress without creating another verification cycle
 
-At a natural checkpoint, record the user-visible outcome reached, the current blocker and the next authorised action. Link the existing test result, review or execution receipt that supports each important conclusion. For prior test or CI evidence, identify the run or log, outcome and tested revision. Say which checks were not run here. Keep reusable evidence identifiable by its relevant version, data, configuration or environment. Record what would invalidate it when that is not obvious, so a later session can decide whether a rerun is needed.
+At a natural checkpoint, record the user-visible outcome reached, the current blocker and the next authorised action. Link the existing test result, review or execution receipt that supports each important conclusion. Include the canonical CI-equivalent command and result when relevant, with any residual regression or scientific risk. For prior test or CI evidence, identify the run or log, outcome and tested revision. Say which checks were not run here. Keep reusable evidence identifiable by its relevant version, data, configuration or environment. Record what would invalidate it when that is not obvious, so a later session can decide whether a rerun is needed.
 
 Preserve failures, incomplete outputs, protected state and recovery boundaries. Summarise their significance and link the retained evidence instead of copying the full history into each entry. A new diary entry does not itself require another test, review or evidence report.
 
@@ -130,11 +99,11 @@ Use this shape for dated entries:
 
 - Objective:
 - Status:
-- Findings:
-- Decisions:
-- Test levels / commands:
-- CI / coverage / environment:
-- Checks omitted / residual risk:
+- Findings and important files / symbols:
+- Decisions and why they were made:
+- Changed behaviour / selected test levels / commands and results:
+- CI-equivalent gate / coverage / fixtures and environment:
+- Blockers / risks / checks omitted, stale, or remote-only:
 - Next:
 ```
 

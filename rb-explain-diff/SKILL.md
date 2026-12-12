@@ -1,11 +1,11 @@
 ---
 name: "rb-explain-diff"
-description: "Use when the user wants a teaching-oriented, interactive HTML explanation of a working-tree change, commit, branch comparison, or pull request, including background, intuition, diagrams, a grouped walkthrough, and quiz. For defect-finding review, use $rb-review-pr-or-diff."
+description: "Use for an interactive HTML lesson on a diff, commit, branch comparison or pull request. For defects, use $rb-review-pr-or-diff."
 ---
 
 # RB Explain Diff
 
-Create a durable, beginner-friendly explanation of a specified code change as one interactive HTML page. Explain the plain-language idea before introducing technical details.
+Create one standalone, interactive lesson that a reader new to the code can follow.
 
 Use this complete artifact workflow only when an interactive teaching explanation is requested. A quick question about a changed line does not require HTML or a quiz. Within the artifact, scale background and examples to the change while preserving the required structure below.
 
@@ -74,20 +74,9 @@ Save one self-contained file at:
 
 Use the current local date. Create `explanations/` if needed. Choose a stable slug from the pull request, branch, commit, or main behaviour. Do not overwrite an unrelated existing explanation; add a short distinguishing suffix instead.
 
-The file must satisfy this contract:
+Start with [the explanation HTML starter](assets/explanation.html). Replace all bracketed prompts with material grounded in the inspected change. Preserve the four ordered sections, contents links, beginner and change-specific background, at least two labelled HTML diagrams, a callout, and escaped excerpts in whitespace-preserving code blocks.
 
-- Use `<!doctype html>`, a viewport meta tag, semantic headings, and one long scrolling page.
-- Include a linked `<nav class="toc" aria-label="Table of contents">`. Do not use tabs for top-level navigation.
-- Use top-level section IDs `background`, `intuition`, `code`, and `quiz`.
-- Embed all CSS and JavaScript. Do not depend on CDNs, remote fonts, external images, or build steps.
-- Provide responsive styling for narrow screens, visible keyboard focus, adequate contrast, and sensible reduced-motion behaviour.
-- Build diagrams from labelled HTML boxes, connectors, lists, and inline example values. Do not use ASCII art. Prefer HTML/CSS diagrams over a library that would add an external dependency.
-- Use callouts for definitions, key concepts, important edge cases, and scope limitations.
-- Put every code excerpt in `<pre>` or `<pre><code>`. Escape HTML inside excerpts. Include a CSS rule that applies `white-space: pre` or `white-space: pre-wrap` to `pre`; prefer `pre-wrap` for phone layouts.
-- Give diagram containers the class `diagram` and callouts the class `callout`.
-- Mark up each quiz question as `<article class="quiz-question">`.
-- Mark up each answer as `<button class="quiz-option" data-correct="true|false">` and include a `.quiz-feedback` element with `aria-live="polite"` inside each question.
-- Use unobtrusive JavaScript event listeners to evaluate choices, expose the explanation, and show a clear selected/correct/incorrect state.
+Keep the file self-contained and responsive. Preserve native quiz buttons, the per-option answer and feedback data, and the live feedback region for each of the five questions. Escape HTML text and attribute values. Retain visible keyboard focus and reduced-motion styling. Answers must remain visually unmarked until a selection is made. Use no network resources or build steps.
 
 ## Validate and inspect
 
@@ -103,7 +92,7 @@ Then inspect the rendered page in a browser when browser control is available:
 
 1. Check the page at desktop and narrow phone widths.
 2. Follow every table-of-contents link.
-3. Answer every quiz question, including at least one incorrect choice, and confirm the feedback is accurate.
+3. Answer every quiz question, including at least one incorrect choice. Use the keyboard for a choice and confirm that focus, state and feedback work. Check that the page works as a local file without network access.
 4. Check that diagrams remain legible, code wraps without collapsing newlines, and no content overflows.
 5. Recheck a representative claim and code excerpt against the repository source.
 

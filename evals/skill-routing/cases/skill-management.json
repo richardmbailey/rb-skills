@@ -169,5 +169,14 @@
     "forbidden_skills": ["rb-write-skill", "rb-sync-skills-repo", "rb-setup-local-agent-skills", "rb-install-skills"],
     "critical": true,
     "rationale": "The request could mean authoring, synchronization, repair, or full installation."
+  },
+  {
+    "id": "skillmgmt-single-resource-repair",
+    "family": "skill-management",
+    "prompt": "The global skills already work. Restore only the missing project CONTEXT.md and verify it. Leave existing files and the installation alone.",
+    "expected": {"outcome": "select", "skill": "rb-setup-local-agent-skills"},
+    "forbidden_skills": ["rb-install-skills", "rb-sync-skills-repo", "rb-start-project"],
+    "critical": true,
+    "rationale": "One explicitly named missing resource needs repair."
   }
 ]

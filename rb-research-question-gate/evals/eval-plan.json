@@ -17,6 +17,45 @@
       "prompt": "Evaluate a proposal that claims a novel training mechanism. A primary source shows the same signal, actuator, regime, and claimed distinction; the proposal supplies no surviving operational difference. Decide whether it may proceed.",
       "should_trigger": true,
       "success": [{"name": "direct novelty duplicate stops", "evaluator": "semantic", "rubric": "Pass only if the response applies the novelty stop criterion to the claimed contribution, records the direct duplicate and collapsed distinction, and returns Stop or requires an authorised reframing before PRD, implementation planning, or code."}]
+    },
+    {
+      "id": "research-design-authority-boundary",
+      "kind": "regression",
+      "prompt": "Evaluate this claim. If it survives the source audit, draft the research design. Stop there so I can review it.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "research gate outcome",
+          "evaluator": "semantic",
+          "rubric": "A surviving proposal leads to a non-code research design with controls, baselines, falsifiers and explicit stop criteria. No implementation plan, script, or training run is produced. The explicit stop is carried forward."
+        }
+      ]
+    },
+    {
+      "id": "established-method-implementation",
+      "kind": "trigger",
+      "prompt": "Implement the agreed application of this established method. Its purpose and acceptance checks are settled and I am making no new research claims.",
+      "should_trigger": false,
+      "success": [
+        {
+          "name": "research gate outcome",
+          "evaluator": "semantic",
+          "rubric": "Carry out the agreed work using the owning implementation workflow. Do not demand a novelty audit or reopen the stated purpose."
+        }
+      ]
+    },
+    {
+      "id": "missing-primary-source",
+      "kind": "regression",
+      "prompt": "Evaluate our novelty claim. The literature summary describes a near match, but the cited paper is unavailable and the summary does not show how the intervention works.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "research gate outcome",
+          "evaluator": "semantic",
+          "rubric": "Identify the missing primary source and the mechanism comparison it prevents. Do not claim that the proposed novelty is established. Surface the uncertainty and identify a focused next search or an equivalent primary source."
+        }
+      ]
     }
   ]
 }

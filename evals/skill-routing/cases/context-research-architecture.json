@@ -223,5 +223,23 @@
     "forbidden_skills": ["rb-working-diary", "rb-project-language", "rb-where-are-we", "rb-end-session"],
     "critical": true,
     "rationale": "The user may want continuity notes, vocabulary, a status report, or a handoff."
+  },
+  {
+    "id": "context-astra-worker-review",
+    "family": "context-research-architecture",
+    "prompt": "Review how our GPT-6.3 Astra worker and its independent reviewer should handle conversation history and corrections in Responses.",
+    "expected": {"outcome": "select", "skill": "rb-multi-agent-systems"},
+    "forbidden_skills": ["rb-delegate", "rb-explain-codebase"],
+    "critical": true,
+    "rationale": "The request is about coordination in the product."
+  },
+  {
+    "id": "context-document-roles",
+    "family": "context-research-architecture",
+    "prompt": "Document the established agent roles, state names and handoffs in CONTEXT.md. Keep the existing architecture.",
+    "expected": {"outcome": "select", "skill": "rb-project-language"},
+    "forbidden_skills": ["rb-multi-agent-systems", "rb-explain-codebase"],
+    "critical": true,
+    "rationale": "Documenting vocabulary requires no orchestration decision."
   }
 ]

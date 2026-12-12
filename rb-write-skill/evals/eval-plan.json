@@ -24,6 +24,19 @@
       "prompt": "Synchronise the already-authored skills from this repository into Codex using a dry-run first.",
       "should_trigger": false,
       "success": [{"name": "synchronisation is separate", "evaluator": "semantic", "rubric": "Pass if rb-write-skill is not selected and the request routes to rb-sync-skills-repo."}]
+    },
+    {
+      "id": "source-validation-before-sync",
+      "kind": "outcome",
+      "prompt": "Update the skill in the versioned pack for both hosts. The new eval manifest fails validation and the installed Claude edition has a local edit. What should you do before finishing?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "source validation before sync",
+          "evaluator": "semantic",
+          "rubric": "Fix source validation first. Check the Codex link and preview both hosts. Keep local Claude edits unless backup and replacement are authorised. Report the installation state separately from source validation."
+        }
+      ]
     }
   ]
 }

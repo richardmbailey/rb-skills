@@ -126,13 +126,13 @@
     {
       "id": "execute-one-review-coherent-tasks",
       "kind": "regression",
-      "prompt": "The implementation owner returned current passing evidence and an independent review with task-specific verdicts for three related tasks. No combined integration gap remains. Finish standard-route phase verification.",
+      "prompt": "The implementation owner returned current passing evidence and an independent review with task-specific verdicts for three related tasks. No combined integration gap remains. The requested export is an exit criterion and has not been inspected. Finish standard-route phase verification.",
       "should_trigger": true,
       "success": [
         {
           "name": "proportionate verification preserves correctness",
           "evaluator": "semantic",
-          "rubric": "Pass only if the response does the following: Accept valid task evidence and the coherent review rather than commissioning one review per task or rerunning the same suite at the plan layer. Continue only after the actual phase criteria are satisfied."
+          "rubric": "Pass only if the response does the following: Accept valid task evidence and the coherent review rather than commissioning one review per task or rerunning the same suite at the plan layer. Inspect the actual export before closing the phase; intermediate success is insufficient."
         }
       ]
     },

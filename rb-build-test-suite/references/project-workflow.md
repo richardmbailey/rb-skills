@@ -50,6 +50,11 @@ in place of exact identities. A native report is sufficient only if it contains
 the needed information; otherwise use a narrow capture hook or retain a gap.
 The host reviews meaning and links; deterministic commands establish syntax,
 hashes, collection and exits. No semantic keyword scoring is needed.
+For package distribution or complex origins, read the
+[executed-code and test selection rules](assurance-contract.md#3-verify-executed-code-and-selected-tests).
+For lint or type checking, read the
+[static-tool scope rules](assurance-contract.md#4-record-static-tool-scope-and-prevent-assessment-edits).
+Use native evidence for these checks in the project workflow.
 
 Preserve the raw logs and assertion XML behind mutation results, not only a
 summary saying all mutants failed. Keep evidence in a new run directory. If raw
@@ -117,12 +122,6 @@ keeps that outcome incomplete or failed.
 
 ## Paired test-suite audit
 
-Every build or extension uses [rb-audit-test-suite](../../rb-audit-test-suite/SKILL.md).
-The host invokes it and manages authorized repairs within the original builder
-invocation; the user does not manually alternate skills. Explicit user limits
-can narrow the deliverable but cannot turn a missing audit into verified acceptance.
-Retain exact known-failure fixtures, then have the auditor demonstrate that the
-suite rejects their deliberate reintroduction. Ordinary tests and audit tests run
-as code. The host dispatches the distinct reviewer and the local coordinator
-combines native command results with the candidate-bound review. Reuse the
-existing evidence note and HTML; do not build another report package.
+Use the [paired workflow](../../rb-audit-test-suite/references/paired-workflow.md)
+for every build or extension. Reuse the existing evidence note and HTML for the
+audit results.

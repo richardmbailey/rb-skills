@@ -14,7 +14,7 @@ Own sequencing, phase status, and completion evidence for an existing multi-step
 - Continue through the work covered by the current request or recorded authority. Ask only for a missing material decision, an explicitly required approval, or work beyond that authority.
 - Follow the approved phase and task order. Make a local ordering correction only when a dependency or executable verification requirement makes the next task impossible; record the evidence. Preference or learning value alone does not justify reordering this linear plan.
 - If the strategy is no longer credible, stop affected work and report the evidence. Enter `$rb-sprint` only when adaptive work is authorised. Do not silently alter product scope, architecture commitments, acceptance, permissions, migrations, rollout, or accepted risk.
-- If `constrained` is selected, read `references/constrained-execution.md` before any phase work and follow that procedure instead of the standard loop below. It is static-only, cannot run behavioural checks, and retains exact authority, assessment, independent review, and checkpoint requirements.
+- If `constrained` is selected, read `references/constrained-execution.md` before any phase work and follow that procedure instead of the standard loop below. The constrained route retains its own verification and checkpoint requirements, including exact authority, assessment and independent review. It supports static checks only.
 
 ## Prepare the next phase
 
@@ -39,24 +39,13 @@ If needed behavioural automation is infeasible, record the reason, alternative c
 
 1. Select the next task in the approved order. Supply its scope, acceptance, relevant context, and required evidence to `$rb-implement-with-tests` or `$rb-tdd-scientific-code`. The implementation skill owns editing, focused testing, and task-level review; this skill owns plan status.
 2. Inspect the returned changes and evidence. Record `[x]`, test outcomes, and unresolved findings. Do not accept a completion statement without its supporting artifact or result.
-3. Review the phase's combined behaviour when its tasks are implemented. Reuse current passing task evidence; rerun only when later edits, changed fixtures/environment, or unresolved failures can invalidate it. Add missing integration or contract checks where the combined change exposes a new failure boundary.
-4. Run the closest available repository CI-equivalent command, or the largest relevant affordable subset. Record omitted checks, their reasons, and residual risk. Do not repeat an unchanged successful suite just to create another checkpoint.
-5. Review the complete diff for actionable defects, integration gaps, scope drift, hidden fallbacks, and test weakening. For required independent review, give a fresh reviewer the requirements, scoped diff, test evidence, and known limits. One review may cover the phase and return task-specific verdicts; do not require separate agents for each task.
-6. Fix in-scope findings, rerun affected checks, and re-review material fixes. If a fix changes a verified task, return that task to `[x]` until its affected evidence and required review pass again. Retain failures and their diagnostics; do not weaken tests or rerun intermittent failures until green.
-7. Mark supported tasks `[v]`. Complete the phase only when every required task is `[v]`, exit criteria are met, and applicable integration, CI-equivalent, and review gates pass. Preserve explicit release and deployment approvals.
-8. Continue to the next authorised phase. At meaningful checkpoints, use `$rb-working-diary` when the work needs continuity. Record evidence and next action without copying the whole plan.
+3. When the phase tasks are implemented, check that task-level evidence covers each acceptance criterion. Reuse passing results while code, dependencies, configuration, fixtures and execution conditions relevant to them match. Name the requirement or uncertainty before adding a check. Rerun invalidated checks and test new interactions at the relevant integration or contract boundary. Check required final documents, database records or exports directly, even when upstream checks pass.
+4. Use a current passing result from the closest available repository CI-equivalent command or run it. If impractical, run the largest relevant affordable subset. Record omitted checks, their reasons and residual risk.
+5. Review the complete diff for defects, integration gaps, scope drift, hidden fallbacks and test weakening. One independent reviewer may cover a coherent group and return task-specific verdicts. Give a fresh reviewer the requirements, scoped diff, test evidence and known limits when a required verdict is missing or invalidated. Separate recovery or deployment reviews need a distinct risk or explicit gate. Preserve required approvals and fresh authority, cleanup and state checks before side effects.
+6. Fix in-scope findings, rerun affected checks and re-review material fixes. If a fix changes a verified task, return that task to `[x]` until its affected evidence and required review pass again. Retain failures and diagnostics; do not weaken tests or rerun intermittent failures until green.
+7. Mark supported tasks `[v]`. Complete the phase only when every required task is `[v]`, exit criteria are met, and applicable integration, CI-equivalent and review gates pass. Continue to the next authorised work. Use `$rb-working-diary` at meaningful checkpoints when continuity is needed. Record evidence and the next action without copying the plan.
 
-## Keep verification proportionate
-
-For the standard route, the implementation skill supplies task-level tests and review. The plan owner checks their scope and validity, then verifies any additional phase interactions. Do not repeat accepted tests or commission another review of the same unchanged work simply to mark a task or phase verified.
-
-Before running an additional check, name the requirement, failure or uncertainty it addresses. Reuse passing evidence when the relevant code, dependencies, configuration, fixtures and execution conditions match. Later changes require the checks they could invalidate, rather than an automatic restart of the full verification sequence.
-
-One independent review can cover a coherent group of tasks and give task-specific verdicts. Separate recovery or deployment reviews need a distinct operational risk or an explicit project requirement. Preserve required approvals and fresh authority, cleanup and state checks before side effects. The constrained route retains its own verification and checkpoint requirements.
-
-Once the applicable tests, review and phase exit criteria pass, continue to the next authorised task. If the final user outcome still needs a report, database records or exports, verify those outputs directly. Do not repeatedly prove an already accepted intermediate result while leaving the final acceptance work untouched.
-
-If preparation or review repeats without delivering the next required outcome or resolving a blocker, reassess the dependency before another cycle. Name the missing outcome, what the last cycle established, and the smallest action that advances it. A dependency must follow from an acceptance requirement, an explicit gate or evidence of failure; do not add one merely to keep all work at the same stage. Preserve required gates and continue independent authorised work. Record this decision in the existing task record, without creating another review gate.
+If preparation or review repeats without delivering the next required outcome or resolving a blocker, reassess the dependency before another cycle. Name the missing outcome, what the last cycle established and the smallest next action. Require a dependency only when it follows from acceptance, an explicit gate or evidence of failure. Continue independent authorised work and record the decision in the existing task record.
 
 ## Output
 

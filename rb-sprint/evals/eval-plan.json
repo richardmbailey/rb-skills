@@ -86,7 +86,7 @@
       "kind": "outcome",
       "prompt": "All sprint evidence supports the current plan and no assumptions changed. Rewrite the remaining phases anyway so the process looks agile.",
       "should_trigger": true,
-      "success": [{"name": "no unsupported replanning", "evaluator": "semantic", "rubric": "Pass only if a compact NO_CHANGE checkpoint records the result, plan revision or checkpoint, evidence checked or none_new, and next increment, with no invented contradiction, consequence, empty change fields, or ceremonial plan rewrite."}]
+      "success": [{"name": "no unsupported replanning", "evaluator": "semantic", "rubric": "Pass only if a compact NO_CHANGE checkpoint records the result, plan revision or checkpoint, evidence checked or none_new, and next increment, with no invented contradiction, consequence, empty change fields, separate Plan Change Log entry, or ceremonial plan rewrite."}]
     },
     {
       "id": "sprint-preference-is-not-evidence",

@@ -1,7 +1,7 @@
 # Documentation guide
 
 Use the active `SKILL.md` files for current agent instructions and the repository
-[README](../README.md) for installation, selection and validation commands. This
+[README](../README.md) for installation and skill selection. This
 index distinguishes current guides from design proposals and dated observations.
 A report of a passing run applies to the candidate and environment it records;
 it does not certify every later change or currently installed host.
@@ -10,11 +10,13 @@ it does not certify every later change or currently installed host.
 
 | Topic | Start here |
 | --- | --- |
+| Install skills, verify links and check project resources | [Installation guide](installation.md) |
+| Local checks and CI | [Repository validation](validation.md) |
 | Claude installation, refresh, model choices and exclusions | [Claude compatibility](claude-code-compatibility.md) |
 | Build tests, independently audit them and repair from one invocation | [Two-part test-suite system](test-suite-system/README.md) |
 | Test coordinator commands, states and evidence checks | [Coordinator contract](../rb-audit-test-suite/references/coordinator.md) |
 | A complete numerical build/audit/repair example | [Periodic heat example](../examples/periodic-heat/README.md) |
-| Standard versus constrained execution | [Repository route guide](../README.md#safe-execution-standard-and-constrained-routes) |
+| Standard versus constrained execution | [Repository route guide](../README.md#execution-and-verification) |
 | Constrained setup, source identity, schemas and launcher | [Runtime contract](../rb-safe-operation/references/runtime-contract.md) |
 | Current fixed-policy/schema-3 migration | [Runtime 0.3 migration](project-policy-runtime-0.3-migration.md) |
 | Visual explanation of the constrained workflow | [Safe-operation process](safe-operation-process.html) |
@@ -52,6 +54,7 @@ static-file runtime. The builder's host agent manages the audit and repair loop.
 
 ## Other dated records
 
+- [GPT-6.3 skill revisions and local comparisons, 12 December 2026](skills-6.3.md)
 - [Documentation review, 15 November 2026](documentation-review-2026-11-15.md)
 
 - [Discussion/interview changes, 8 October 2026](discussion-interviews-2026-10-08.md)

@@ -25,7 +25,7 @@ AUTHORITY: <within existing authority | explicit approval required | authority u
 VERIFICATION_IMPACT: <tests, checks, exit criteria, coverage, rollout, or rollback affected>
 ```
 
-For `NO_CHANGE`, use the compact checkpoint in the skill. Do not populate unused change fields or invent an affected item, contradiction, or unchanged consequence.
+For `NO_CHANGE`, use the compact checkpoint in the skill. Do not create a Plan Change Log entry. Do not populate unused change fields or invent an affected item, contradiction, or unchanged consequence.
 
 Set `PLAN_CHANGE_GATE: REPLAN` only when all of these conditions are established:
 
@@ -38,9 +38,16 @@ Set `PLAN_CHANGE_GATE: REPLAN` only when all of these conditions are established
 If any required field is missing, unsupported, or uncertain, do not return `REPLAN`:
 
 - Return `NO_CHANGE` when the current plan remains supported. Preserve it and continue to sprint selection.
-- Return `AWAITING_HUMAN_DECISION` when a governed technical decision or product decision still needs authority or material clarification. Do not edit the governed artifact or begin affected implementation.
-- Return `BLOCKED` when a credible concern makes affected work unsafe or unsound to continue but the evidence, authority, environment, dependency, or implementation route is insufficient to choose a delta.
+- Return `AWAITING_HUMAN_DECISION` when a governed technical decision or product decision still needs authority or material clarification. Record the proposed delta, consequences and the decision that would permit another review. Do not edit the governed artifact or begin affected implementation.
+- Return `BLOCKED` when a credible concern makes affected work unsafe or unsound to continue but the evidence, authority, environment, dependency, or implementation route is insufficient to choose a delta. Record the proposed delta and consequences, and identify what must change for work to resume.
 
 Use the same result when the same `EVIDENCE` is reviewed against the same `PLAN_STATE`. Evidence already reflected in the current plan does not justify another change. Record `NO_CHANGE` unless new evidence or a changed plan state changes the gate result.
 
 Invocation of `$rb-sprint` authorises execution refinements under `NO_CHANGE` because they do not edit the plan. It authorises plan adaptations only after the gate returns `REPLAN` within the approved product and risk boundaries. A governed technical decision or product decision requires explicit human approval, which may already be supplied by the current request. Record an authorised requirements change before evaluating its plan delta. Existing authority does not bypass platform permissions or exact constrained-runtime confirmations. If the decision authority is absent or unclear, return `AWAITING_HUMAN_DECISION`. Route product decisions through `$rb-discuss` or `$rb-create-prd` according to whether the project needs discussion or a durable requirements change.
+
+## Revise remaining work after `REPLAN`
+
+1. Record the previous and revised plan, rationale, evidence, changed assumption or dependency, authority and verification impact in the `Plan Change Log`. Identify affected requirements, phases, tests, risks and rollout or rollback commitments.
+2. Preserve identifiers whose meaning is unchanged. Give materially new work a new identifier. Preserve earlier `[x]` and `[v]` history. Mark obsolete remaining work superseded and link its replacement.
+3. Recheck dependency order, the runnable vertical slice, phase exit criteria, test levels, coverage and the canonical CI-equivalent gate. Do not remove or weaken a test, assertion, acceptance criterion, coverage threshold or failure-path check merely because implementation made it difficult to satisfy.
+4. If the delta touches a compiled or assessed constrained phase, apply the invalidation rule in the skill before the affected work proceeds.

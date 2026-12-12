@@ -1,174 +1,34 @@
 ---
 name: "rb-research-question-gate"
-description: "Use before PRD, implementation planning, or coding when evaluating a research idea, scientific hypothesis, algorithm proposal, or technical novelty claim. Guides Codex through literature/novelty mapping, nearest-prior-art threat audit, research-question formulation, hypotheses, falsifiers, and a stop/revise/proceed gate."
+description: "Use to assess a research premise, hypothesis, algorithm, novelty claim or replication before planning or coding. Exclude implementing an agreed method."
 ---
 
-# /rb:research-question-gate - decide whether a research idea should proceed
+# RB Research Question Gate
 
-## Purpose
+Decide whether a research idea is already done, too vague, untestable, or worth developing into a narrow research design. Stopping is a valid outcome. Apply the novelty test only to a claimed contribution. For replication, teaching, or application of an established method, assess fidelity and the stated objective.
 
-Use this skill to keep research exploration honest before product or code momentum takes over. The goal is not to prove the idea is good; the goal is to decide whether it is already done, too vague, untestable, or worth narrowing into a research design.
+## Establish the premise
 
-## Ground Rules
+1. Recover the seed idea, domain, contribution type, willingness to stop or narrow, supplied research, and limits on sources, scale, compute, and claims. Ask only for gaps that prevent a first pass. Mark unresolved inputs explicitly.
+2. Frame the question in measurable terms. Identify what changes, the comparison dimensions below, and the claim's limits. Keep this phase to literature mapping, source audit, hypotheses, falsifiers, and minimum non-code evidence. In substantial work, record the phase boundary in `CONTEXT.md`, a research README, or an existing durable project note.
 
-- Treat "stop" as a valid successful outcome.
-- Apply the novelty gate to the claimed contribution. Replication, teaching, or applying an established method need not be novel; assess their stated purpose rather than rejecting them because prior work exists.
-- Do not write a PRD, implementation plan, experiment script, or code until the gate explicitly allows it.
-- Prefer primary sources: peer-reviewed papers, arXiv papers, major conference proceedings, standards documents, and major-lab technical reports.
-- Use cautious technical language. Avoid novelty, breakthrough, semantic, intelligent, or marketing-style claims unless the source evidence justifies them.
-- Separate signal source, actuator, regime, and evaluation target. Many false novelty claims collapse because these dimensions get blurred.
-- If the topic is current, niche, or fast moving, browse/search rather than relying on memory.
-- When the gate permits a next phase, report the outcome and wait for user approval before starting PRD, research design, implementation planning, or code unless the user explicitly requested that continuation.
+## Compare with prior work
 
-## Required Inputs
+1. Start with supplied research. If the user wants a Deep Research service, prepare prompts for a state-of-the-art survey, adversarial novelty search, comparison with nearest priors, and citation audit. Link prompts, reports, follow-ups, and provenance such as tool, date, model, and source location before relying on them. Use external research outputs to locate primary sources.
+2. Use one comparison matrix. Record the source and area, signal and timing, actuator or intervention and granularity, regime and scale, evaluation target and baselines, coverage and gaps, overlap, novelty impact, and confidence as relevant. Use [the sample matrix and machine-learning examples](references/comparison-matrix.md) when helpful. Prefer primary sources such as papers, proceedings, standards, and technical reports. Search current, niche, or fast-moving topics. Qualify claims about novelty or other properties to match the evidence.
+3. Make a provisional stop, revise, or continue decision. For a surviving question, define terms, exact hypotheses and nulls, threats from the closest priors, falsifiers, minimum non-code evidence before planning, and targeted searches that could overturn the provisional decision. A direct prior should be able to falsify a novelty claim.
+4. Search the exact combination of dimensions and plausible alternate vocabulary. Record queries, primary sources inspected, short quotations or linked paraphrases, mechanism differences, and evidence for any stop condition in the same matrix or accompanying notes. Classify priors as direct, high-overlap, adjacent, baseline, or irrelevant. Check near misses that differ in only one dimension. If essential sources are unavailable, make the gap visible and recommend targeted research before deciding.
 
-Collect or create these before moving past the first gate:
+## Decide and report
 
-- Seed idea or problem statement.
-- Target domain and intended contribution type: algorithm, model, method, measurement, dataset, tool, theory, or application.
-- User's tolerance for stopping, narrowing, or reframing.
-- Any supplied literature reviews, Deep Research reports, PDFs, notes, or source folders.
-- Constraints on source quality, date range, venue, scale, compute, and acceptable claims.
+Set criteria before judging the outcome. Explain which criteria pass, fail, or remain uncertain.
 
-If required inputs are missing, ask only the smallest number of questions needed to begin. When reasonable, create a first-pass framing document and mark unknowns explicitly.
+- **Stop** when a direct prior defeats the claimed novelty, a core term cannot be made measurable, only weak comparisons would support the claim, or the first credible test is infeasible.
+- **Revise** when a narrower claim, regime, signal, intervention, or contribution type survives. Preserve the difference between the original and revised claims.
+- **Proceed to narrow PRD/research design** when the nearest priors are understood, the contribution is credible, falsifiers are clear, and viable controls and baselines can be named. For a novelty claim, the distinctions must survive the search with no direct duplicate found. For replication, teaching, or application, verify fidelity and the stated learning or use objective. Name the actual contribution type.
 
-## Procedure
+A proceed decision recommends only the named next phase. Begin that phase only if the user already authorised it. Otherwise stop after reporting the outcome and ask whether to continue. A PRD or research design needs operational measures, controls, baselines, falsifiers, minimum experiments, and stop criteria. Approval for research design alone grants no authority for implementation planning, experiment scripts, training runs, or code.
 
-### 1. Set The Phase Boundary
+When the user requests implementation and a material premise is still unresolved, ask for direction if the user has not accepted that uncertainty. An already agreed application of an established method does not need a novelty gate. If source gaps, unmeasurable claims, a direct duplicate, or weak comparisons prevent progress, state the blocker. Ask for direction only when the user's decision on reframing or accepting uncertainty is needed.
 
-State what is in scope and out of scope. Usually:
-
-- In scope: literature prompts, novelty map, gap matrix, source audit, research question, hypotheses, falsifiers, minimum non-code evidence.
-- Out of scope: PRD, implementation plan, repository architecture, training runs, experiments, code, paper claims.
-
-Record this boundary in `CONTEXT.md`, a research README, or another durable project note when the project is substantial.
-
-### 2. Normalize The Idea
-
-Rewrite the idea in technical terms:
-
-- What is the object being changed or studied?
-- What input signals are used?
-- What actuator or intervention is proposed?
-- What regime is it used in?
-- What outcome would count as success?
-- What claims are explicitly not being made?
-
-Avoid preserving vague phrases from the user if they can be replaced by measurable terms.
-
-### 3. Commission Or Read The Broad Literature Map
-
-If the user wants to use ChatGPT Deep Research or another external research tool, produce prompts rather than pretending the local audit is exhaustive. Include:
-
-- Main state-of-the-art report prompt.
-- Adversarial novelty prompt: "Find prior art that would make this idea not novel."
-- Nearest-prior-art prompt: "Compare this idea against the closest known methods."
-- Citation-audit prompt: "Check whether cited sources actually support the claims."
-
-Store or link the prompt text, returned reports, follow-up responses, and known provenance such as tool, date, model, and source folder before using them for a gate decision. Treat external research outputs as discovery aids until primary sources have been checked.
-
-If supplied research already exists, read it and extract claims into a structured matrix.
-
-### 4. Build A Review And Gap Matrix
-
-Create one matrix with columns suited to the domain and the decision. For algorithm/method work, select the relevant fields below; omit fields that do not distinguish the proposal from prior work:
-
-- Source.
-- Area or prior-art class.
-- Context, scale, or regime.
-- Adaptation signal or mechanism.
-- Signal timing.
-- Actuator/intervention.
-- Granularity.
-- Relation to seed idea: duplicate, overlap, adjacent, distant.
-- What it already covers.
-- What it does not cover.
-- Novelty impact and confidence.
-
-End this step with an explicit initial decision: stop, revise/narrow, or continue to research-question formulation.
-
-### 5. Formulate The Research Question
-
-Only do this if the broad idea survives as at least a narrowed question. Produce:
-
-- Central research question.
-- Key definitions.
-- Exact hypotheses.
-- Null hypotheses.
-- Threat model from nearest prior art.
-- Falsifying evidence.
-- Minimum non-code evidence required before PRD or implementation planning.
-- Targeted search checklist for the most dangerous prior-art zones.
-
-Make the question narrow enough that a direct prior could falsify it.
-
-### 6. Run The Targeted Source Audit
-
-Search the exact combination and the likely alternate vocabulary. For each dangerous prior-art zone, record:
-
-- Search queries used.
-- Primary sources inspected.
-- Direct quotes or short paraphrases with links, respecting copyright limits.
-- Whether the source matches the signal source.
-- Whether it matches the actuator/intervention.
-- Whether it matches the regime.
-- Whether it preserves or changes the core mechanism.
-- Whether it triggers a stop condition.
-
-Classify each source as direct, high-overlap, adjacent, baseline, or not relevant. Be especially suspicious of near misses where only one dimension differs.
-
-### 7. Separate Dimensions Explicitly
-
-Use the existing matrix or notes to distinguish the applicable dimensions; do not create a second artifact for the same evidence:
-
-- Signal source: scalar loss, confidence, entropy, internal state, gradients, optimizer state, metadata, human labels, environment feedback, novelty, etc.
-- Actuator: sample weighting, token weighting, loss weighting, global schedule, layer/group/tensor multiplier, architecture change, regularizer, selection, synthetic signal, evaluation filter, etc.
-- Regime: pretraining, continued training, fine-tuning, RL/post-training, inference, test-time adaptation, offline analysis, deployment.
-- Baseline class: simple heuristic, established algorithm, learned controller, modern state-of-the-art method, ablation, placebo/control.
-
-This separation is often where the real research question emerges.
-
-### 8. Apply A Decision Rubric
-
-Define explicit criteria before deciding. Adapt the thresholds to the field, but include at least:
-
-- Stop criteria for a novelty claim: direct duplicate found or the claimed distinction collapses into known work. For any contribution, stop when core terms cannot be operationalized, only weak baselines would support the claim, or the first credible test is infeasible.
-- Revise criteria: one dimension survives, but the original framing is too broad, the contribution type changes, or a near miss forces a narrower regime, signal, actuator, or claim.
-- Proceed criteria: nearest priors are understood, the stated contribution remains credible, falsifiers are clear, and controls/baselines can be named. A novelty claim also requires that no direct duplicate was found and the claimed distinctions survive. For replication, teaching, or application, assess fidelity and the stated learning or use objective instead of requiring novelty.
-
-State which criteria passed, failed, or remain uncertain.
-
-### 9. Decide The Gate
-
-Use one of these outcomes:
-
-- **Stop**: the claimed novelty is contradicted by direct prior work, or the stated contribution is untestable or supported only by weak comparisons.
-- **Revise**: part of the idea survives, but the original framing is too broad or the contribution type changes.
-- **Proceed to narrow PRD/research design**: the applicable proceed criteria above pass and the first non-code research design can be written. Name whether this supports a novelty claim, replication, teaching, or application; do not relabel one as another.
-
-Proceeding to PRD/research design is not permission to code. Unless the user already asked to continue, stop after reporting the gate outcome and ask whether to create the PRD/research-design document. The PRD/research design must still define operational measures, controls, baselines, falsifiers, minimum experiments, and stop criteria.
-
-## Deliverables
-
-Prefer a single linked assessment for substantial projects. Split into the following artifacts only when their size or reuse warrants separate files:
-
-- `deep_research_prompts.md`
-- `review_gap_matrix.md`
-- `decision_rubric.md`
-- `phase_1_assessment.md`
-- `research_question_formulation.md`
-- `source_audit.md`
-
-Update `CONTEXT.md` and `$rb-working-diary` with durable decisions, especially if the result blocks or permits later PRD work.
-
-## Failure Modes
-
-Stop and ask for user direction if:
-
-- Implementation is requested while a material research premise remains unresolved and the user has not accepted that uncertainty. Do not insert a novelty gate into an already agreed application of an established method.
-- Required sources are inaccessible and the result would depend on guessing.
-- The idea cannot be expressed in measurable terms.
-- The closest prior art contradicts the novelty being claimed and the user has not authorised reframing. A direct prior is expected in an explicitly requested replication.
-- The only surviving claim relies on marketing language or weak comparisons.
-
-When uncertain, recommend another targeted audit or Deep Research prompt rather than inflating confidence.
+Prefer one linked assessment for substantial work. Split out prompts, the comparison matrix, decision criteria, question formulation, or source audit only when size or reuse warrants it. Record durable gate decisions in `CONTEXT.md` and through `$rb-working-diary` when applicable, particularly when they block or permit later work.

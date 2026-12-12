@@ -40,13 +40,15 @@ Use this pipeline to keep a new project moving. Give each stage one status: `not
 | Stage | Exit evidence | Next workflow |
 | --- | --- | --- |
 | 1. Onboarding | Goal, users, project type, constraints, test/CI context, autonomy, and first deliverable are known. | Continue to the applicable discovery gate. |
-| 2. Research premise | Any scientific, algorithmic, modelling, or novelty claim that controls product feasibility has been assessed, or this gate is `not required`. | `$rb-research-question-gate` when assessment is required. |
-| 3. Requirements discussion | Material behaviour, interfaces, permissions, data rules, failure handling, and acceptance decisions are resolved or recorded as accepted risks, or this gate is `not required`. | `$rb-discuss` when a consequential requirement needs the user's judgement. |
-| 4. Product requirements | A PRD is `decision-ready`, or the PRD gate is `not required` with a recorded reason. | `$rb-create-prd` when the gate applies. |
-| 5. Implementation planning | A top-level plan exists, its route is recorded, and the human has approved it for execution, or a plan is `not required` for one bounded agreed change. | `$rb-create-implementation-plan` or the bounded implementation skill. |
-| 6. Implementation | The agreed change or all approved phases are implemented with the selected test levels and recorded evidence. | `$rb-execute-plan`, `$rb-sprint`, `$rb-implement-with-tests`, or `$rb-tdd-scientific-code`. |
+| 2. Research premise | Any scientific, algorithmic, modelling, or novelty premise that controls product feasibility has been assessed. | `$rb-research-question-gate` when assessment is required. |
+| 3. Requirements discussion | Material behaviour, interfaces, permissions, data rules, failure handling, and acceptance decisions are resolved or recorded as accepted risks. | `$rb-discuss` when the user wants an interview or an unsettled, undelegated requirement needs their judgement. |
+| 4. Product requirements | A required PRD is `decision-ready`. | `$rb-create-prd` when the gate applies. |
+| 5. Implementation planning | A top-level plan exists, its route is recorded, and the human has approved it for execution. One bounded agreed change may skip planning. | `$rb-create-implementation-plan` for sufficiently understood work that needs its first top-level plan. |
+| 6. Implementation | The agreed change or all approved phases are implemented with the selected test levels and recorded evidence. | Use `$rb-execute-plan` for linear delivery or `$rb-sprint` for repeated PRD-aligned delivery increments with evidence-driven replanning. For a bounded agreed change, use `$rb-implement-with-tests` for ordinary product work or `$rb-tdd-scientific-code` for scientific, numerical, modelling, simulation, or other domain-sensitive work. |
 | 7. Review and release readiness | Review findings are resolved or accepted, affected checks and the CI-equivalent gate are recorded, and rollout or handoff conditions are satisfied. | Inline review+fix or `$rb-review-pr-or-diff`. |
 | 8. Completion or continuation | The outcome, residual risks, artifact locations, pipeline state, and exact next action are durable. | `$rb-end-session`, `$rb-working-diary`, or normal completion. |
+
+For Stage 5, an explicit request to implement or finish the agreed work can supply execution approval when the plan and route meet the agreed requirements. Preserve any explicit plan review, route choice, or other stop point. A request limited to onboarding or planning cannot approve execution.
 
 Set Stage 4 to `in_progress` when the human requests a PRD, when the project creates a new product or service, or when product behaviour, users, permissions, data policy, success measures, or rollout need durable agreement across roles. A PRD is not required merely because a project is new. Set Stage 4 to `not_required` for a narrow bug fix, maintenance task, internal refactor, one-off analysis, or research without a product deliverable. Also set it to `not_required` when an existing authoritative requirements artifact covers the same decisions. Record the artifact or reason instead of silently skipping the stage.
 
@@ -112,25 +114,16 @@ Leave later-stage details to the owning workflow. Do not ask the human to classi
 
 ## Workflow Routing
 
-Route to the narrowest next workflow supported by the first task:
+Use the pipeline table to choose the narrowest next lifecycle workflow. Use these routes when the first task is a focused investigation or review:
 
 | First-task signal | Next workflow |
 | --- | --- |
-| A research, scientific, modelling, algorithmic, or novelty premise must be assessed before product requirements are credible | `$rb-research-question-gate` |
-| The user wants an interview, or a consequential requirement needs their judgement and is not already settled or delegated | `$rb-discuss` |
-| The product or feature needs a durable requirements document before implementation planning | `$rb-create-prd` |
-| A PRD or equivalent requirements artifact is decision-ready and needs its first top-level implementation plan | `$rb-create-implementation-plan` |
-| A sufficiently understood idea needs its first top-level plan | `$rb-create-implementation-plan` |
-| An existing multi-step plan should be followed linearly with task status and phase-level verification | `$rb-execute-plan` |
-| An existing plan should use repeated PRD-aligned delivery increments with evidence-driven replanning | `$rb-sprint` |
-| One bounded ordinary product change is agreed and ready to implement without plan-state ownership | `$rb-implement-with-tests` |
-| Scientific, numerical, modelling, simulation, or domain-sensitive work is agreed | `$rb-tdd-scientific-code` |
 | A bug, regression, failing test, flaky test, or surprising output has an unknown cause | `$rb-diagnose` |
 | The user wants neutral orientation to an unfamiliar codebase | `$rb-explain-codebase` |
 | The user wants structural critique or a refactoring strategy | `$rb-architecture-review` |
 | The user wants defects found in a diff, branch, or pull request | `$rb-review-pr-or-diff` |
 
-Use `$rb-name` syntax in Codex and `/rb-name` syntax in Claude Code. Do not force every project through every workflow. Recommend the next workflow and show the later expected stages. Continue within existing authority. Persist `Pipeline State` before a cross-session handoff when the project needs it.
+Use `$rb-name` syntax in Codex and `/rb-name` syntax in Claude Code. Do not force every project through every workflow. Recommend the next workflow and show the later expected stages when useful.
 
 After implementation, require a review+fix cycle before completion: review small changes inline or use `$rb-review-pr-or-diff` for substantial changes, fix actionable findings, rerun affected focused, failure-path, integration, and CI-equivalent checks, and re-review until no blocking finding remains or the human accepts the residual risk.
 

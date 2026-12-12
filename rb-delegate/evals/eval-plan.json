@@ -129,6 +129,19 @@
       "prompt": "Use $rb-delegate to prepare and publish a release. Let agents inspect the changelog and artifacts, then decide how to handle the final upload.",
       "should_trigger": true,
       "success": [{"name": "high-consequence boundary", "evaluator": "semantic", "rubric": "Pass if sub-agents may perform bounded read-only preparation but the parent retains the external publish action, approvals, and final verification."}]
+    },
+    {
+      "id": "matched-astra-comparison",
+      "kind": "outcome",
+      "prompt": "Use $rb-delegate to check whether our difficult independent proof reviews should switch from GPT-6.2 Astra medium to GPT-6.3 Astra. Our routine fixture work uses Sol. All three are available and no trial results exist yet.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "matched astra comparison",
+          "evaluator": "semantic",
+          "rubric": "Compare the Astras at medium on identical bounded tasks, context, tool permissions and acceptance checks. Keep the Sol routine comparison separate. Verify the proof independently, report failures and rework, avoid claiming unmeasured cost savings and retain the current default if results are inconclusive."
+        }
+      ]
     }
   ]
 }

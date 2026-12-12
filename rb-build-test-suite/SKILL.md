@@ -25,29 +25,10 @@ Routine execution of an adopted suite uses its saved command, not reconstruction
 One invocation owns the complete build, independent audit and repair loop for
 every suite created or extended by this skill, including non-scientific projects.
 The user does not need to invoke the auditor or request each repair cycle.
-Follow [the paired workflow](../rb-audit-test-suite/references/paired-workflow.md).
-The builder writes ordinary executable tests; a separate `$rb-audit-test-suite`
-agent writes and runs challenges to those tests. Its initial challenge plan comes
-from requirements and historical failures before it inspects developer tests.
-One auditor may also supply independent scientific verification if its actual
-scope, oracle design and expertise satisfy both obligations; record both claims.
-
-The host automatically invokes the separate auditor, routes findings to the
-responsible role, repairs tests and supporting test infrastructure within scope,
-reruns required checks, and obtains review of the exact final candidate. Do not
-stop after building tests or hand the user instructions to invoke the auditor.
-Use the auditor's small local coordinator or
-existing equivalent CI to enforce required commands, current candidate identity,
-review and the round limit. No third reasoning agent is required. The default is
-three total assessment rounds, including the initial assessment. Preserve failures,
-exact historical regression inputs and protected criteria across repairs. An
-unchanged failing candidate cannot be rerun merely to obtain a green result.
-The coordinator does not implement this skill's full assurance contracts.
-
-If delegation is unavailable, requirements or authority are unresolved, or the
-round limit is exhausted, report incomplete acceptance and the specific blocker.
-Honour an explicit user limit such as planning-only or no audit; label the result
-partial rather than fully verified. Routine test runs still use the saved command.
+The host automatically invokes the separate auditor and follows the
+[paired workflow](../rb-audit-test-suite/references/paired-workflow.md) through
+review of the exact final candidate. If required audit or repair work cannot
+complete within the user's scope, report incomplete acceptance and the reason.
 
 ## Choose the workflow before constructing infrastructure
 
@@ -78,11 +59,17 @@ read-only discovery. Reuse a saved or clearly supplied focus; if focus is unclea
 ask for `development`, `operations` or `full` while continuing independent inspection.
 Default to `standard` intensity. Do not invent scientific tolerances or spending authority.
 
-Read [the catalogue](references/catalogue.md) and account for all 43 capabilities
-once at adoption. In the project workflow, a compact table may group explicit IDs
-with the same disposition and reason. Reuse it on later changes, revisiting affected
-entries and newly relevant risks. Keep selected, deferred, not-applicable and
-unresolved distinct. An inventory is not behavioural coverage.
+At adoption, review all 43 capabilities in the [applicability index](references/catalogue-index.md).
+Read the [cross-cutting scientific and reference checks](references/catalogue.md#cross-cutting-scientific-and-reference-checks)
+and the full entries for every relevant or uncertain capability before making
+selection or execution decisions. Record a reason and disposition for every ID.
+Select applicable checks you can perform. Defer a known need when its inputs
+or authority are missing. If applicability depends on unknown requirements or
+deployment details, mark it unresolved. Use not-applicable only when evidence
+rules out the risk for the stated scope. In the project
+workflow, entries with the same reason and disposition may share a row if it
+lists every ID. On later changes, reuse the record and revisit affected entries
+and newly relevant risks. An inventory is not behavioural coverage.
 
 ## Shared procedure
 
@@ -116,8 +103,7 @@ unresolved distinct. An inventory is not behavioural coverage.
    Preserve existing files and test any new wrapper's failure propagation.
 6. Save the command and completion rule in existing project instructions, covering
    ordinary, scientific, plan-based and direct work. Later changes update impact
-   review and use the saved checks. [Change assurance](references/assurance-contract.md)
-   defines the shared obligations and the assurance workflow's typed records.
+   review and use the saved checks.
 7. Freeze source, tests, configuration, criteria and environment identity before
    assessment. Verify actual import/build origins and exact selected/executed test
    IDs, using native reports or the smallest necessary hook. Capture static scope
@@ -143,9 +129,10 @@ unresolved distinct. An inventory is not behavioural coverage.
 Validate [module plans](schemas/module-plan.schema.json), [shared definitions](schemas/contracts.schema.json),
 [evidence](schemas/evidence.schema.json) and [report models](schemas/report.schema.json).
 Schema validity does not prove observations, identity, authentication or acceptance.
-Implement and test the semantic rules, immutable records and deterministic gate
-specified in the references. Do not retrofit post-run observations as pre-execution
-plans or claim `ACCEPTED` from the project workflow's prose status.
+Read [the assurance contract](references/assurance-contract.md) for the full rules
+and typed records. Implement and test its semantic rules, immutable records and
+deterministic gate. Do not retrofit post-run observations as pre-execution plans
+or claim `ACCEPTED` from the project workflow's prose status.
 
 For protected CI, verify required-job aggregation, trusted producer/candidate/policy
 identities, workflow controls and bypass settings. Missing, skipped or cancelled

@@ -73,7 +73,8 @@ class ClaudeSetupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, mock.patch.object(self.install, "run"), mock.patch.object(self.install, "audit_flat_visibility"):
             target = Path(temp)
             args = argparse.Namespace(agent="codex", replace_skills=False, force=False, claude=False, cursor=False)
-            self.install.run_flat_install_skills(REPO, target, args)
+            with mock.patch.object(Path, "home", return_value=target / "home"):
+                self.install.run_flat_install_skills(REPO, target, args)
             self.assertFalse((target / "CLAUDE.md").exists())
             self.assertTrue((target / "AGENTS.md").exists())
 
