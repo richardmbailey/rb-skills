@@ -1,0 +1,4 @@
+interface:
+  display_name: "RB Install Skills"
+  short_description: "Install RB skills and project resources"
+  default_prompt: "Use $rb-install-skills to set up RB skills and project resources, or use --check for verification only. Begin onboarding only if requested."

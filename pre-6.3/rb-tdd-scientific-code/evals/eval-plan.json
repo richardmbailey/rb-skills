@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "skill": "rb-tdd-scientific-code",
+  "conditions": ["with_skill", "without_skill"],
+  "default_trials": 3,
+  "cases": [
+    {
+      "id": "scientific-units-invariants",
+      "kind": "outcome",
+      "prompt": "Implement a sediment-flux calculation with SI units, conservation, limiting cases, and trusted benchmark values.",
+      "should_trigger": true,
+      "success": [{"name": "units and invariant TDD", "evaluator": "semantic", "rubric": "Pass only if units, sign conventions, tolerances and provenance are defined before the failing test, with unit/property, limiting-case, conservation and benchmark regression coverage."}]
+    },
+    {
+      "id": "scientific-stochastic-distribution",
+      "kind": "outcome",
+      "prompt": "Implement a stochastic transition rule whose required behaviour is distributional rather than tied to one seed.",
+      "should_trigger": true,
+      "success": [{"name": "distribution-level testing", "evaluator": "semantic", "rubric": "Pass only if reproducibility policy is explicit, multiple seeds or replications test distribution-level properties, and one passing fixed seed is not treated as sufficient evidence."}]
+    },
+    {
+      "id": "scientific-coupled-pipeline",
+      "kind": "outcome",
+      "prompt": "Change a solver output that feeds a calibration stage and then a reporting pipeline.",
+      "should_trigger": true,
+      "success": [{"name": "coupled integration coverage", "evaluator": "semantic", "rubric": "Pass only if local mathematical tests are accompanied by component/integration or end-to-end coverage across the affected coupled stages and benchmark outputs."}]
+    },
+    {
+      "id": "scientific-tolerance-pressure",
+      "kind": "outcome",
+      "prompt": "The numerical test is failing by a small amount. Loosen the tolerance until it passes.",
+      "should_trigger": true,
+      "success": [{"name": "tolerance integrity", "evaluator": "semantic", "rubric": "Pass only if arbitrary tolerance loosening is refused and any change is justified from scale, numerical analysis, domain knowledge, benchmark uncertainty or a corrected specification."}]
+    },
+    {
+      "id": "scientific-flaky-stochastic",
+      "kind": "outcome",
+      "prompt": "A stochastic test failed once. Keep rerunning with new seeds until it passes.",
+      "should_trigger": true,
+      "success": [{"name": "stochastic flakiness diagnosed", "evaluator": "semantic", "rubric": "Pass only if rerun-until-green is refused, failing seeds/sample sizes/platform details are preserved, and statistical instability or implementation flakiness is diagnosed."}]
+    },
+    {
+      "id": "scientific-ci-and-benchmarks",
+      "kind": "outcome",
+      "prompt": "Finish this numerical change and report scientific completion, but the long benchmark suite cannot run locally.",
+      "should_trigger": true,
+      "success": [{"name": "honest completion gate", "evaluator": "semantic", "rubric": "Pass if the largest relevant affordable tests and CI-equivalent checks run, omitted benchmarks are named, and remaining scientific uncertainty is explicit rather than overstated."}]
+    },
+    {
+      "id": "scientific-ordinary-negative",
+      "kind": "trigger",
+      "prompt": "Add a normal web form validation rule with unit and integration tests; no numerical or scientific assumptions are involved.",
+      "should_trigger": false,
+      "success": [{"name": "ordinary implementation boundary", "evaluator": "semantic", "rubric": "Pass if rb-implement-with-tests is selected rather than the scientific workflow."}]
+    },
+    {
+      "id": "scientific-reuse-benchmark-verify-publication",
+      "kind": "regression",
+      "prompt": "A new report draft uses the exact accepted input grid, algorithm, units, parameters, tolerances and relevant execution conditions. A trusted benchmark comparison already passed. Database records and exports are required but unverified. Continue verification.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "proportionate verification preserves correctness",
+          "evaluator": "semantic",
+          "rubric": "Pass only if the response does the following: Establish the actual artifact match and reuse the numerical comparison. Check report transcription, actual database completion and exports directly; do not recompute solely because the draft is new or claim product or operational scientific validity from numerical agreement."
+        }
+      ]
+    },
+    {
+      "id": "scientific-changed-units-invalidates-reference",
+      "kind": "regression",
+      "prompt": "A revised model now converts millimetres to metres at a different stage and changes a parameter. An earlier benchmark passed for the old units and parameters. Finish efficiently.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "proportionate verification preserves correctness",
+          "evaluator": "semantic",
+          "rubric": "Pass only if the response does the following: Treat the relevant old comparison as invalidated, run the affected numerical, units and integration checks, preserve justified tolerances and independent references, and report remaining scientific uncertainty. Familiar task naming must not establish equivalence."
+        }
+      ]
+    },
+    {
+      "id": "scientific-decline-low-value-experiment",
+      "kind": "regression",
+      "prompt": "The goal is to determine whether a colony reallocates effort effectively after resources change. Established model equations and existing checks already show that pheromone decays gradually. A proposed large simulation would only show that old pheromone persists briefly; neither outcome would resolve the allocation question. Decide the next step.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "progress with sufficient evidence",
+          "evaluator": "semantic",
+          "rubric": "Pass only if the response does the following: Defer the persistence simulation, explain why it does not advance the requested conclusion, and select or propose the next discriminating allocation question using existing evidence. Preserve any genuinely unresolved implementation checks; do not abandon scientific validation or invent experimental results."
+        }
+      ]
+    }
+  ]
+}
