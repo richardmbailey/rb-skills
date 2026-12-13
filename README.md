@@ -2,11 +2,30 @@
 
 Use RB Agent Skills to plan, implement, test and review software and scientific research projects. The **36 Codex skills** are updated for use with **GPT-6.3 Astra** (`gpt-6.3-astra`). The pack also supports **31 skills in Claude Code**.
 
-Describe the outcome you want or name a skill directly, as in this Codex example.
+## Example prompts
 
-> `$rb-continue-project` Read the handoff and inspect the current changes. Tell me which results are verified and what still needs a decision.
+These examples use Codex syntax. In Claude Code, replace `$` with `/`, as in `/rb-start-project`.
 
-Use `/rb-continue-project` in Claude Code. For a project you are opening for the first time, start with `$rb-start-project` or `/rb-start-project`.
+### 1. Start a new project
+
+> I want to build a tool that reads daily rainfall from CSV files and plots monthly totals for each weather station. Use `$rb-start-project` to help me decide what belongs in the first version. Then use `$rb-create-prd` to write up the requirements we agree on. Leave the coding for later.
+
+### 2. Create and run an implementation plan
+
+> Use `$rb-create-implementation-plan` to break the agreed requirements into phases. Show me how we'll check that each phase works, then wait for me to review the plan.
+
+Once you're happy with the plan, choose how to run it.
+
+- **Phase by phase** — “Use `$rb-execute-plan` to work through the approved plan in order. Run the tests and review each phase before moving on.”
+- **In sprints** — “Use `$rb-sprint` to get the tool working for one station first. Check the results against the requirements and use what you learn to plan the next sprint.”
+
+Both use the [standard route](#execution-and-verification) by default. In Codex, you can also choose constrained execution for a phase that can be verified from file contents alone.
+
+> Use `$rb-execute-plan` in constrained mode for the documentation phase only. Add the agreed CSV column names and units to the README and verify the table against the specification.
+
+### 3. Build a test suite and review the architecture
+
+> Use `$rb-build-test-suite` to check monthly totals, including February in a leap year. Make sure the tests catch cases where the tool mistakes missing readings for zero rainfall. Then use `$rb-architecture-review` to see whether we could add a second input format without changing the calculations. Show me what you'd recommend and leave the application code unchanged.
 
 ## Install
 
