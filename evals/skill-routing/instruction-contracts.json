@@ -686,7 +686,8 @@
         "the handoff does not claim automatic selection for a manual-only skill",
         "Ask what decision each instruction changes.",
         "before syncing.",
-        "Verify each Codex link"
+        "Verify each Codex link",
+        "test one broad instruction at a time"
       ],
       "forbidden": [
         "Richard-owned",
@@ -958,6 +959,15 @@
         "atomic replacement",
         "reread verification",
         "durable intent/commit records"
+      ],
+      "max_lines": 500
+    },
+    {
+      "path": "rb-create-skill-evals/SKILL.md",
+      "required": [
+        "production reasoning settings",
+        "Record the model and effective reasoning settings for each run.",
+        "leave the effect of the prompt change unresolved."
       ],
       "max_lines": 500
     }

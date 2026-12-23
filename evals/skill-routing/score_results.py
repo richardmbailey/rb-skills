@@ -9,6 +9,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from routing_comparison import CONDITIONS, check_results
 from routing_manifest import load_manifest
 
 
@@ -32,11 +33,19 @@ def main() -> int:
     parser.add_argument("manifest", type=Path)
     parser.add_argument("results", type=Path, nargs="+")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--comparison", type=Path, help="directory of matched input packets")
     args = parser.parse_args()
 
-    manifest = load_manifest(args.manifest)
-    cases = {case["id"]: case for case in manifest["cases"]}
-    rows = [row for path in args.results for row in load_jsonl(path)]
+    try:
+        manifest = load_manifest(args.manifest)
+        cases = {case["id"]: case for case in manifest["cases"]}
+        rows = [row for path in args.results for row in load_jsonl(path)]
+        if args.comparison:
+            info = check_results(args.comparison, manifest, rows)
+        elif any("packet_sha256" in row for row in rows):
+            parser.error("use --comparison with matched trial results")
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        parser.error(str(exc))
     seen: set[tuple[str, str, int]] = set()
     observed_runs: set[tuple[str, int]] = set()
     scored = []
@@ -119,6 +128,16 @@ def main() -> int:
             for condition, trial in sorted(observed_runs)
         ],
     }
+    if args.comparison:
+        info["by_condition"] = {}
+        for side in CONDITIONS:
+            group = [row for row in scored if row["condition"] == side]
+            passed = sum(row["passed"] for row in group)
+            info["by_condition"][side] = {
+                "total": len(group), "passed": passed, "failed": len(group) - passed,
+                "pass_rate": round(passed / len(group), 4),
+            }
+        summary["comparison"] = info
     rendered = json.dumps(summary, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

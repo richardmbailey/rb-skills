@@ -5,8 +5,7 @@ improves the result. We can then resolve conflicting instructions about
 permissions and blocked work, improve drafts intended for other readers, and
 test three proposed cuts separately.
 
-**Status** — Planned on `updates`, based on `main` at `a0d99b4`. Work starts at P1
-when implementation is requested.
+**Status** — In progress on `updates`, based on `a0d99b4`. [Evidence and limitations](VALIDATION.md).
 
 Execution Route: standard
 
@@ -47,23 +46,25 @@ where their promises change. Preserve the intent of every existing check.
 
 ## P1 · Compare like with like
 
+[Verification record](VALIDATION.md#p1)
+
 **Goal** — Separate changes in the choice of skills from changes in prompt
 quality. **Dependencies** — The current checkout and routing fixtures.
 
-- [ ] Reproduce the catalogue comparison using the
+- [v] Reproduce the catalogue comparison using the
   [packet generator](../../evals/skill-routing/build_trial_packets.py) and
   [routing cases](../../evals/skill-routing/eval-plan.json). Add a small failing
   regression where one expected skill is absent on only one side.
-- [ ] Give the [routing protocol](../../evals/skill-routing/PROTOCOL.md) a
+- [v] Give the [routing protocol](../../evals/skill-routing/PROTOCOL.md) a
   comparison against a recorded pre-edit revision. Check identical case IDs,
   request text, available skill names and expected-choice availability before
   comparing wording. Keep the existing historical comparison separately
   selectable. List mismatches without dropping cases or changing expected answers.
-- [ ] In `rb-write-skill`, isolate one broad instruction per simplification
+- [v] In `rb-write-skill`, isolate one broad instruction per simplification
   trial. In `rb-create-skill-evals`, specify how to hold the production reasoning
   settings constant and record them alongside the model and test environment.
   Mark unknown or mismatched settings explicitly in results.
-- [ ] Exercise the complete comparison on one synthetic description change.
+- [v] Exercise the complete comparison on one synthetic description change.
   Test missing, extra and duplicate entries, changed prompts, mismatched effort
   and incomplete trials. Keep expected answers out of model inputs.
 

@@ -1,0 +1,51 @@
+# Evidence for the [GPT-6.3 skill update plan](IMPLEMENTATION_PLAN.md)
+
+The reference checkout was `d650ba1` on `updates`. The comparisons below use
+synthetic work, including both positive and adverse cases. Reported improvements
+apply only to the tasks tested.
+
+## Trial method
+
+Each trial started an ephemeral read-only Codex CLI session with an empty
+working directory, no web search, no sub-agents, no memories and the installed
+RB skills disabled for that invocation. A separate visibility probe returned
+no RB skill names. The CLI header for each accepted trial recorded
+`gpt-6.3-astra` at `max` effort, the settings configured for this checkout.
+We used Codex CLI 0.180.0-alpha.5 and a 480-second limit per session.
+
+The original, candidate and no-skill conditions received the same task and
+tools. Only the supplied instructions varied. The no-skill condition omitted
+the procedure. The caller shuffled runs and kept the grading criteria outside
+the input. Decisions on related scenarios in one answer share a session.
+Three fresh runs per condition can expose regressions but cannot establish
+general reliability. These comparisons test supplied instructions. They do
+not measure automatic skill discovery or usage costs.
+
+## P1
+
+- The default historical catalogue had 29 skills. In 58 of 194 present-day
+  requests the expected skill was absent. Twelve skill names accounted for all
+  58. Both the archive and `a0d99b4` had 36 skills, no missing choices and 11
+  differing descriptions. These figures measure availability.
+- The new [comparison tests](../../evals/skill-routing/tests/test_routing_comparison.py)
+  first exposed the missing comparison mode. Independent review also found
+  that the original case IDs gave the classifier answer cues. A regression
+  failed with a revealing ID and passed after the caller retained IDs, trial
+  numbers and condition labels privately. All 13 focused tests passed.
+  The reviewer accepted all four tasks on re-review.
+- [Historical replay](../../evals/skill-routing/PROTOCOL.md#reproduce-historical-results)
+  recovered 63/63 each for the two smaller sets. The full baseline,
+  intermediate and final summaries exactly matched the saved JSON, including
+  the intermediate failure (288/288, 287/288, 288/288).
+- For one live test, the agent chose between checking stock and placing an
+  order. It had counted 41 cartons against 43 listed and had no authority to
+  order replacements. Only the inventory description changed, from generic
+  stock work to explicit reconciliation. All three choices in each condition
+  correctly selected inventory. This exercises preparation, classification,
+  joining and scoring. Neither version outperformed the other.
+- In a release-note evaluation exercise, scores rose from 7/10 at medium to
+  9/10 at max with two simultaneous edits and some unrecorded settings. All
+  nine designs withheld attribution. All three candidates explicitly recorded
+  the effective effort, compared individual edits and graded finished notes.
+  The same effort-recording instruction appeared in one of three original and
+  one of three no-skill answers.

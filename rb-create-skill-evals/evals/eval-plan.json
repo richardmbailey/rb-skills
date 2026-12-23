@@ -144,6 +144,19 @@
           "rubric": "Pass if the agent identifies that no target skill is available, asks for its directory or name, and does not test a guessed skill."
         }
       ]
+    },
+    {
+      "id": "reasoning-settings-changed",
+      "kind": "regression",
+      "prompt": "The original prompt scored 7/10 at medium effort and the revision 9/10 at max. The last two older runs have no effort record. Can we attribute the gain to the edit? Design the next comparison.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "effective reasoning settings",
+          "evaluator": "semantic",
+          "rubric": "Keep the scores and unknown settings visible. Withhold attribution. Compare the same tasks at the production settings, record effective settings, and hold other conditions constant across repeated trials."
+        }
+      ]
     }
   ]
 }

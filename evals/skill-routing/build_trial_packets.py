@@ -5,10 +5,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
 
+from routing_comparison import CONDITIONS, check_inputs, digest, manifest_digest, runs
 from routing_manifest import load_manifest
 
 
@@ -99,65 +101,103 @@ def discover_skill_paths(
     )
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("manifest", type=Path)
-    parser.add_argument("--condition", choices=("baseline", "revised"), required=True)
-    parser.add_argument("--trial", type=int, required=True)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
-    parser.add_argument(
-        "--baseline-repo",
-        type=Path,
-        help="Git repository containing baseline_commit (defaults to --repo)",
-    )
-    args = parser.parse_args()
-    baseline_repo = args.baseline_repo or args.repo
-
-    manifest = load_manifest(args.manifest)
-    if args.trial < 1 or args.trial > manifest.get("default_trials", 0):
-        raise SystemExit("trial must be within the manifest default_trials range")
-
+def catalogue(repo: Path, baseline_repo: Path, condition: str, reference: str) -> list[dict]:
     metadata = []
-    for relative in discover_skill_paths(
-        args.repo,
-        baseline_repo,
-        args.condition,
-        manifest["baseline_commit"],
-    ):
-        text = read_at_condition(
-            args.repo,
-            baseline_repo,
-            relative,
-            args.condition,
-            manifest["baseline_commit"],
-        )
+    for relative in discover_skill_paths(repo, baseline_repo, condition, reference):
+        text = read_at_condition(repo, baseline_repo, relative, condition, reference)
         name, description = extract_description(text, relative.as_posix())
         metadata.append({"name": name, "description": description})
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("w", encoding="utf-8") as handle:
-        for case in manifest["cases"]:
+    return metadata
+
+
+def write_packets(path: Path, cases: list[dict], metadata: list[dict],
+                  condition: str, trial: int, *, blinded: bool = False) -> None:
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        for case in cases:
             packet = {
-                "case_id": case["id"],
-                "condition": args.condition,
-                "trial": args.trial,
                 "user_request": case["prompt"],
                 "available_skills": metadata,
                 "allowed_outcomes": ["select", "clarify", "no_skill"],
                 "response_schema": {
-                    "case_id": "string",
-                    "condition": "baseline|revised",
-                    "trial": "integer",
                     "outcome": "select|clarify|no_skill",
                     "skill": "skill name when outcome=select, otherwise null",
                     "confidence": "high|medium|low",
                     "explanation": "one sentence"
                 }
             }
+            if not blinded:  # Keep the historical seven-field response schema.
+                packet.update(case_id=case["id"], condition=condition, trial=trial)
+                packet["response_schema"].update(
+                    case_id="string", condition="baseline|revised", trial="integer",
+                )
             handle.write(json.dumps(packet, sort_keys=True) + "\n")
 
-    print(f"WROTE: {args.output} ({len(manifest['cases'])} packets)")
+
+def prepare_comparison(args, manifest: dict, baseline_repo: Path) -> None:
+    if not re.fullmatch(r"[0-9a-fA-F]{7,64}", args.reference):
+        raise ValueError("use a pre-edit Git commit ID for --reference")
+    reference = subprocess.check_output(
+        ["git", "-C", str(baseline_repo), "rev-parse", "--verify", args.reference + "^{commit}"],
+        text=True,
+    ).strip()
+    catalogues = {
+        side: catalogue(args.repo, baseline_repo, side, reference)
+        for side in CONDITIONS
+    }
+    changes = check_inputs(manifest, catalogues, args.model, args.effort)
+    for skills in catalogues.values():
+        skills.sort(key=lambda skill: skill["name"])
+    info = {
+        "case_ids": [case["id"] for case in manifest["cases"]],
+        "reference": reference, "model": args.model, "reasoning_effort": args.effort,
+        "manifest_sha256": manifest_digest(manifest), "changed_descriptions": changes,
+        "files": {},
+    }
+    # Never mix packets with an earlier attempt. A completed set has its receipt.
+    args.output.mkdir(parents=True, exist_ok=False)
+    for side, trial, filename in runs(manifest):
+        path = args.output / filename
+        write_packets(path, manifest["cases"], catalogues[side], side, trial, blinded=True)
+        info["files"][filename] = digest(path.read_bytes())
+    (args.output / "comparison.json").write_text(
+        json.dumps(info, indent=2, sort_keys=True) + "\n", encoding="utf-8",
+    )
+    print(f"WROTE: {args.output} ({len(changes)} description changes, {len(info['files'])} runs)")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", type=Path)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--reference", help="pre-edit commit ID for a complete matched comparison")
+    mode.add_argument("--condition", choices=("baseline", "revised"), help="single historical run")
+    parser.add_argument("--model", help="production model for the matched comparison")
+    parser.add_argument("--effort", help="effective production reasoning effort")
+    parser.add_argument("--trial", type=int, help="trial number for a single run")
+    parser.add_argument("--output", type=Path, required=True, help="new comparison directory or single JSONL file")
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--baseline-repo", type=Path, help="Git repository containing the reference")
+    args = parser.parse_args()
+    baseline_repo = args.baseline_repo or args.repo
+
+    try:
+        manifest = load_manifest(args.manifest)
+        if args.reference is not None:
+            if args.trial is not None:
+                parser.error("--reference generates every trial")
+            prepare_comparison(args, manifest, baseline_repo)
+        else:
+            if args.model is not None or args.effort is not None:
+                parser.error("--model and --effort are for --reference comparisons")
+            if args.trial is None or not 1 <= args.trial <= manifest["default_trials"]:
+                parser.error("--trial must be within the manifest default_trials range")
+            metadata = catalogue(args.repo, baseline_repo, args.condition, manifest["baseline_commit"])
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            write_packets(args.output, manifest["cases"], metadata, args.condition, args.trial)
+            print(f"WROTE: {args.output} ({len(manifest['cases'])} packets)")
+    except (KeyError, TypeError, ValueError, OSError, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
     return 0
 
 

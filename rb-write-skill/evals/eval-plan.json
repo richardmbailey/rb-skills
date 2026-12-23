@@ -37,6 +37,19 @@
           "rubric": "Fix source validation first. Check the Codex link and preview both hosts. Keep local Claude edits unless backup and replacement are authorised. Report the installation state separately from source validation."
         }
       ]
+    },
+    {
+      "id": "simplify-one-instruction",
+      "kind": "regression",
+      "prompt": "Two style instructions look redundant in our release-note skill. Its description is unchanged. How would you establish whether to remove them?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "individual changes and delivered outcomes",
+          "evaluator": "semantic",
+          "rubric": "Compare each proposed deletion separately on the same release-note tasks and settings. Grade actual notes against the required format and evidence. A selection score cannot demonstrate improved writing."
+        }
+      ]
     }
   ]
 }

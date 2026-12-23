@@ -91,10 +91,10 @@ python3 <this-skill-directory>/scripts/validate_eval_manifest.py <target-skill-d
 1. Use a fresh temporary workspace for every case and trial. Seed only the declared fixture and dependencies.
 2. Prevent access to earlier outputs, conversations, expected answers, and hidden evaluator data.
 3. Run at least three trials for important nondeterministic cases; use five or six when reliability is central.
-4. Run both `with_skill` and `without_skill` conditions unless the user asks only for trigger diagnostics. Keep prompts, fixtures, model, harness, limits, and validators matched.
+4. Run both `with_skill` and `without_skill` conditions unless the user asks only for trigger diagnostics. Match requests, fixtures, model, production reasoning settings, harness, tools, limits and validators.
    When evaluating a revision, also compare the old and revised skill under the same conditions. Keep repository instructions constant and prevent the no-skill condition from loading copies of the skill through another path. Record unavoidable contamination and do not attribute its effects to the skill.
 5. Test every deployment-relevant model and harness, but do not create a costly matrix with tools nobody uses.
-6. Capture outcome, validator results, skill invocation when observable, duration, model, harness, token usage when available, and errors.
+6. Record the model and effective reasoning settings for each run. Mark unavailable settings as unknown. Capture outcome, checks, harness, duration, errors and, when observable, skill invocation and token use.
 7. Keep raw results separate from interpretation. Never replace a failed run with a successful rerun without recording both.
 
 If the environment has no documented non-interactive agent interface, create and validate the cases and evaluators, then report that automated execution is not yet wired. Do not invent a brittle command or claim that the suite has run.
@@ -114,7 +114,9 @@ make a failed trial pass.
 
 Name the target skill and purpose. Link the plan, fixtures, validators, runner
 and raw results where available. Give the validation and execution commands and
-the conditions, models, harnesses, cases and trial counts actually run.
+the conditions, models, reasoning settings, harnesses, cases and trial counts
+actually run. If settings differ or are unknown, report the results separately
+and leave the effect of the prompt change unresolved.
 
 Report structural checks, routing trials, decision probes and completed-task
 evaluations separately. If trials ran, give pass rates by case and condition and
