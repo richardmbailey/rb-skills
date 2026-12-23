@@ -21,8 +21,10 @@ python3 "$dir/build_trial_packets.py" "$dir/eval-plan.json" \
 
 Use a new output directory for each comparison. For a separate candidate copy
 pass `--repo PATH` and `--baseline-repo GIT_CHECKOUT`. Both sides use active
-top-level `rb-*/SKILL.md` files. One expanded manifest supplies all prompts and
-trial numbers to both conditions. The command lists
+top-level `rb-*/SKILL.md` files. Matched comparisons require Ruby and use the
+[metadata validator's YAML reader](skill_frontmatter.rb). Only parsed names
+and descriptions enter the catalogue. One expanded manifest supplies all
+prompts and trial numbers to both conditions. The command lists
 duplicate IDs or skill names, added or removed skills and unavailable expected
 choices before writing any packets. A successful run records the resolved
 commit, changed descriptions, settings and input digests in `comparison.json`.

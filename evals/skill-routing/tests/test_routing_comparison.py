@@ -198,6 +198,41 @@ class RoutingComparisonTests(unittest.TestCase):
         self.assertEqual(scores["revised"]["failed"], 0)
         self.assertEqual(len(summary["failures"]), 1)
 
+    def test_matching_yaml_text_ignores_quote_style_and_comments(self):
+        self.skill("rb-check", "'Edit the author''s prose.'")
+        self.skill("rb-notes", '"Keep #42."')
+        self.git("add", "rb-check", "rb-notes")
+        self.git("-c", "user.name=Example", "-c", "user.email=example@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "-qm", "quote styles")
+        self.ref = self.git("rev-parse", "HEAD")
+        self.skill("rb-check", "Edit the author's prose. # Private grading hint")
+        self.skill("rb-notes", '"Keep \\u002342."')
+        self.prepare()
+        info = json.loads((self.bundle / "comparison.json").read_text())
+        self.assertEqual(info["changed_descriptions"], [])
+        for path in self.bundle.glob("*.jsonl"):
+            packet = json.loads(path.read_text())
+            self.assertEqual(packet["available_skills"], [
+                {"name": "rb-check", "description": "Edit the author's prose."},
+                {"name": "rb-notes", "description": "Keep #42."},
+            ])
+
+    def test_matched_mode_rejects_bad_yaml_and_non_text_descriptions(self):
+        values = ("true", "[secret]", "{bad", "*missing", "!ruby/object:Example {}")
+        for index, raw in enumerate(values):
+            with self.subTest(raw=raw):
+                self.bundle = self.root / f"invalid-{index}"
+                self.skill("rb-check", raw)
+                error = self.prepare(expect=2)
+                self.assertIn("rb-check/SKILL.md", error)
+                self.assertFalse(self.bundle.exists())
+
+    def test_matched_mode_reads_folded_description_without_the_body(self):
+        self.skill("rb-check", ">-\n  Check the\n  request.")
+        self.prepare()
+        packet = json.loads((self.bundle / "revised-trial-1.jsonl").read_text())
+        self.assertEqual(packet["available_skills"][0]["description"], "Check the request.")
+
     def test_matched_catalogues_ignore_unrelated_top_level_skills(self):
         self.skill("example", "A fixture outside the active RB pack.")
         self.git("add", "example")

@@ -15,12 +15,7 @@ from routing_manifest import load_manifest
 
 
 def extract_description(text: str, source: str) -> tuple[str, str]:
-    """Read the strict one-line YAML subset used by skill frontmatter.
-
-    Skill files in this repository keep ``name`` and ``description`` as
-    top-level, one-line scalars. Rejecting anything else is safer here than
-    pretending to implement the full YAML grammar without a YAML dependency.
-    """
+    """Preserve historical single-run packets with the original scalar reader."""
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         raise ValueError(f"missing frontmatter in {source}")
@@ -104,15 +99,26 @@ def discover_skill_paths(
 def catalogue(
     repo: Path, baseline_repo: Path, condition: str, reference: str, *, matched: bool = False
 ) -> list[dict]:
-    metadata = []
-    for relative in discover_skill_paths(repo, baseline_repo, condition, reference):
-        # Keep the historical working-tree selection unchanged.
-        if matched and not relative.parts[0].startswith("rb-"):
-            continue
-        text = read_at_condition(repo, baseline_repo, relative, condition, reference)
-        name, description = extract_description(text, relative.as_posix())
-        metadata.append({"name": name, "description": description})
+    paths = discover_skill_paths(repo, baseline_repo, condition, reference)
+    sources = {
+        path.as_posix(): read_at_condition(repo, baseline_repo, path, condition, reference)
+        for path in paths
+        if not matched or path.parts[0].startswith("rb-")
+    }
+    if matched:
+        result = subprocess.run(
+            ["ruby", str(Path(__file__).with_name("skill_frontmatter.rb"))],
+            input=json.dumps(sources), capture_output=True, text=True, encoding="utf-8",
+            timeout=30,
+        )
+        if result.returncode:
+            raise ValueError(f"{condition}: {result.stderr.strip()}")
+        return json.loads(result.stdout)
 
+    metadata = []
+    for source, text in sources.items():
+        name, description = extract_description(text, source)
+        metadata.append({"name": name, "description": description})
     return metadata
 
 
@@ -201,7 +207,7 @@ def main() -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             write_packets(args.output, manifest["cases"], metadata, args.condition, args.trial)
             print(f"WROTE: {args.output} ({len(manifest['cases'])} packets)")
-    except (KeyError, TypeError, ValueError, OSError, subprocess.CalledProcessError) as exc:
+    except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
     return 0
 

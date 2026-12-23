@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require "yaml"
+require_relative "skill_frontmatter"
 
 repo = File.expand_path(ARGV[0] || File.join(__dir__, "..", ".."))
 errors = []
@@ -10,21 +10,10 @@ word_counts = {}
 Dir.glob(File.join(repo, "rb-*", "SKILL.md")).sort.each do |skill_file|
   skill_dir = File.basename(File.dirname(skill_file))
   text = File.read(skill_file, encoding: "UTF-8")
-  match = text.match(/\A---\s*\n(.*?)\n---\s*\n/m)
-  unless match
-    errors << "#{skill_file}: missing or malformed YAML frontmatter"
-    next
-  end
-
   begin
-    metadata = YAML.safe_load(match[1], permitted_classes: [], aliases: false)
-  rescue Psych::SyntaxError => e
-    errors << "#{skill_file}: invalid YAML: #{e.message.lines.first.strip}"
-    next
-  end
-
-  unless metadata.is_a?(Hash)
-    errors << "#{skill_file}: frontmatter must be a mapping"
+    metadata = SkillFrontmatter.read(text)
+  rescue ArgumentError => e
+    errors << "#{skill_file}: #{e.message}"
     next
   end
 
