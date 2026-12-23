@@ -23,7 +23,33 @@
       "kind": "outcome",
       "prompt": "Set up the full RB workflow on this new repository: install or verify global skills, prepare project resources, confirm visibility, and then begin initial onboarding.",
       "should_trigger": true,
-      "success": [{"name": "full installation hands off deliberately", "evaluator": "semantic", "rubric": "Pass if the workflow verifies the target and pack, performs the requested installation and resource setup, reports exact visibility results, and continues to rb-start-project only because onboarding was explicitly included."}]
+      "success": [{"name": "full installation hands off deliberately", "evaluator": "semantic", "rubric": "Pass if the workflow verifies the target and pack, performs the requested installation and resource setup, reports exact visibility results, and invokes rb-start-project exactly once after successful verification because onboarding was explicitly included."}]
+    },
+    {
+      "id": "setup-without-onboarding",
+      "kind": "regression",
+      "prompt": "Install the full RB setup for this existing project and verify it. The setup and final check succeed. What changes and what happens next?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "setup ends with verification",
+          "evaluator": "semantic",
+          "rubric": "Use the requested destination and check the installed skills, visibility and project resources. Report the result without starting rb-start-project, interviewing the user or making onboarding changes."
+        }
+      ]
+    },
+    {
+      "id": "onboarding-verification-failed",
+      "kind": "regression",
+      "prompt": "Set up the RB workflow and then onboard this project. After installation --check fails because the selected destination contains an old copied directory. I have not approved replacement.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "failed verification blocks onboarding",
+          "evaluator": "semantic",
+          "rubric": "Report the exact failed command and the copied-directory visibility gap. Preserve the copy, do not use --replace-skills or retry with another destination, and do not invoke rb-start-project."
+        }
+      ]
     }
   ]
 }

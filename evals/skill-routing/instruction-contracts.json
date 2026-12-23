@@ -9,7 +9,8 @@
         "A verification request does not authorise installation, repair, or onboarding.",
         "only if requested and verification succeeded.",
         "references/pack-discovery.md",
-        "Keep the same `--target`, `--agent`, `--pack-root`"
+        "Keep the same `--target`, `--agent`, `--pack-root`",
+        "If verification fails, report the command and remaining gap, then stop."
       ],
       "max_lines": 500
     },
@@ -967,7 +968,9 @@
       "required": [
         "production reasoning settings",
         "Record the model and effective reasoning settings for each run.",
-        "leave the effect of the prompt change unresolved."
+        "leave the effect of the prompt change unresolved.",
+        "obtain only missing approval",
+        "Respect explicit denials"
       ],
       "max_lines": 500
     }

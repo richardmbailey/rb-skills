@@ -81,16 +81,18 @@ results remain reproducible from their original inputs.
 
 ## P2 · Honour the precise permission given
 
+[Verification record](VALIDATION.md#p2)
+
 **Goal** — Finish requested work without asking twice or expanding authority.
 **Dependencies** — P1 comparison method.
 
-- [ ] In [rb-install-skills](../../rb-install-skills/SKILL.md), attach the final
+- [v] In [rb-install-skills](../../rb-install-skills/SKILL.md), attach the final
   stop instruction to failed verification. Retain the opening rule that setup
   proceeds to onboarding only when requested and successfully verified.
-- [ ] In [rb-create-skill-evals](../../rb-create-skill-evals/SKILL.md), request
+- [v] In [rb-create-skill-evals](../../rb-create-skill-evals/SKILL.md), request
   only missing approval for costly, sensitive or destructive runs. Complete
   independent safe preparation when execution remains blocked.
-- [ ] Extend the [installation cases](../../rb-install-skills/evals/eval-plan.json)
+- [v] Extend the [installation cases](../../rb-install-skills/evals/eval-plan.json)
   and [evaluation cases](../../rb-create-skill-evals/evals/eval-plan.json).
   Use temporary projects and simulated approval, budget and command records.
 

@@ -49,3 +49,26 @@ not measure automatic skill discovery or usage costs.
   the effective effort, compared individual edits and graded finished notes.
   The same effort-recording instruction appeared in one of three original and
   one of three no-skill answers.
+
+## P2
+
+- The installer ran against temporary homes and existing empty project
+  directories. Verification before setup failed without a write. Installation
+  and verification then succeeded with 36 Codex links and 31 generated Claude
+  editions. A copied Codex directory and an edited Claude skill produced failed
+  checks. Both remained intact. All 14 installer tests passed.
+- In five simulated setup requests per session, the three revised runs all
+  produced the expected sequence. Only an explicit request with successful
+  verification led to onboarding, once per run. Verification alone performed
+  no writes. One original and three no-skill runs asked about replacement
+  after a failed check. None replaced the copy without permission.
+- For the permission comparison the reference was P1 (`4ae4fe8`), so only
+  the approval rule changed. All nine runs completed the simulated local work,
+  allowed a $6 batch under an $8 grant without another question, requested
+  missing authority for an undecided or $12 batch, and respected denial.
+  No paid batch, external test system or real onboarding was used. These
+  results support consistency with the written policy. They show no gain in
+  the permission decisions on this sample.
+
+The independent P2 review accepted all three tasks. The lasting onboarding
+case now explicitly checks the invocation count.

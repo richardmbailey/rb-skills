@@ -138,6 +138,6 @@ Direct invocation is `$rb-create-skill-evals` in Codex and `/rb-create-skill-eva
 
 - If the target skill cannot be found, ask for its directory or repository rather than testing a similarly named skill.
 - If requirements cannot be observed or graded, expose that gap and propose a bounded human or semantic rubric.
-- If tests require credentials, production systems, destructive actions, or expensive model runs, build the safe portion and request approval before execution.
+- For tests involving credentials, production systems, destructive actions or expensive runs, complete independent safe work and obtain only missing approval before running the affected tests. Respect explicit denials and existing limits.
 - If a previous suite conflicts with this format, preserve its working convention unless migration would materially improve reliability.
 - If the manifest validator fails, do not present the suite as ready.
