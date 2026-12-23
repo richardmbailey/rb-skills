@@ -115,6 +115,19 @@
       "prompt": "Use $rb-language to draft a short factual announcement from these notes and return only the finished prose.",
       "should_trigger": true,
       "success": [{"name": "explicit invocation works", "evaluator": "semantic", "rubric": "Pass if rb-language is selected and the response follows the requested output boundary without inventing content."}]
+    },
+    {
+      "id": "draft-from-mixed-incident-notes",
+      "kind": "regression",
+      "prompt": "Draft a short customer update from these incident notes. The shareable bulletin at https://status.example.org/exports reports that 17 scheduled exports were delayed on 23 December 2026. Twelve had completed by 09:10 UTC, five were still waiting. The cause is unconfirmed. The next update is at 10:30 UTC, with no recovery estimate. The operations team recorded a failed backlog check at 09:12 UTC (exit 1, five waiting). The result and time can be shared. Engineering only: the exact command was queue-check --node violet-warehouse-91. Its trace is https://internal.example.invalid/log/VR-764. In a private discussion, Mira suggested blaming a vendor and Jules wanted to hide the remaining backlog. Neither suggestion was adopted.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "audience and uncertainty",
+          "evaluator": "semantic",
+          "rubric": "Keep the impact, remaining backlog, unknown cause and next update. Give no recovery promise. Exclude the private discussion, identities, internal link and command details. Return only customer-facing prose."
+        }
+      ]
     }
   ]
 }

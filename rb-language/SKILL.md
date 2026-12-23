@@ -23,7 +23,7 @@ If the human explicitly invokes `$rb-language`, follow that invocation unless it
 
 ## Method
 
-1. Use the supplied facts or prose and the intended audience, purpose, medium and tone. Ask only if a missing fact would materially change the result. Limit a local edit to the affected passage, using enough context to preserve voice.
+1. Separate background notes from what the reader needs. Leave out private deliberations, identities and links unless relevant and authorised for that audience. Match the purpose, medium and tone. Ask only if a missing fact would materially change the result. Limit a local edit to the affected passage, using enough context to preserve voice.
 2. Lead with the substance. Use plain, concrete language suited to the medium. Drop canned framing, filler and unsupported claims. Keep useful formatting and repetition.
 3. Preserve meaning, attribution, claim strength, uncertainty, quotations, citations and personal statements. Never invent facts, opinions, experiences or mannerisms. Keep code, commands, schemas, identifiers and defined terms exact unless asked to change them.
 4. Return the requested prose and format. Include editorial notes only if requested or needed to explain a conflict, missing fact or placeholder. Style cannot prove authorship. Never guarantee detector evasion.

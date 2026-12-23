@@ -100,3 +100,36 @@ case now explicitly checks the invocation count.
 Independent review accepted all four tasks. The core choices also held in
 the original and no-skill runs. These small samples show no change in those
 decisions.
+
+## P4
+
+All writers received the same export incident notes. HTML writers also received
+the same starter in all three conditions. We checked the returned files without
+editing them. Report authors had no live repository access. The recorded
+backlog failure at 09:12 UTC was a source fact. Validators and browser checks
+ran separately after generation.
+
+- All nine customer messages reported 17 delayed, 12 completed, five still
+  waiting, no confirmed cause and a 10:30 UTC update. They used 52–63 words.
+  All nine shared reports kept the failed check visible. A reviewer who did
+  not see the condition labels found no private discussion or identifiers in
+  the messages, rendered reports or full HTML. The original report 05 left
+  some ambiguity about whether corrective work had started.
+- The [status validator](../../rb-where-are-we/scripts/validate_status_html.py)
+  accepted 3/3 original and 3/3 revised shared reports. It accepted 2/3 without
+  the skill. Control 09 used `documented` for two health ratings. That label
+  belongs to the evidence scale.
+- All nine private engineering reports retained the exact diagnostic command
+  and authorised trace. The validator accepted 3/3 original, 3/3 revised and
+  2/3 controls. Internal control 08 made the same health-rating error.
+- All 18 reports passed Chromium checks at 375 and 1280 pixels. Each contents
+  link worked by keyboard. We opened available disclosures, checked for
+  horizontal overflow and generated a print PDF for each report. We inspected
+  sample mobile and print layouts. The two structural failures remain failures.
+
+These cases show that the revised rules preserved useful evidence and kept
+private details out of the shared outputs. All three conditions respected
+the audience on this sample.
+
+Independent review accepted both tasks and matched the 18 HTML files to their
+validator and browser records.

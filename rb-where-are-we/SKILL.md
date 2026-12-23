@@ -52,9 +52,11 @@ Do not present old test or benchmark results as current. Give the result, source
 2. Run safe, already-configured, reasonably quick checks when they materially improve the report's freshness. Reuse current results for the same code and environment; do not repeat checks merely to populate every health category.
 3. Do not install dependencies, start services, alter data, run migrations, access production, or launch expensive or long-running suites and benchmarks without approval.
 4. If a useful check is unavailable or disproportionate, report the limitation rather than substituting an improvised result.
-5. Record every command run, its outcome, and when it ran in the evidence appendix.
+5. Record every command run in the evidence appendix. Keep each check’s purpose, time, outcome and limitations. Give exact commands when authorised for the audience. Otherwise describe the check without private arguments or paths.
 
 ## Build the report
+
+Cite only sources the audience may see. Where a source is private, use a shareable reference or state the limitation. Omit internal debate and unauthorised names and links. Preserve material risks and uncertainty.
 
 Follow the starter's nine top-level sections in order. Choose evidence that explains the current position. Keep sections short when evidence is sparse.
 
@@ -94,7 +96,7 @@ Fix every validation error. Use `--allow-historical-date` only when rechecking a
 
 When browser control is available, inspect desktop and phone widths, follow the table-of-contents links, open details elements, confirm diagrams remain legible, and check print preview when practical. If browser inspection is unavailable, report that limitation.
 
-Before handoff, recheck representative status claims against their sources and ensure failed, missing, and stale evidence is visible rather than softened.
+Check the rendered report and full HTML source, including attributes, comments and collapsed details, for private material. Recheck representative claims against their sources and keep failed, missing and stale evidence visible.
 
 ## Report the result
 

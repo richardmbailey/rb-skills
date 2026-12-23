@@ -793,7 +793,7 @@
     {
       "path": "rb-language/evals/eval-plan.json",
       "skill": "rb-language",
-      "minimum_cases": 16
+      "minimum_cases": 17
     },
     {
       "path": "rb-revise-ai-draft/evals/eval-plan.json",
@@ -883,7 +883,7 @@
     {
       "path": "rb-where-are-we/evals/eval-plan.json",
       "skill": "rb-where-are-we",
-      "minimum_cases": 10
+      "minimum_cases": 12
     }
   ],
   "directory_mirror_contracts": [

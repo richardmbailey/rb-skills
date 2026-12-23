@@ -139,15 +139,17 @@ a task-level blocker from a sprint-wide stop.
 
 ## P4 · Keep private background out of shared writing
 
+[Verification record](VALIDATION.md#p4)
+
 **Goal** — Give recipients the information they need while preserving material
 uncertainty. **Dependencies** — P1.
 
-- [ ] In [rb-language](../../rb-language/SKILL.md), distinguish drafting context
+- [v] In [rb-language](../../rb-language/SKILL.md), distinguish drafting context
   from content intended for the reader. In
   [rb-where-are-we](../../rb-where-are-we/SKILL.md), apply that distinction to
   reports intended for sharing. Retain evidence labels, limitations and report
   structure. Use shareable references and sanitised command details.
-- [ ] Use the same synthetic incident notes for a customer update, a shared HTML
+- [v] Use the same synthetic incident notes for a customer update, a shared HTML
   report and a private engineering report. Include confirmed impact, next-update
   time, uncertain cause, internal debate and a distinctive private link.
 

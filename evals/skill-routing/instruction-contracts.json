@@ -712,7 +712,8 @@
         "the human supplies AI-generated, formulaic, or generic prose for substantive revision. Use `$rb-revise-ai-draft`",
         "the task creates or updates project vocabulary or `CONTEXT.md`. Use `$rb-project-language`",
         "A request to edit one sentence stays local even if it is labelled AI-generated.",
-        "explicitly invokes `$rb-simplify-language` for any supplied text"
+        "explicitly invokes `$rb-simplify-language` for any supplied text",
+        "Separate background notes from what the reader needs."
       ],
       "forbidden": [
         "Apply automatically as a style layer",
@@ -973,6 +974,15 @@
         "leave the effect of the prompt change unresolved.",
         "obtain only missing approval",
         "Respect explicit denials"
+      ],
+      "max_lines": 500
+    },
+    {
+      "path": "rb-where-are-we/SKILL.md",
+      "required": [
+        "Cite only sources the audience may see.",
+        "Check the rendered report and full HTML source",
+        "Keep each check’s purpose, time, outcome and limitations"
       ],
       "max_lines": 500
     }
