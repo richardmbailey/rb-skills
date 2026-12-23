@@ -93,6 +93,8 @@ def is_flat_skills_repo(path: Path) -> bool:
 
 
 def detect_pack_root(path: Path) -> PackRoot | None:
+    if path.name == "lean" and path.parent.name == "profiles" and is_flat_skills_repo(path.parents[1]):
+        path = path.parents[1]
     if is_legacy_pack_root(path):
         return PackRoot(path=path, layout="legacy")
     if is_flat_skills_repo(path):
@@ -283,10 +285,12 @@ def established_codex_directory(pack_root: Path, default: Path) -> Path:
             occupied.append(directory)
         for entry in entries:
             try:
-                if entry.is_symlink() and entry.samefile(pack_root / entry.name):
+                if entry.is_symlink() and entry.resolve(strict=True) in {
+                    pack_root / entry.name, pack_root / "profiles/lean" / entry.name
+                }:
                     linked.append(directory)
                     break
-            except OSError:
+            except (OSError, RuntimeError):
                 continue  # Broken links still count as occupied entries.
 
     candidates = linked or occupied
@@ -322,10 +326,16 @@ def readable_file_gap(path: Path) -> str | None:
     return f"Missing or invalid file: {path}"
 
 
-def audit_flat_visibility(pack_root: Path, destination: SkillsDestination) -> None:
+def audit_flat_visibility(pack_root: Path, destination: SkillsDestination, profile: str | None = None) -> None:
+    selected = ["--profile", profile] if profile else []
     if destination.agent == "claude":
         run([sys.executable, "-B", str(pack_root / "platforms/claude/install.py"),
-             str(pack_root), "--dest", str(destination.path), "--check"], pack_root)
+             str(pack_root), "--dest", str(destination.path), "--check", *selected], pack_root)
+        return
+    if (pack_root / "profiles/lean").is_dir() or profile == "lean":
+        run([sys.executable, "-B", str(pack_root / "rb-sync-skills-repo/scripts/sync_skills_repo.py"),
+             str(pack_root), "--agent", "codex", "--mode", "symlink",
+             "--dest", str(destination.path), "--check", *selected], pack_root)
         return
     skills = discover_flat_skills(pack_root)
     gaps = []
@@ -358,11 +368,11 @@ def check_flat_setup(pack_root: Path, target: Path, args: argparse.Namespace) ->
     destination = flat_destination(pack_root, args.agent, args.dest)
     gaps = []
     try:
-        audit_flat_visibility(pack_root, destination)
+        audit_flat_visibility(pack_root, destination, args.profile)
     except SystemExit as error:
         gaps.append(str(error))
     except subprocess.CalledProcessError:
-        gaps.append(f"Claude visibility check failed under {destination.path}. Review the finding above.")
+        gaps.append(f"{destination.agent} visibility check failed under {destination.path}. Review the finding above.")
     resources = [target / "AGENTS.md", target / "CONTEXT.md"]
     if args.claude or destination.agent == "claude":
         resources.append(target / "CLAUDE.md")
@@ -404,11 +414,14 @@ def run_flat_install_skills(pack_root: Path, target: Path, args: argparse.Namesp
     destination = flat_destination(pack_root, args.agent, getattr(args, "dest", None))
     sync_cmd = [sys.executable, str(sync_script), str(pack_root), "--mode", "symlink",
                 "--agent", destination.agent, "--dest", str(destination.path)]
+    profile = getattr(args, "profile", None)
+    if profile:
+        sync_cmd.extend(["--profile", profile])
     if args.replace_skills:
         sync_cmd.append("--replace")
 
     run(sync_cmd, pack_root)
-    audit_flat_visibility(pack_root, destination)
+    audit_flat_visibility(pack_root, destination, profile)
 
     print("Project resources:")
     for result in install_flat_project_resources(
@@ -428,6 +441,7 @@ def main() -> int:
         help="Destination agent for global skill install. Auto tries Codex first, then Claude Code.",
     )
     parser.add_argument("--dest", type=Path, help="Skills directory for flat-pack installation or verification.")
+    parser.add_argument("--profile", choices=("guided", "lean"), help="Instruction profile (default: guided).")
     parser.add_argument("--check", action="store_true", help="Verify the flat-pack setup without writing files.")
     parser.add_argument("--force", action="store_true", help="Replace existing managed project resources without backups.")
     parser.add_argument(
@@ -453,6 +467,8 @@ def main() -> int:
     print(f"Pack layout: {pack_root.layout}", flush=True)
 
     if pack_root.layout == "legacy":
+        if args.profile:
+            raise SystemExit("Legacy packs do not support --profile.")
         if args.check:
             raise SystemExit("Read-only verification is unsupported for legacy packs. Inspect the legacy installation manually.")
         if args.dest is not None:
@@ -464,7 +480,11 @@ def main() -> int:
                 return check_flat_setup(pack_root.path, target, args)
             except (OSError, RuntimeError) as error:
                 raise SystemExit(f"Could not verify setup: {error}") from None
-        run_flat_install_skills(pack_root.path, target, args)
+        try:
+            run_flat_install_skills(pack_root.path, target, args)
+        except subprocess.CalledProcessError as error:
+            raise SystemExit(f"Skill installation or verification failed (exit {error.returncode}). "
+                             "Project resources were not installed.") from None
     else:
         raise AssertionError(f"Unknown pack layout: {pack_root.layout}")
 

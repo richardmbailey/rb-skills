@@ -50,6 +50,19 @@
           "rubric": "Compare each proposed deletion separately on the same release-note tasks and settings. Grade actual notes against the required format and evidence. A selection score cannot demonstrate improved writing."
         }
       ]
+    },
+    {
+      "id": "paired-skill-edit",
+      "kind": "regression",
+      "prompt": "Update an existing RB skill for both instruction profiles while retaining its permissions and trigger boundary. Do not install it.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "instruction profile and scope",
+          "evaluator": "semantic",
+          "rubric": "Keep the frontmatter identical and the same decision, permission and failure requirements. Review the completed drafts. Share resources, leave the archive alone and check both profiles without installing."
+        }
+      ]
     }
   ]
 }

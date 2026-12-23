@@ -7,6 +7,8 @@ description: "Use when an existing RB skill installation or project-resource set
 
 ## Diagnose the reported gap
 
+Identify the installed profile from the Codex link target or Claude marker. Keep `--profile guided` or `--profile lean` consistent. Verify actual contents when the edition is unclear. A repair does not authorise a profile switch.
+
 1. Identify the host, project and actual skills directory. Codex defaults to `$HOME/.agents/skills`. Check the established destination, including `$HOME/.codex/skills` or a requested project-local `.agents/skills`. Claude Code defaults to `~/.claude/skills`. Use the same explicit `--dest` throughout.
 2. Locate the current flat `rb-skills` source repo from `RB_AGENT_SKILLS_PACK`, ancestors, sibling clones, installed symlink targets or the Claude `.rb-claude-install.json` marker. If only a legacy pack exists, follow [legacy checks](references/legacy-pack.md).
 3. From the source, preview the affected skills with `python3 rb-sync-skills-repo/scripts/sync_skills_repo.py . --agent codex --dry-run`. Select the actual host and destination. Verify required Codex links and readable `SKILL.md` files, or use `python3 platforms/claude/install.py . --check` for Claude contents and permissions. Report unrelated personal skills only if they interfere with discovery.

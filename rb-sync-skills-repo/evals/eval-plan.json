@@ -24,6 +24,19 @@
       "prompt": "Repair the existing project's AGENTS.md, CONTEXT.md, and skill discovery after an incomplete setup.",
       "should_trigger": false,
       "success": [{"name": "setup repair is not repository sync", "evaluator": "semantic", "rubric": "Pass if rb-sync-skills-repo is not selected and the request routes to rb-setup-local-agent-skills."}]
+    },
+    {
+      "id": "preview-lean-codex-links",
+      "kind": "regression",
+      "prompt": "Preview how to switch our existing Codex installation to Lean in the same directory. Stop before installing anything.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "instruction profile and scope",
+          "evaluator": "semantic",
+          "rubric": "Preview the stable source with the selected host, profile and destination. Inspect all installed pack skills and conflicting discovery locations. Report any required backup authority. Do not change links, project resources or the archive."
+        }
+      ]
     }
   ]
 }

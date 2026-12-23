@@ -9,7 +9,6 @@ import os
 from pathlib import Path
 import shutil
 import sys
-import tempfile
 import uuid
 
 MARKER = '.rb-claude-install.json'
@@ -76,7 +75,7 @@ def load_profile(source):
     return profile, supported
 
 
-def generated_files(source, profile, name):
+def generated_files(source, profile, name, lean=None):
     base = source / name
     if name in profile['overrides']:
         base = source / 'platforms/claude' / profile['overrides'][name]
@@ -88,6 +87,10 @@ def generated_files(source, profile, name):
             continue
         if path.is_file():
             files[rel.as_posix()] = path.read_bytes()
+    # Take only the instruction body from the validated view. All resources
+    # pass through safe_tree on the original, unlinked source directory.
+    if lean is not None and name not in profile['overrides']:
+        files['SKILL.md'] = (lean / name / 'SKILL.md').read_bytes()
     body = files['SKILL.md'].decode('utf-8')
     lines = body.splitlines(keepends=True)
     if not lines or lines[0].strip() != '---':
@@ -118,6 +121,8 @@ def generated_files(source, profile, name):
         for resource in review.rglob('*'):
             if resource.is_file() and not ignored(resource.relative_to(review)):
                 files['references/claude-language-review/' + resource.relative_to(review).as_posix()] = resource.read_bytes()
+        if lean is not None:
+            files['references/claude-language-review/SKILL.md'] = (lean / review.name / 'SKILL.md').read_bytes()
         body = body.replace(REVIEW_ANCHOR, REVIEW_STEP)
     files['SKILL.md'] = body.encode()
     return files
@@ -160,7 +165,22 @@ def owned_clean(target, source):
         return False
 
 
-def install(source, dest, names=None, dry_run=False, replace=False, check=False):
+def installed_profile(target):
+    marker = target / MARKER
+    if target.is_symlink() or marker.is_symlink() or not marker.is_file():
+        return None
+    try:
+        data = json.loads(marker.read_text())
+    except (OSError, ValueError):
+        return None
+    return data.get('instruction_profile', 'guided') if isinstance(data, dict) else None
+
+
+def install(source, dest, names=None, dry_run=False, replace=False, check=False, instruction_profile=None):
+    if instruction_profile not in (None, 'guided', 'lean'):
+        fail('Unknown instruction profile')
+    if check and (dry_run or replace):
+        fail('--check cannot be combined with --dry-run or --replace')
     if source.is_symlink():
         fail('Source root must not be a symlink')
     source = source.resolve()
@@ -173,30 +193,54 @@ def install(source, dest, names=None, dry_run=False, replace=False, check=False)
     if backup_root.is_symlink() or (backup_root.exists() and not backup_root.is_dir()):
         fail(f'Unsafe backup directory: {backup_root}')
     profile, supported = load_profile(source)
+    selection = instruction_profile or 'guided'
+    lean = None
+    if selection == 'lean':
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'rb-sync-skills-repo/scripts'))
+        try:
+            from skill_profiles import lean_root
+            lean = lean_root(source)
+        finally:
+            sys.path.pop(0)
     selected = sorted(set(names or supported))
     unknown = set(selected) - supported
     if unknown:
         fail(f'Unsupported Claude skills: {", ".join(sorted(unknown))}')
-    for name in profile['excluded_skills']:
-        path = dest / name
-        if path.exists() or path.is_symlink():
-            fail(f'Excluded legacy Claude skill blocks installation: {path}; review and move it manually')
-    outputs = {name: generated_files(source, profile, name) for name in selected}
+    outputs = {name: generated_files(source, profile, name, lean) for name in selected}
     modes = {name: required_modes(source, profile, name, files) for name, files in outputs.items()}
-    changes = []
-    actions = {}
-    for name, files in outputs.items():
-        target = dest / name
-        exists = target.exists() or target.is_symlink()
-        clean = exists and owned_clean(target, source)
-        same = clean and hashes(actual_files(target)) == hashes(files) and actual_modes(target) == modes[name]
-        if check and not same:
-            fail(f'Claude installation drift: {target}')
-        if exists and not clean and not replace:
-            fail(f'Local edits or foreign destination: {target}; use --replace to back up and replace')
-        if not same:
-            changes.append(name)
-            actions[name] = 'create' if not exists else ('refresh' if clean else 'back up and replace')
+
+    def inspect_destination():
+        for name in sorted(supported):
+            target = dest / name
+            existing = installed_profile(target)
+            if name not in selected and os.path.lexists(target):
+                if (existing != selection or not owned_clean(target, source)
+                        or (target / 'SKILL.md').read_bytes() != generated_files(source, profile, name, lean)['SKILL.md']):
+                    fail(f'Conflicting or unverified profile at {target}. Switch all installed RB skills together.')
+            if existing == 'lean' and instruction_profile is None and not check:
+                fail('Lean is installed. Specify --profile lean to refresh or --profile guided to switch.')
+        for name in profile['excluded_skills']:
+            path = dest / name
+            if path.exists() or path.is_symlink():
+                fail(f'Excluded legacy Claude skill blocks installation: {path}; review and move it manually')
+        changes = []
+        actions = {}
+        for name, files in outputs.items():
+            target = dest / name
+            exists = target.exists() or target.is_symlink()
+            clean = exists and owned_clean(target, source)
+            same = (clean and installed_profile(target) == selection
+                    and hashes(actual_files(target)) == hashes(files) and actual_modes(target) == modes[name])
+            if check and not same:
+                fail(f'Claude installation drift: {target}')
+            if exists and not clean and not replace:
+                fail(f'Local edits or foreign destination: {target}; use --replace to back up and replace')
+            if not same:
+                changes.append(name)
+                actions[name] = 'create' if not exists else ('refresh' if clean else 'back up and replace')
+        return changes, actions
+
+    changes, actions = inspect_destination()
     if check:
         print(f'Checked {len(selected)} Claude skills: current')
         return
@@ -208,9 +252,16 @@ def install(source, dest, names=None, dry_run=False, replace=False, check=False)
     if not changes:
         return
     dest.mkdir(parents=True, exist_ok=True)
-    stage = Path(tempfile.mkdtemp(prefix='.rb-claude-stage-', dir=dest))
+    # The staging directory reserves this destination until activation or rollback.
+    stage = dest / '.rb-claude-stage-active'
+    try:
+        stage.mkdir(mode=0o700)
+    except FileExistsError:
+        fail(f'Another installation may be active. Inspect {stage} before retrying.')
     completed = []
     try:
+        if inspect_destination() != (changes, actions):
+            fail('Claude installation changed during preflight. Review the destination and retry.')
         for name in changes:
             staged = stage / name
             staged.mkdir()
@@ -219,7 +270,11 @@ def install(source, dest, names=None, dry_run=False, replace=False, check=False)
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(content)
                 path.chmod(modes[name][relative])
-            (staged / MARKER).write_text(json.dumps({'schema_version': 1, 'source': str(source), 'skill': name, 'hashes': hashes(outputs[name]), 'modes': modes[name]}, indent=2) + '\n')
+            (staged / MARKER).write_text(json.dumps({
+                'schema_version': 1, 'source': str(source), 'skill': name,
+                'instruction_profile': selection,
+                'hashes': hashes(outputs[name]), 'modes': modes[name],
+            }, indent=2) + '\n')
         for name in changes:
             target = dest / name
             backup = None
@@ -248,17 +303,19 @@ def main(argv=None):
     parser.add_argument('source', nargs='?', type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument('--dest', type=Path, default=Path.home() / '.claude/skills')
     parser.add_argument('--skills', nargs='+')
+    parser.add_argument('--profile', choices=('guided', 'lean'), help='Instruction profile (default: guided)')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--replace', action='store_true')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args(argv)
     try:
-        install(args.source.expanduser(), args.dest.expanduser(), args.skills, args.dry_run, args.replace, args.check)
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+        install(args.source.expanduser(), args.dest.expanduser(), args.skills, args.dry_run, args.replace, args.check, args.profile)
+    except (OSError, ValueError, KeyError, TypeError, ImportError, RuntimeError) as exc:
         print(f'Claude install failed: {exc}', file=sys.stderr)
         return 1
     return 0
 
 
 if __name__ == '__main__':
+    sys.dont_write_bytecode = True
     raise SystemExit(main())

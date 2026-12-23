@@ -3,6 +3,8 @@
 The [CI workflow](../.github/workflows/validate-skills.yml) checks the following areas.
 
 - Python compilation and JSON syntax;
+- Guided and Lean coverage, identical trigger metadata, shared resources,
+  unchanged constrained workflow definitions and common instruction contracts;
 - the complete behavioural-eval manifest structure, including cases, evaluator fields, and duplicate IDs;
 - skill metadata, instruction contracts and cross-file consistency;
 - skill/exporter/setup regressions, packaged test-suite reference schemas, and the local test coordinator and numerical audit example;
@@ -26,6 +28,8 @@ python3 evals/skill-routing/validate_instruction_contracts.py \
   evals/skill-routing/instruction-contracts.json
 python3 evals/skill-routing/validate_consistency_contracts.py \
   evals/skill-routing/consistency-contracts.json
+python3 evals/skill-routing/validate_profiles.py
+ruby evals/skill-routing/validate_skill_metadata.rb profiles/lean
 python3 evals/skill-routing/validate_routing_eval.py \
   evals/skill-routing/eval-plan.json
 python3 rb-build-test-suite/scripts/update_catalogue_index.py --check

@@ -9,6 +9,8 @@ Save user-owned global skills in the versioned `rb-skills` repository first. Tre
 
 ## Procedure
 
+In this pack, keep the top-level Guided skill and its shorter `profiles/lean/` counterpart aligned. Preserve identical frontmatter, required behaviour and resource links. Validate both with `python3 evals/skill-routing/validate_profiles.py`. Use the repository root and selected `--profile` for any authorised sync.
+
 1. Locate the repository. Establish the repeated task, target agents, whether invocation is automatic or manual-only, likely neighbouring requests, inputs, outputs, authority and failure behaviour. Ask only about unresolved choices that affect the result.
 2. Create or edit the top-level skill directory. Use the `rb-` prefix for a user-owned workflow or support skill unless the user requests a general skill.
 3. Write `SKILL.md` with only `name` and `description` in YAML frontmatter. Match the directory name exactly and treat `description` as the selection contract.

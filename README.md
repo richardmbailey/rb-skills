@@ -1,6 +1,11 @@
 # RB Agent Skills
 
-Use RB Agent Skills to plan, implement, test and review software and scientific research projects. The **36 Codex skills** are updated for use with **GPT-6.3 Astra** (`gpt-6.3-astra`). The pack also supports **31 skills in Claude Code**.
+Use RB Agent Skills to plan, implement, test and review software and scientific research projects. Choose one instruction profile for the **36 Codex skills** or **31 Claude Code skills**.
+
+- **Guided** is the default. It gives step-by-step procedures and examples for models that benefit from more direction, including local models.
+- **Lean** gives **GPT-6.3 Astra** (`gpt-6.3-astra`) and similarly capable models shorter instructions focused on decisions, deliverables and verification.
+
+Both use the same names, triggers, tools and safety requirements. [Choose or switch profiles](docs/installation.md#choose-an-instruction-profile) at installation time. Changing the model alone leaves the installed profile in place.
 
 ## Example prompts
 
@@ -29,7 +34,7 @@ Both use the [standard route](#execution-and-verification) by default. In Codex,
 
 ## Install
 
-Use Git and Python 3.10 or newer. Clone once into a stable location and run the commands for your chosen host from the repository root. Review each dry run before installing.
+Use Git and Python 3.10 or newer. Clone once into a stable location and run the commands for your host from the repository root. The examples install Guided. For Lean, append `--profile lean` to every preview, install and check command. Review the dry run before installing. To use a specific branch, add `--branch <name>` to the clone command.
 
 ```bash
 git clone https://github.com/richardmbailey/rb-skills.git
@@ -41,9 +46,10 @@ cd rb-skills
 ```bash
 python3 rb-sync-skills-repo/scripts/sync_skills_repo.py . --agent codex --mode symlink --dry-run
 python3 rb-sync-skills-repo/scripts/sync_skills_repo.py . --agent codex --mode symlink
+python3 rb-sync-skills-repo/scripts/sync_skills_repo.py . --agent codex --mode symlink --check
 ```
 
-Codex links the skills into `~/.agents/skills` by default. If you already use another directory, pass the same `--dest` to both commands. [Verify the links](docs/installation.md#verify-the-codex-links) after installation. Inspect any skipped copies or conflicting links before replacing them.
+Codex links the skills into `~/.agents/skills` by default. If you already use another directory, pass the same `--dest` to all three commands. [Verify the links](docs/installation.md#verify-the-codex-links) after installation. Inspect any skipped copies or conflicting links before replacing them.
 
 Keep the clone in place. `git pull --ff-only` updates linked skills directly. Repeat the sync for new skills and inspect removed or renamed links separately. Codex detects skill changes automatically. Restart only if a skill does not appear.
 

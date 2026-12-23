@@ -3,7 +3,7 @@ name: Validate skills
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, updates]
 
 permissions:
   contents: read
@@ -156,6 +156,8 @@ jobs:
           set -o pipefail
           ruby evals/skill-routing/validate_skill_metadata.rb \
             2>&1 | tee validation-output/skill-metadata.txt
+          ruby evals/skill-routing/validate_skill_metadata.rb profiles/lean \
+            2>&1 | tee validation-output/lean-metadata.txt
 
       - name: Validate instruction contracts
         id: instructions
@@ -174,6 +176,8 @@ jobs:
           python evals/skill-routing/validate_consistency_contracts.py \
             evals/skill-routing/consistency-contracts.json \
             2>&1 | tee validation-output/consistency-contracts.txt
+          python evals/skill-routing/validate_profiles.py \
+            2>&1 | tee validation-output/instruction-profiles.txt
 
       - name: Validate publication hygiene
         id: publication

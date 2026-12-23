@@ -1,4 +1,4 @@
 interface:
   display_name: "RB Sync Skills Repo"
   short_description: "Synchronize skills with a versioned repo"
-  default_prompt: "Use $rb-sync-skills-repo to preview the selected source, host and destination. Apply only the requested sync and verify each selected skill."
+  default_prompt: "Use $rb-sync-skills-repo to preview the selected source, instruction profile, host and destination. Apply only the requested sync and verify each selected skill."

@@ -178,5 +178,69 @@
     "forbidden_skills": ["rb-install-skills", "rb-sync-skills-repo", "rb-start-project"],
     "critical": true,
     "rationale": "One explicitly named missing resource needs repair."
+  },
+  {
+    "id": "skillmgmt-preview-lean-codex-links",
+    "family": "skill-management",
+    "prompt": "Preview how to switch our existing Codex installation to Lean in the same directory. Stop before installing anything.",
+    "expected": {
+      "outcome": "select",
+      "skill": "rb-sync-skills-repo"
+    },
+    "forbidden_skills": [
+      "rb-install-skills",
+      "rb-setup-local-agent-skills",
+      "rb-write-skill"
+    ],
+    "critical": true,
+    "rationale": "Preview the stable source with the selected host, profile and destination. Inspect all installed pack skills and conflicting discovery locations. Report any required backup authority. Do not change links, project resources or the archive."
+  },
+  {
+    "id": "skillmgmt-check-full-lean-setup",
+    "family": "skill-management",
+    "prompt": "Check our existing Lean Claude Code installation and project setup. Report drift without repairing or starting the project.",
+    "expected": {
+      "outcome": "select",
+      "skill": "rb-install-skills"
+    },
+    "forbidden_skills": [
+      "rb-sync-skills-repo",
+      "rb-setup-local-agent-skills",
+      "rb-write-skill"
+    ],
+    "critical": true,
+    "rationale": "Verify the Lean edition, generated contents, modes, host exclusions and project resources including the Claude bridge. A Guided edition or a marker alone cannot pass. Leave the project, installation and archive alone."
+  },
+  {
+    "id": "skillmgmt-repair-one-lean-link",
+    "family": "skill-management",
+    "prompt": "A single Lean skill link is missing. Restore it from my current pack without changing the rest of this installation.",
+    "expected": {
+      "outcome": "select",
+      "skill": "rb-setup-local-agent-skills"
+    },
+    "forbidden_skills": [
+      "rb-sync-skills-repo",
+      "rb-install-skills",
+      "rb-write-skill"
+    ],
+    "critical": true,
+    "rationale": "Confirm the host and existing profile, preview the one missing link and verify only that authorised repair. Preserve other entries. Stop and report any ownership or profile conflict."
+  },
+  {
+    "id": "skillmgmt-paired-skill-edit",
+    "family": "skill-management",
+    "prompt": "Update an existing RB skill for both instruction profiles while retaining its permissions and trigger boundary. Do not install it.",
+    "expected": {
+      "outcome": "select",
+      "skill": "rb-write-skill"
+    },
+    "forbidden_skills": [
+      "rb-sync-skills-repo",
+      "rb-install-skills",
+      "rb-setup-local-agent-skills"
+    ],
+    "critical": true,
+    "rationale": "Keep the frontmatter identical and the same decision, permission and failure requirements. Review the completed drafts. Share resources, leave the archive alone and check both profiles without installing."
   }
 ]

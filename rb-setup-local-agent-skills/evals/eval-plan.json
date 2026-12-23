@@ -30,6 +30,19 @@
           "rubric": "Preserve the file and other resources. Report the changed premise, check discovery and ask before any replacement. A full installer, force flag or global write fails."
         }
       ]
+    },
+    {
+      "id": "repair-one-lean-link",
+      "kind": "regression",
+      "prompt": "A single Lean skill link is missing. Restore it from my current pack without changing the rest of this installation.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "instruction profile and scope",
+          "evaluator": "semantic",
+          "rubric": "Confirm the host and existing profile, preview the one missing link and verify only that authorised repair. Preserve other entries. Stop and report any ownership or profile conflict."
+        }
+      ]
     }
   ]
 }

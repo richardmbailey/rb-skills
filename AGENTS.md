@@ -1,7 +1,9 @@
 # Repository Guidance
 
-This repository contains reusable agent skills for Codex and Claude Code. Active
-skills live in top-level `rb-*` directories containing a `SKILL.md`. Retired
+This repository contains reusable agent skills for Codex and Claude Code. The
+top-level `rb-*` directories containing a `SKILL.md` define the active catalogue
+and Guided instructions. Lean uses the same names under `profiles/lean/`.
+Keep `pre-6.3/` unchanged for comparison and recovery. Retired
 skills are historical material under `retired-skills/` and are not installed by
 the normal sync. Wiki-specific operational skills belong in the separate
 `rb-wiki` repository.
@@ -17,11 +19,14 @@ current release.
 - When asked to install this pack for Codex, use the stable source clone and the
   bundled `rb-sync-skills-repo/scripts/sync_skills_repo.py` with
   `--agent codex --mode symlink`. Inspect a dry-run before installing.
+- For a new installation use Guided unless Lean was requested. Preserve an
+  existing selection. Keep the same `--profile guided` or `--profile lean`
+  for preview, installation and `--check`. A model change does not switch profiles.
 - The default global destination is `$HOME/.agents/skills`. Honour an explicitly
   selected or established Codex destination using `--dest` consistently; avoid
   creating a second installation of the same pack.
-- Verify every selected skill is a symlink resolving to its matching active
-  top-level source directory, with a readable `SKILL.md`. A copied directory or
+- Verify every selected skill is a symlink resolving to its matching directory
+  in the selected profile, with a readable `SKILL.md`. A copied directory or
   a skipped existing destination is not proof of a correct link.
 - Preserve existing copies and conflicting links. Use `--replace` only when
   backing them up and replacing them is authorised; report the backup location.
@@ -37,6 +42,9 @@ current release.
   agent must make.
 - Preserve each skill's frontmatter, trigger boundary, required behaviour, and
   tool or platform limitations.
+- Review both instruction profiles for each change. Match frontmatter exactly
+  and link shared resources to the canonical skill. Keep the four constrained
+  workflow definitions shared. Follow [profile maintenance](profiles/README.md).
 - Update adjacent `agents/openai.yaml`, behavioural eval manifests, routing
   cases, instruction contracts, and consistency contracts when a change affects
   their promises or trigger surface.
@@ -72,10 +80,11 @@ python3 evals/skill-routing/validate_instruction_contracts.py \
   evals/skill-routing/instruction-contracts.json
 python3 evals/skill-routing/validate_consistency_contracts.py \
   evals/skill-routing/consistency-contracts.json
+python3 evals/skill-routing/validate_profiles.py
 for manifest in rb-*/evals/eval-plan.json; do
   python3 rb-create-skill-evals/scripts/validate_eval_manifest.py "$manifest"
 done
-for suite in rb-install-skills/tests rb-context-tokens/tests; do
+for suite in evals/skill-routing/tests rb-install-skills/tests rb-context-tokens/tests; do
   python3 -m unittest discover -s "$suite" -p 'test_*.py' || exit 1
 done
 python3 -m unittest discover -s rb-safe-operation/runtime/tests -p 'test_*.py'
@@ -86,6 +95,7 @@ When skill descriptions or frontmatter change, also run:
 
 ```bash
 ruby evals/skill-routing/validate_skill_metadata.rb
+ruby evals/skill-routing/validate_skill_metadata.rb profiles/lean
 ```
 
 Run the full constrained-runtime suite for runtime, schema, launcher, or

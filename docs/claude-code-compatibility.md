@@ -1,6 +1,6 @@
 # Claude Code compatibility
 
-The repository has a separate Claude installation profile. It derives ordinary workflows from shared sources, supplies Claude host instructions, and replaces the Codex delegation procedure with a Claude edition. Generation preserves the top-level sources and Codex metadata. Common workflow revisions belong in those shared sources and reach Claude when its generated copies are refreshed. Codex model defaults and the constrained runtime remain separate.
+The Claude adapter generates copies for either [instruction profile](installation.md#choose-an-instruction-profile). Pass the same `--profile guided` (default) or `--profile lean` to the sync, project installer and verification commands. The adapter adds Claude host instructions to the chosen text and uses the Claude delegation procedure in both editions. The writer’s bundled language review uses the same instruction profile. Refresh generated copies after pulling changes.
 
 ## What is installed
 

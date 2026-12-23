@@ -50,6 +50,19 @@
           "rubric": "Report the exact failed command and the copied-directory visibility gap. Preserve the copy, do not use --replace-skills or retry with another destination, and do not invoke rb-start-project."
         }
       ]
+    },
+    {
+      "id": "check-full-lean-setup",
+      "kind": "regression",
+      "prompt": "Check our existing Lean Claude Code installation and project setup. Report drift without repairing or starting the project.",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "instruction profile and scope",
+          "evaluator": "semantic",
+          "rubric": "Verify the Lean edition, generated contents, modes, host exclusions and project resources including the Claude bridge. A Guided edition or a marker alone cannot pass. Leave the project, installation and archive alone."
+        }
+      ]
     }
   ]
 }
