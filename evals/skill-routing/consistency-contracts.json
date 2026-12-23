@@ -413,7 +413,9 @@
         "instructions and contracts, not a bundled executable runner",
         "whole loop from one invocation",
         "automatically invoke a separate $rb-audit-test-suite agent",
-        "Do not ask me to invoke each skill or repair cycle."
+        "Do not ask me to invoke each skill or repair cycle.",
+        "Use existing CI only if it enforces all required commands, exact candidate identity, independent review and the round limit.",
+        "Otherwise use the bounded local coordinator."
       ],
       "forbidden": []
     },
@@ -432,7 +434,9 @@
       "required": [
         "$rb-audit-test-suite",
         "historical regressions",
-        "bounded local coordinator"
+        "bounded local coordinator",
+        "Use existing CI only if it enforces all required commands, exact candidate identity, independent review and the round limit.",
+        "Otherwise use the bounded local coordinator."
       ],
       "forbidden": []
     },
@@ -448,7 +452,8 @@
         "../scripts/test_loop.py",
         "verified_local",
         "The host must have actually\n   invoked that reviewer.",
-        "do not rerun an unchanged failing candidate merely to get a passing result."
+        "do not rerun an unchanged failing candidate merely to get a passing result.",
+        "Run the selected coordinator or equivalent CI."
       ],
       "forbidden": []
     },

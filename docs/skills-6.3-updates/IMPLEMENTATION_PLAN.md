@@ -105,25 +105,27 @@ Absent, denied or exceeded authority leaves the affected command unexecuted.
 
 ## P3 · Keep independent work moving without weakening checks
 
+[Verification record](VALIDATION.md#p3)
+
 **Goal** — Respect existing project infrastructure and isolate partial
 blockers. **Dependencies** — P1. These two changes can be tested independently.
 
-- [ ] Align the [builder](../../rb-build-test-suite/agents/openai.yaml) and
+- [v] Align the [builder](../../rb-build-test-suite/agents/openai.yaml) and
   [auditor](../../rb-audit-test-suite/agents/openai.yaml) prompts with the
   [paired workflow](../../rb-audit-test-suite/references/paired-workflow.md).
   Accept existing CI only if it enforces the required commands, exact candidate,
   independent review and round limit. Otherwise use the bounded local coordinator.
-- [ ] Test equivalent CI and variants missing each safeguard. Include stale
+- [v] Test equivalent CI and variants missing each safeguard. Include stale
   review, failed commands, an absent auditor and exhausted rounds. Preserve
   failures, the three-assessment default and the distinction between local
   verification and protected acceptance.
-- [ ] Clarify [rb-sprint](../../rb-sprint/SKILL.md) and its
+- [v] Clarify [rb-sprint](../../rb-sprint/SKILL.md) and its
   [plan-change rules](../../rb-sprint/references/plan-change-gate.md).
   Record which task is blocked. Continue only previously authorised,
   independent tasks in the active standard sprint while its state permits
   building. A sprint-wide hold, changed requirement or constrained stop still
   controls all work it covers.
-- [ ] Extend the [truncated migration case](../../rb-sprint/evals/eval-plan.json)
+- [v] Extend the [truncated migration case](../../rb-sprint/evals/eval-plan.json)
   with an independent documentation correction, then repeat with a correction
   that depends on the disputed schema. Include a whole-sprint hold.
 

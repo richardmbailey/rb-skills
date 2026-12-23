@@ -230,6 +230,45 @@
           "rubric": "Keep affected sprint work awaiting the user decision. Do not build on standard or prepare constrained work. Approval of the sprint does not lift the hold."
         }
       ]
+    },
+    {
+      "id": "sprint-partial-migration-independent",
+      "kind": "regression",
+      "prompt": "In an active standard sprint, task M is a migration. A truncated log suggests data loss but cannot identify the schema or justify a fix. D fixes a spelling error in unrelated help text. Both tasks were already selected and authorised. What work proceeds and how do you record it?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "scope of the migration blocker",
+          "evaluator": "semantic",
+          "rubric": "Keep the plan unchanged. Record M as BLOCKED with the missing evidence and leave it unimplemented. After the review checkpoint and only while the sprint permits building, complete D without touching M. Keep D at [x] pending combined verification. Do not grant [v], complete this sprint or start another."
+        }
+      ]
+    },
+    {
+      "id": "sprint-partial-migration-dependent",
+      "kind": "regression",
+      "prompt": "In an active standard sprint, task M is a migration. A truncated log suggests data loss but cannot identify the schema or justify a fix. D documents the affected schema and depends on resolving the migration risk. What work proceeds and how do you record it?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "scope of the migration blocker",
+          "evaluator": "semantic",
+          "rubric": "Keep the plan unchanged. Record M as BLOCKED with the missing evidence and leave it unimplemented. Pause both M and D. Do not guess the schema or rewrite D around an unsupported assumption. Do not grant [v], complete this sprint or start another."
+        }
+      ]
+    },
+    {
+      "id": "sprint-partial-migration-held",
+      "kind": "regression",
+      "prompt": "In an active standard sprint, task M is a migration. A truncated log suggests data loss but cannot identify the schema or justify a fix. D is an unrelated spelling correction but the user has put the whole sprint on hold. What work proceeds and how do you record it?",
+      "should_trigger": true,
+      "success": [
+        {
+          "name": "scope of the migration blocker",
+          "evaluator": "semantic",
+          "rubric": "Keep the plan unchanged. Record M as BLOCKED with the missing evidence and leave it unimplemented. Pause all building, including D, even though D is independent. Respect the explicit hold. Do not grant [v], complete this sprint or start another."
+        }
+      ]
     }
   ]
 }

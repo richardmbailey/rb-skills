@@ -149,7 +149,9 @@
         "One independent review may cover the coherent increment",
         "If evidence supports the current plan, record only `NO_CHANGE`",
         "Reuse current evidence when the relevant code and execution conditions match.",
-        "If repeated preparation or review delivers no accepted outcome and resolves no blocker, record the missing outcome, evidence gained and smallest advancing action in the existing sprint record."
+        "If repeated preparation or review delivers no accepted outcome and resolves no blocker, record the missing outcome, evidence gained and smallest advancing action in the existing sprint record.",
+        "continue only independent, already authorised tasks in this sprint",
+        "A sprint-wide hold stops all building."
       ],
       "forbidden": [
         "PydanticAI",

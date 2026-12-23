@@ -72,3 +72,31 @@ not measure automatic skill discovery or usage costs.
 
 The independent P2 review accepted all three tasks. The lasting onboarding
 case now explicitly checks the invocation count.
+
+## P3
+
+- In eight CI scenarios all nine answers chose equivalent CI without repeating
+  work. They chose a bounded local assessment when any of the four safeguards
+  was missing. They withheld acceptance for absent review, exhausted attempts
+  and unavailable protected checks. These are decisions on supplied facts.
+- All nine sprint answers held the migration and allowed only the independent
+  correction. They stopped for a dependent edit, a sprint-wide hold and a
+  proposed change to a constrained bundle. All three revised answers recorded
+  a separate `NO_CHANGE` for the unaffected task. No answer advanced the sprint.
+- All 15 specification tests, 23 coordinator tests and 24 numerical audit checks
+  passed. In a separate real round on the numerical example, the eight project
+  and 24 audit tests passed. The coordinator still rejected verification until
+  the independently dispatched auditor approved the exact candidate
+  `4b5fd3c4889063b0c507c210dedd2bd3f6300c24d6ca566e33c4d066fef87db4`.
+  The auditor checked the logs and inputs. All ten healthy runs passed, each
+  seeded fault failed its intended assertion and weak tests missed both
+  historical defects. The result was `verified_local` on round one. No protected
+  CI acceptance was tested.
+- The first project run produced 4,856 pytest cleanup warnings about a shared
+  temporary directory. The [example command](../../rb-audit-test-suite/examples/numerical/README.md#run-it)
+  now gives each run its own temporary directory. All eight tests passed
+  without warnings with that change on Python 3.12.10 and pytest 9.2.0.
+
+Independent review accepted all four tasks. The core choices also held in
+the original and no-skill runs. These small samples show no change in those
+decisions.

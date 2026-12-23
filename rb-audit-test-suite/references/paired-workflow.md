@@ -3,8 +3,8 @@
 Two reasoning roles suffice for this workflow. The host can act as the builder
 and invoke the auditor as a separate agent, or dispatch both roles when it already
 owns a broader task. The host relays evidence and authority; it need not create a
-third reasoning agent to judge agreement. Use existing native test commands and
-the narrow coordinator, not a new scheduler or general testing platform.
+third reasoning agent to judge agreement. Keep the native test commands and
+choose one way to enforce the assessment rules below.
 
 ## Start and preserve authority
 
@@ -54,9 +54,12 @@ coordinator does not reinterpret an arbitrary nonzero exit as a detected defect.
 It also cannot decide whether an oracle is scientifically justified or whether a
 challenge covers a requirement; those are attributed reviewer judgements.
 
-Use the [local coordinator](../scripts/test_loop.py) if existing CI cannot
-demonstrably enforce the same required commands, candidate identity, independent
-review and round limit. See [the coordinator contract](coordinator.md) for its
+Use existing CI when its configuration and evidence show that it enforces
+all required commands, exact candidate identity, independent review and the
+round limit. Otherwise use the [local coordinator](../scripts/test_loop.py)
+for local checks. If protected acceptance is required, leave it pending until
+the protected checks pass. Carry forward every failure and the rounds already used if tools change.
+See [the coordinator contract](coordinator.md) for its
 plan, review format and CLI. The coordinator covers those local checks without
 implementing the builder's full assurance contracts. Include every assessed
 source, test, configuration, environment lock and scientific input in the
@@ -78,12 +81,12 @@ sandbox or authenticated evidence service.
    most two repair assessments. Set finite command timeouts. The host also sets
    agent time/turn/spend limits supported by its platform before dispatch and
    discloses limits it cannot enforce. The coordinator does not meter LLM calls.
-4. Run the coordinator. Preserve all outcomes. An application bug is reported to
+4. Run the selected coordinator or equivalent CI. Preserve all outcomes. An application bug is reported to
    the owner; fix it only within the user's authorized scope. A test flaw returns
    to the builder. An invalid challenge returns to the auditor. Neither role may
    silently remove a requirement or suppress an observed failure.
-5. After a repair, rerun affected local checks before the next assessment. The
-   coordinator requires all declared commands for each acceptance attempt. The
+5. After a repair, rerun affected local checks before the next assessment.
+   Each acceptance attempt requires all declared commands. The
    auditor reviews the current candidate and receipts, including prior findings.
    The host initiates this cycle; do not wait for another user invocation. Reuse
    the same distinct auditor for follow-up reviews when available.
@@ -100,7 +103,7 @@ sandbox or authenticated evidence service.
    the round counter to hide failure or continue without a recorded new decision.
 
 The state machine has no automated agent-dispatch integration: the host invokes
-the two roles using existing tools and submits their artifacts to the coordinator.
+the two roles and submits their artifacts to the chosen coordinator or CI.
 For the user, the builder skill is the single entry point; dispatch is the host's
 responsibility within that invocation, not a manual task handed back to the user.
 The executable coordinator enforces command and state decisions; skill instructions

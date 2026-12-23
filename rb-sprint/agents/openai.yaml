@@ -1,4 +1,4 @@
 interface:
   display_name: "RB Sprint"
   short_description: "Run adaptive PRD-aligned implementation sprints"
-  default_prompt: "Use $rb-sprint for one adaptive PRD increment. Respect route holds and authorised human decisions. For standard work, check automated behavioural tests and CI-equivalent results. Reuse valid task tests and reviews. Record a compact NO_CHANGE checkpoint or link the full gate decision."
+  default_prompt: "Use $rb-sprint for one adaptive PRD increment. Respect route holds and authorised human decisions. If a standard sprint is partly blocked, continue only authorised independent tasks in that sprint. For standard work, check automated behavioural tests and CI-equivalent results. Reuse valid task tests and reviews. Record a compact NO_CHANGE checkpoint or link the full gate decision."

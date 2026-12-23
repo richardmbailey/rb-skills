@@ -107,7 +107,7 @@ For each selected task:
 2. Supply the task goal, scope, non-scope, applicable requirements, relevant evidence, changed behaviour, failure modes, selected test levels, coverage expectations, and CI-equivalent checks.
 3. Mark the task `[x]` only after implementation is complete. Leave it `[x]` until the separate sprint verification pass confirms the required behaviour.
 4. If implementation reveals material new evidence, finish or safely stop the current bounded operation, record the evidence, and return to `review` before starting affected work.
-5. Leave unresolved or blocked work `[ ]` and record the exact blocker.
+5. Leave unresolved or blocked work `[ ]`. Record the blocker and the tasks that depend on it. A sprint-wide hold stops all building. After review of a partial blocker in standard work, continue only independent, already authorised tasks in this sprint when ready to build. Keep completed tasks at `[x]` until the combined verification pass.
 
 ### 5. Verify and review the sprint
 

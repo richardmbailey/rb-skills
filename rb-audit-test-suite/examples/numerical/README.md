@@ -35,8 +35,8 @@ Python active:
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pytest -c pytest.ini --confcutdir=project project/test_model.py -q
 run=$(mktemp -d "${TMPDIR:-/tmp}/rb-audit-example.XXXXXX")
+python -m pytest -c pytest.ini --confcutdir=project project/test_model.py -q --basetemp="$run/project-temp"
 python -m pytest audit -q --basetemp="$run/tmp" --evidence="$run/children" --junitxml="$run/audit.xml"
 ```
 
