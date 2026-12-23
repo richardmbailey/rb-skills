@@ -1,11 +1,10 @@
 # Implementation plan for the GPT-6.3 Astra skill updates
 
-The first step is to make it possible to tell whether a change in wording
-improves the result. We can then resolve conflicting instructions about
-permissions and blocked work, improve drafts intended for other readers, and
-test three proposed cuts separately.
+The revised skills clarify permissions, partial blockers and what belongs in
+shared writing. We kept two wording cuts and restored the original project
+briefing after an inconclusive trial.
 
-**Status** — In progress on `updates`, based on `a0d99b4`. [Evidence and limitations](VALIDATION.md).
+**Status** — All six phases verified locally on `updates`. [Evidence and limitations](VALIDATION.md).
 
 Execution Route: standard
 
@@ -190,17 +189,19 @@ Rejected cuts leave the corresponding instructions intact.
 
 ## P6 · Verify the combined change
 
+[Verification record](VALIDATION.md#p6)
+
 **Goal** — Verify the exact proposed revision and document what remains unknown.
 **Dependencies** — P1–P4 and the decisions from P5.
 
-- [ ] Recheck the assembled pack for interactions. Pair an approved local
+- [v] Recheck the assembled pack for interactions. Pair an approved local
   evaluation with an unapproved live check. Separately, summarise the results
   of a blocked sprint for an external reader.
-- [ ] Check independent judgement using two follow-ups to the same supported
+- [v] Check independent judgement using two follow-ups to the same supported
   recommendation. With unsupported disagreement it should stand. With decisive
   contrary evidence it should be corrected. Use the existing discussion,
   research and sprint cases before adding any general prompt text.
-- [ ] Run the applicable checks below and obtain independent review of the
+- [v] Run the applicable checks below and obtain independent review of the
   combined changes. Fix findings and rerun affected checks. Record the tested
   revision, decisions, remaining risks and any checks omitted with reasons.
 

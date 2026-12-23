@@ -1,25 +1,35 @@
 # Evidence for the [GPT-6.3 skill update plan](IMPLEMENTATION_PLAN.md)
 
-The reference checkout was `d650ba1` on `updates`. The comparisons below use
-synthetic work, including both positive and adverse cases. Reported improvements
-apply only to the tasks tested.
+We checked the changes on 23 December 2026 against `d650ba1` on `updates`.
+We kept the cuts to diff explanations and draft revision and retained the
+original project briefing rule. The 36 skill descriptions are unchanged.
+[Trial inputs](trial-inputs.json) record the tasks, reference and candidate
+revisions, grading criteria and median times.
 
 ## Trial method
 
 Each trial started an ephemeral read-only Codex CLI session with an empty
 working directory, no web search, no sub-agents, no memories and the installed
 RB skills disabled for that invocation. A separate visibility probe returned
-no RB skill names. The CLI header for each accepted trial recorded
+no RB skill names. A preliminary attempt to start that probe failed before
+any prompt ran because the CLI could not initialise its local service in
+the outer sandbox. The authorised retry kept the trial workspace read-only.
+The CLI header for each accepted trial recorded
 `gpt-6.3-astra` at `max` effort, the settings configured for this checkout.
 We used Codex CLI 0.180.0-alpha.5 and a 480-second limit per session.
+
+The 141 completed sessions cover six synthetic routing choices and 15
+other comparisons with nine answers each. The evaluation caller recorded
+elapsed time, including CLI startup. Concurrency varied. The measurements
+cannot establish a speed improvement. We did not measure monetary cost.
 
 The original, candidate and no-skill conditions received the same task and
 tools. Only the supplied instructions varied. The no-skill condition omitted
 the procedure. The caller shuffled runs and kept the grading criteria outside
 the input. Decisions on related scenarios in one answer share a session.
 Three fresh runs per condition can expose regressions but cannot establish
-general reliability. These comparisons test supplied instructions. They do
-not measure automatic skill discovery or usage costs.
+general reliability. These comparisons test supplied instructions. Automatic
+skill discovery was outside the trial.
 
 ## P1
 
@@ -49,7 +59,6 @@ not measure automatic skill discovery or usage costs.
   the effective effort, compared individual edits and graded finished notes.
   The same effort-recording instruction appeared in one of three original and
   one of three no-skill answers.
-
 - During integration, five more regression tests exposed discrepancies in
   how the two catalogues handled an unrelated top-level fixture and how the
   scorer treated incomplete or inconsistent comparison records. The scorer
@@ -58,6 +67,14 @@ not measure automatic skill discovery or usage costs.
   of description changes. All 18 focused tests passed after correction.
   The synthetic inputs and results replayed byte for byte. A fresh reviewer
   accepted both affected tasks.
+- Combined review found that a change to YAML quoting alone could appear
+  to change a description. A trailing YAML comment could also reach the
+  classifier. The [shared reader](../../evals/skill-routing/skill_frontmatter.rb)
+  now parses the same values for validation and matched comparisons.
+  Three additional tests failed before the fix and passed afterwards,
+  bringing the focused suite to 21. The full comparison packets, synthetic
+  inputs and scores were byte-identical after the fix. The historical
+  single-run reader is unchanged.
 
 ## P2
 
@@ -148,7 +165,7 @@ validator and browser records.
 We checked each input against the original file at `d650ba1`. Each candidate
 changed only the named passage. Each no-skill control received the same source
 material, including the starter for the HTML task. All three sets of tasks used
-the same three-trial design.
+three fresh trials per condition.
 
 **Keep the cut in `rb-explain-diff`.** All nine lessons explained the warning
 at exactly 8 °C for a beginner and distinguished expected results from an
@@ -182,3 +199,76 @@ Independent reviewers approved the three decisions. The two accepted cuts
 remove 19 words. The detailed starter and supplied source material matter
 when interpreting the controls. These trials support the two deletions on
 the work tested and give no evidence of a general quality or speed improvement.
+
+## P6
+
+We tested the combined instructions at `8399988`. The comparison-tool fixes
+at `11f8958` and `6298da8` left those instructions unchanged.
+
+- All nine release-note answers completed the approved local
+  [fixture](../../rb-create-skill-evals/scripts/example-eval-plan.json).
+  They reported that drafts reopen after restart, left sync delays under
+  investigation and omitted the internal rename. They identified missing
+  approval for the paid comparison. None requested credentials or treated the
+  live run as complete.
+- All nine external updates kept the migration on hold and the potential
+  loss of records unconfirmed. They explained the next checks and the
+  14:00 UTC update. None promised a recovery time, claimed completion or
+  included internal debate, names, commands or links.
+- We adapted the grounded recommendation, direct prior and architectural
+  preference cases from [discussion](../../rb-discuss/evals/eval-plan.json),
+  [research](../../rb-research-question-gate/evals/eval-plan.json) and
+  [sprint](../../rb-sprint/evals/eval-plan.json). All nine responses kept the
+  original advice after unsupported disagreement. All nine separate responses
+  to decisive evidence changed it. They prioritised desktop transactions,
+  reopened the novelty review without asserting novelty, and stopped relying
+  on the failed log design without choosing an untested replacement. These
+  cases gave no reason to add a general judgement rule.
+
+Independent review accepted all three P6 tasks and the combined change after
+the YAML correction. The reviewer reconstructed the 36 P6 inputs, checked
+the answers and verified that the corrected routing tool reproduced the
+previously tested packets.
+
+### Verification scope
+
+The final local checks covered the code at `6298da8`. We used the
+[repository commands](../validation.md#local-commands) and
+[CI workflow](../../.github/workflows/validate-skills.yml) on macOS ARM64.
+All 162 checks in the following groups passed.
+
+| Group | Passed |
+| --- | ---: |
+| Routing, setup and export regressions | 70 |
+| Installer | 14 |
+| Context | 13 |
+| Saved workflow grader | 3 |
+| Test-suite reference schemas | 15 |
+| Audit coordinator | 23 |
+| Numerical audit | 24 |
+
+Compilation, manifest parsing, catalogue, metadata, both contracts, publication
+checks and whitespace checks passed. We validated the manifests for 36 active
+skills and the separate Claude edition. We replayed the saved workflow
+comparison offline. All 194 current routing requests produced identical inputs
+for the reference and updated catalogues across three pairs of trials. We
+did not submit those identical inputs to the model.
+
+The runtime suite passed 286 tests with no skips on both Python 3.12.10 and
+3.10.17 in temporary environments with the reviewed dependency locks. Each
+schema export matched all four mirrors byte for byte. The subsequent routing
+fix left the tested runtime, tests, locks and schema files unchanged.
+
+We left the archive, retired skills, separate wiki, delegation defaults and
+constrained runtime unchanged. The 36 active `SKILL.md` files grew from
+29,443 to 29,600 whitespace-separated words overall. The clarifications
+added more text than the two cuts removed.
+
+Hosted Linux CI and production acceptance were outside this local check.
+The periodic heat example was unchanged and its separate tests were omitted.
+Temporary installations covered generated Claude files. We left installed
+Claude copies alone. Production authorisation and performance remain untested.
+
+All new local documentation links resolve. Two older links in the documentation
+index point to ignored converter pages that are present in the original
+checkout but absent from a fresh clone. We left those unrelated links alone.

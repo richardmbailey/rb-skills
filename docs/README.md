@@ -54,6 +54,7 @@ static-file runtime. The builder's host agent manages the audit and repair loop.
 
 ## Other dated records
 
+- [GPT-6.3 Astra skill decisions and validation, 23 December 2026](skills-6.3-updates/VALIDATION.md)
 - [GPT-6.3 skill revisions and local comparisons, 12 December 2026](skills-6.3.md)
 - [Documentation review, 15 November 2026](documentation-review-2026-11-15.md)
 
