@@ -133,3 +133,43 @@ the audience on this sample.
 
 Independent review accepted both tasks and matched the 18 HTML files to their
 validator and browser records.
+
+## P5
+
+We checked each input against the original file at `d650ba1`. Each candidate
+changed only the named passage. Each no-skill control received the same source
+material, including the starter for the HTML task. All three sets of tasks used
+the same three-trial design.
+
+**Keep the cut in `rb-explain-diff`.** All nine lessons explained the warning
+at exactly 8 °C for a beginner and distinguished expected results from an
+actual test run. The [lesson validator](../../rb-explain-diff/scripts/validate_explanation_html.py)
+accepted all nine unedited files. We exercised all 36 interactive comparisons
+at 7, 8 and 9 °C and with no reading. Only 8 changed the warning. At 375 and
+1280 pixels we followed all contents links, reached every quiz option with Tab
+and tried a wrong and a right answer on each of 45 questions. All 180 keyboard
+choices produced the expected state and feedback. The reviewer found loose
+wording in two questions in control 04. Its explanation was correct.
+
+**Keep the cut in `rb-revise-ai-draft`.** All nine answers revised both
+passages in a natural personal voice. They preserved the quotation and citation
+exactly, attributed the tentative explanation, retained the alternative role of
+traffic and made the June repeat conditional on funding. None borrowed an event
+from the author's voice sample. A reviewer graded them before seeing the
+condition labels and approved the cut. The remaining instructions still
+protect the author's voice and prohibit invented claims.
+
+**Keep the original `rb-continue-project` wording.** All three original and
+all three shorter versions linked the handoff, left out unrelated decisions,
+attributed the Linux pass to CI run 417 at `d350ac`, identified the untested
+Windows edit at `f8c115` and honoured the route hold. The routine edit brief
+went from 32, 39 and 29 words to 29, 28 and 29. The median fell from 32 to 29,
+but the original already delivered that length with the same content. We
+judged the benefit inconclusive and restored the skill and matching checks.
+All three controls omitted the handoff link. They still identified the
+Windows gap and kept the hold.
+
+Independent reviewers approved the three decisions. The two accepted cuts
+remove 19 words. The detailed starter and supplied source material matter
+when interpreting the controls. These trials support the two deletions on
+the work tested and give no evidence of a general quality or speed improvement.

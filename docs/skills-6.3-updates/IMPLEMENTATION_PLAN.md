@@ -163,17 +163,19 @@ contain no internal deliberations or private links.
 
 ## P5 · Test three cuts separately
 
+[Verification record](VALIDATION.md#p5)
+
 **Goal** — Keep shorter wording only where it preserves a useful result.
 **Dependencies** — P1 and an unchanged reference version for each trial.
 
-- [ ] [rb-explain-diff](../../rb-explain-diff/SKILL.md) — Remove only the
+- [v] [rb-explain-diff](../../rb-explain-diff/SKILL.md) — Remove only the
   sentence about classic prose and transitions. Check a beginner explanation,
   a concrete before-and-after example, keyboard quiz behaviour and the
   [HTML validator](../../rb-explain-diff/scripts/validate_explanation_html.py).
-- [ ] [rb-revise-ai-draft](../../rb-revise-ai-draft/SKILL.md) — Remove only
+- [v] [rb-revise-ai-draft](../../rb-revise-ai-draft/SKILL.md) — Remove only
   the second introductory sentence. Compare voice, protected quotations,
   attribution, uncertainty and avoidance of invented details.
-- [ ] [rb-continue-project](../../rb-continue-project/SKILL.md) — Shorten the
+- [v] [rb-continue-project](../../rb-continue-project/SKILL.md) — Shorten the
   visible brief to what affects the next action. Compare a small agreed edit,
   a stale CI result and an explicit route hold. Preserve internal evidence
   recovery and disclose material gaps before proceeding.
