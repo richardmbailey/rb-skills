@@ -32,7 +32,7 @@ Use this complete artifact workflow only when an interactive teaching explanatio
 
 ## Build the narrative
 
-Write in classic, direct prose with smooth transitions. Assume no prior knowledge, but make the beginner material easy to skip. For every technical topic, first explain the practical idea in plain language and then give the precise names, files, symbols, and mechanisms.
+Assume no prior knowledge, but make the beginner material easy to skip. For every technical topic, first explain the practical idea in plain language and then give the precise names, files, symbols, and mechanisms.
 
 Use these top-level sections in this order:
 
