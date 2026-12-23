@@ -5,7 +5,7 @@ description: "Substantively revise supplied AI-like, generic or formulaic prose 
 
 # RB Revise AI Draft
 
-Revise prose so it states the author's meaning clearly in language suited to its context. Do not invent personality or replace one formulaic style with another.
+Revise prose so it states the author's meaning clearly in language suited to its context.
 
 Use this skill as the primary workflow when the human supplies AI-generated, formulaic, or generic prose for substantive revision. `$rb-language` covers ordinary drafting and light editing. It must not replace this skill's fidelity checks.
 
