@@ -50,6 +50,15 @@ not measure automatic skill discovery or usage costs.
   The same effort-recording instruction appeared in one of three original and
   one of three no-skill answers.
 
+- During integration, five more regression tests exposed discrepancies in
+  how the two catalogues handled an unrelated top-level fixture and how the
+  scorer treated incomplete or inconsistent comparison records. The scorer
+  now rejects unknown settings even when all records agree, a missing
+  reference, a catalogue that changes between trials and an incorrect list
+  of description changes. All 18 focused tests passed after correction.
+  The synthetic inputs and results replayed byte for byte. A fresh reviewer
+  accepted both affected tasks.
+
 ## P2
 
 - The installer ran against temporary homes and existing empty project

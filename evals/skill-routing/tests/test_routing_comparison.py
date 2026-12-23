@@ -198,6 +198,59 @@ class RoutingComparisonTests(unittest.TestCase):
         self.assertEqual(scores["revised"]["failed"], 0)
         self.assertEqual(len(summary["failures"]), 1)
 
+    def test_matched_catalogues_ignore_unrelated_top_level_skills(self):
+        self.skill("example", "A fixture outside the active RB pack.")
+        self.git("add", "example")
+        self.git("-c", "user.name=Example", "-c", "user.email=example@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "-qm", "add a fixture")
+        self.ref = self.git("rev-parse", "HEAD")
+        self.prepare()
+        for path in self.bundle.glob("*.jsonl"):
+            packet = json.loads(path.read_text())
+            self.assertEqual([s["name"] for s in packet["available_skills"]], ["rb-check"])
+
+    def test_unknown_settings_cannot_be_scored_even_if_all_records_agree(self):
+        rows = self.results()
+        receipt = self.bundle / "comparison.json"
+        info = json.loads(receipt.read_text())
+        for field in ("model", "reasoning_effort"):
+            with self.subTest(field=field):
+                receipt.write_text(json.dumps({**info, field: "unknown"}))
+                altered = [{**row, field: "unknown"} for row in rows]
+                self.assertIn(field, self.score(altered, expect=2))
+
+    def test_mislabelled_description_changes_cannot_be_scored(self):
+        rows = self.results()
+        receipt = self.bundle / "comparison.json"
+        info = json.loads(receipt.read_text())
+        info["changed_descriptions"] = []
+        receipt.write_text(json.dumps(info))
+        self.assertIn("description", self.score(rows, expect=2))
+
+    def test_receipt_must_name_the_resolved_reference(self):
+        rows = self.results()
+        receipt = self.bundle / "comparison.json"
+        info = json.loads(receipt.read_text())
+        info.pop("reference")
+        receipt.write_text(json.dumps(info))
+        self.assertIn("reference", self.score(rows, expect=2))
+
+    def test_different_catalogue_in_one_trial_cannot_be_scored(self):
+        rows = self.results()
+        packet = self.bundle / "revised-trial-2.jsonl"
+        value = json.loads(packet.read_text())
+        value["available_skills"][0]["description"] = "Different task."
+        line = json.dumps(value)
+        packet.write_text(line + "\n")
+        receipt = self.bundle / "comparison.json"
+        info = json.loads(receipt.read_text())
+        info["files"][packet.name] = hashlib.sha256(packet.read_bytes()).hexdigest()
+        receipt.write_text(json.dumps(info))
+        for row in rows:
+            if row["condition"] == "revised" and row["trial"] == 2:
+                row["packet_sha256"] = hashlib.sha256(line.encode()).hexdigest()
+        self.assertIn("catalogue", self.score(rows, expect=2))
+
     def test_unknown_settings_and_conflicting_output(self):
         self.settings["reasoning_effort"] = "unknown"
         self.assertIn("reasoning_effort", self.prepare(expect=2))

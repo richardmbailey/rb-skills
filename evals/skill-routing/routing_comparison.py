@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 import hashlib
 import json
+import re
 from pathlib import Path
 
 
@@ -75,7 +76,9 @@ def check_results(directory: Path, manifest: dict, rows: list[dict]) -> dict:
     if info["case_ids"] != [case["id"] for case in manifest["cases"]]:
         raise ValueError("case order changed since packet generation")
     expected = {}
-    choices = set()
+    if not re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", info.get("reference", "")):
+        raise ValueError("missing or invalid resolved reference")
+    catalogues = {}
     for condition, trial, filename in runs(manifest):
         data = (directory / filename).read_bytes()
         if digest(data) != info["files"][filename]:
@@ -88,10 +91,15 @@ def check_results(directory: Path, manifest: dict, rows: list[dict]) -> dict:
             packet = json.loads(line)
             if packet["user_request"] != case["prompt"]:
                 raise ValueError(f"unexpected packet for {key}")
-            if not choices:
-                choices = {s["name"] for s in packet["available_skills"]}
+            skills = packet["available_skills"]
+            if skills != catalogues.setdefault(condition, skills):
+                raise ValueError(f"catalogue changed within {condition} at {key}")
             expected[key] = digest(line)
 
+    changes = check_inputs(manifest, catalogues, info["model"], info["reasoning_effort"])
+    if changes != info["changed_descriptions"]:
+        raise ValueError("description changes do not match the packets")
+    choices = {s["name"] for s in catalogues["baseline"]}
     for row in rows:
         key = (row["case_id"], row["condition"], row["trial"])
         if type(row["trial"]) is not int or key not in expected:

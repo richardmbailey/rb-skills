@@ -20,8 +20,9 @@ python3 "$dir/build_trial_packets.py" "$dir/eval-plan.json" \
 ```
 
 Use a new output directory for each comparison. For a separate candidate copy
-pass `--repo PATH` and `--baseline-repo GIT_CHECKOUT`. One expanded manifest
-supplies all prompts and trial numbers to both conditions. The command lists
+pass `--repo PATH` and `--baseline-repo GIT_CHECKOUT`. Both sides use active
+top-level `rb-*/SKILL.md` files. One expanded manifest supplies all prompts and
+trial numbers to both conditions. The command lists
 duplicate IDs or skill names, added or removed skills and unavailable expected
 choices before writing any packets. A successful run records the resolved
 commit, changed descriptions, settings and input digests in `comparison.json`.
@@ -56,10 +57,12 @@ python3 "$dir/score_results.py" "$dir/eval-plan.json" "$run"/answers-*.jsonl \
 ```
 
 Use the separate counts under `comparison.by_condition`. The scorer checks
-the original manifest and packet files, every required result, the supplied
-settings and each result's packet digest. Missing, changed, duplicate or
-unmatched evidence prevents a matched report. These checks depend on accurate
-caller records. They cannot prove what a remote model actually received.
+the resolved reference format, original manifest and packet files, every
+required result, effective settings and each result's packet digest. It also
+checks that each condition uses one consistent catalogue and recomputes the
+list of changed descriptions. Missing, changed, duplicate or unmatched
+evidence prevents a matched report. These checks depend on accurate caller
+records. They cannot prove what a remote model actually received.
 Inspect each failure against the original request. A valid report with failed
 cases returns exit code 1. Do not discard a case to improve the score.
 

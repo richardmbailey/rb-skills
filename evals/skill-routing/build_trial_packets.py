@@ -101,9 +101,14 @@ def discover_skill_paths(
     )
 
 
-def catalogue(repo: Path, baseline_repo: Path, condition: str, reference: str) -> list[dict]:
+def catalogue(
+    repo: Path, baseline_repo: Path, condition: str, reference: str, *, matched: bool = False
+) -> list[dict]:
     metadata = []
     for relative in discover_skill_paths(repo, baseline_repo, condition, reference):
+        # Keep the historical working-tree selection unchanged.
+        if matched and not relative.parts[0].startswith("rb-"):
+            continue
         text = read_at_condition(repo, baseline_repo, relative, condition, reference)
         name, description = extract_description(text, relative.as_posix())
         metadata.append({"name": name, "description": description})
@@ -142,7 +147,7 @@ def prepare_comparison(args, manifest: dict, baseline_repo: Path) -> None:
         text=True,
     ).strip()
     catalogues = {
-        side: catalogue(args.repo, baseline_repo, side, reference)
+        side: catalogue(args.repo, baseline_repo, side, reference, matched=True)
         for side in CONDITIONS
     }
     changes = check_inputs(manifest, catalogues, args.model, args.effort)
